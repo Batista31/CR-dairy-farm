@@ -1,17 +1,22 @@
-// Implements: UI-013, UI-032, VDB-003, PHO-004, PHO-007, ADB-003
+// Implements: UI-013, UI-032, VDB-003, PHO-004, PHO-007, ADB-003, EDT-001, EDT-003, EDT-006, EDT-007, LOG-009
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/edit_rules.dart';
 import '../../core/errors.dart';
+import '../../core/ist.dart';
 import '../../core/storage_image.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../../services.dart';
+import 'edit_entry_screen.dart';
+import 'revision_history.dart';
 
-/// UI-013 (vendor) and UI-032 (admin): one entry with its photo, liters, times, labels and flags. The admin also sees the
-/// GPS position with a "View on map" link (PHO-004). Edit, void and revision history are added here by later items.
-// @req UI-013, UI-032, VDB-003, PHO-004, PHO-007, ADB-003
+/// UI-013 (vendor) and UI-032 (admin): one entry with its photo, liters, times, labels and flags, its revision history, and the
+/// actions that apply: the vendor edits their own entries of this month; the admin edits, voids, or marks an edit reviewed.
+/// The admin also sees the GPS position with a "View on map" link (PHO-004).
+// @req UI-013, UI-032, VDB-003, PHO-004, PHO-007, ADB-003, EDT-001, EDT-003, EDT-006, EDT-007, LOG-009
 class EntryDetailScreen extends StatelessWidget {
   const EntryDetailScreen({super.key, required this.entryId});
 
@@ -27,7 +32,7 @@ class EntryDetailScreen extends StatelessWidget {
         if (!snap.hasData || entry == null) return Scaffold(appBar: AppBar(), body: snap.connectionState == ConnectionState.waiting ? const LoadingView() : const EmptyView());
         return Scaffold(
           appBar: AppBar(title: Text('${context.strings.date(entry.date)} · ${context.tr('slot.${entry.slot.name}')}')),
-          body: ListView(padding: const EdgeInsets.only(bottom: 24), children: _content(context, entry)),
+          body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [..._content(context, entry), ..._actions(context, entry), RevisionHistory(entryId: entry.id)]),
         );
       },
     );
@@ -50,7 +55,7 @@ class EntryDetailScreen extends StatelessWidget {
         child: Wrap(alignment: WrapAlignment.center, spacing: 6, children: [
           if (e.voided) const FlagChip('voided'),
           for (final f in e.flags) FlagChip(f),
-          if (e.editFlagOpen && admin) Chip(label: Text(context.tr('entry.needsReview')), visualDensity: VisualDensity.compact, backgroundColor: const Color(0xFFFDECEA)),
+          if (EditRules.needsReview(e) && admin) Chip(label: Text(context.tr('entry.needsReview')), visualDensity: VisualDensity.compact, backgroundColor: const Color(0xFFFDECEA)),
         ]),
       ),
       if (e.voided && e.voidReason != null) row('entry.voidReason', e.voidReason!),
@@ -62,6 +67,28 @@ class EntryDetailScreen extends StatelessWidget {
       if (e.adminEntered) row('entry.enteredBy', context.tr('flag.admin_entered')),
       if (admin) _location(context, e) else row('entry.location', e.gps == null ? context.tr('log.review.locationMissing') : context.tr('log.review.locationOk', {'meters': e.gps!.accuracy.round()})),
     ];
+  }
+
+  List<Widget> _actions(BuildContext context, Entry e) {
+    final session = svc.session;
+    final pad = const EdgeInsets.fromLTRB(16, 8, 16, 0);
+    if (session.isAdmin) {
+      return [
+        if (EditRules.needsReview(e))
+          Padding(padding: pad, child: BigButton(label: context.tr('review.markReviewed'), icon: Icons.done_all, onPressed: () => runAction(context, () => svc.api.markEditReviewed(e.id), successMessage: context.tr('review.done')))),
+        if (EditRules.adminCanEdit(e)) Padding(padding: pad, child: BigButton(label: context.tr('action.edit'), icon: Icons.edit, outlined: true, onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => EditEntryScreen(entry: e))))),
+        if (EditRules.adminCanVoid(e)) Padding(padding: pad, child: BigButton(label: context.tr('void.action'), icon: Icons.delete_outline, outlined: true, onPressed: () => _void(context, e))),
+      ];
+    }
+    final canEdit = EditRules.vendorCanEdit(e, vendorId: session.uid ?? '', vendorStatus: session.vendor?.status ?? '', currentMonth: Ist.monthKey(Ist.now()));
+    return [if (canEdit) Padding(padding: pad, child: BigButton(label: context.tr('action.edit'), icon: Icons.edit, onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => EditEntryScreen(entry: e)))))];
+  }
+
+  /// Cancelling an entry needs a reason; it stays visible, struck through, and no longer counts (LOG-009).
+  Future<void> _void(BuildContext context, Entry e) async {
+    final reason = await showReasonDialog(context, title: context.tr('void.title'), confirmLabel: context.tr('void.action'), hint: context.tr('void.hint'));
+    if (reason == null || !context.mounted) return;
+    await runAction(context, () => svc.api.voidEntry(entryId: e.id, reason: reason), successMessage: context.tr('void.done'));
   }
 
   Widget _location(BuildContext context, Entry e) {

@@ -1,4 +1,4 @@
-// Implements: LOG-006, LOG-008, AUTH-003, AUTH-007, REG-002, REG-005, REG-006, REG-007, VMG-002, VMG-003, VMG-004
+// Implements: EDT-001, EDT-003, EDT-006, LOG-009, VMG-005, LOG-006, LOG-008, AUTH-003, AUTH-007, REG-002, REG-005, REG-006, REG-007, VMG-002, VMG-003, VMG-004
 // Calls to the Cloud Functions. Every change to vendors, entries and settings goes through here (see firestore.rules).
 import 'package:cloud_functions/cloud_functions.dart';
 
@@ -82,6 +82,33 @@ class Api {
   }) async {
     final r = await call('createEntry', {'slot': slot, 'liters': liters, 'photoPath': photoPath, 'capturedAtMs': capturedAtMs, 'gps': gps, 'clientRequestId': clientRequestId, 'offline': offline});
     return CreateEntryResult(entryId: r['entryId'] as String? ?? '', duplicate: r['duplicate'] as bool? ?? false, flags: ((r['flags'] as List?) ?? const []).map((e) => '$e').toList());
+  }
+
+  /// Edit liters and/or retake the photo. A vendor may edit their own entries of the current month; the admin any entry, with a reason
+  /// (EDT-001, EDT-003). [photoPath] is the new photo's path (already uploaded); date and slot cannot be changed (EDT-009).
+  Future<void> editEntry({required String entryId, required int expectedRevision, double? liters, String? photoPath, Map<String, double>? gps, String? reason}) async {
+    await call('editEntry', {
+      'entryId': entryId,
+      'expectedRevision': expectedRevision,
+      if (liters != null) 'liters': liters,
+      if (photoPath != null) ...{'photoPath': photoPath, 'gps': gps},
+      if (reason != null && reason.isNotEmpty) 'reason': reason,
+    });
+  }
+
+  /// Admin: cancel an entry with a reason (LOG-009).
+  Future<void> voidEntry({required String entryId, required String reason}) async {
+    await call('voidEntry', {'entryId': entryId, 'reason': reason});
+  }
+
+  /// Admin: close the "needs review" flag of a vendor's edit (EDT-006).
+  Future<void> markEditReviewed(String entryId) async {
+    await call('markEditReviewed', {'entryId': entryId});
+  }
+
+  /// Admin: log a delivery for a vendor (VMG-005). The photo is optional.
+  Future<void> adminCreateEntry({required String vendorId, required String date, required String slot, required double liters, required String note, String? photoPath, Map<String, double>? gps}) async {
+    await call('adminCreateEntry', {'vendorId': vendorId, 'date': date, 'slot': slot, 'liters': liters, 'note': note, if (photoPath != null) ...{'photoPath': photoPath, 'gps': gps}});
   }
 
   /// Admin: approve | reject (reason required) | deactivate (reason optional) | reactivate (REG-005, REG-006, VMG-003, VMG-004).

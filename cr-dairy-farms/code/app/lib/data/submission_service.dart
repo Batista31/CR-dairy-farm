@@ -65,7 +65,7 @@ class SubmissionService {
     var d = draft;
     try {
       for (var tries = 0; tries < 2; tries++) {
-        await _ensurePhotoUploaded(d);
+        await ensurePhotoUploaded(d.photoPath, d.photoFile);
         try {
           final r = await _api.createEntry(
             slot: d.slot.name,
@@ -106,15 +106,15 @@ class SubmissionService {
   }
 
   /// Uploads the photo unless it is already there (a previous attempt may have got that far); stored photos are never overwritten (PHO-006).
-  Future<void> _ensurePhotoUploaded(DraftEntry d) async {
-    final ref = _storage.ref(d.photoPath);
+  Future<void> ensurePhotoUploaded(String photoPath, String file) async {
+    final ref = _storage.ref(photoPath);
     try {
       await ref.getMetadata().timeout(uploadTimeout);
       return;
     } on FirebaseException catch (e) {
       if (e.code != 'object-not-found') rethrow;
     }
-    final task = ref.putFile(File(d.photoFile), SettableMetadata(contentType: 'image/jpeg'));
+    final task = ref.putFile(File(file), SettableMetadata(contentType: 'image/jpeg'));
     await task.timeout(uploadTimeout, onTimeout: () {
       task.cancel();
       throw TimeoutException('photo upload');

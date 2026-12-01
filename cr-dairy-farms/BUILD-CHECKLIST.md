@@ -18,9 +18,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## Status
 
-- **Last completed:** B6.9 · Performance check at 200 vendors
+- **Last completed:** B7.6 · Log on vendor's behalf + "Entered by admin" label
 - **In progress:** none
-- **Next:** B7.1
+- **Next:** B8.1
 
 ## Progress log
 
@@ -36,6 +36,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 | 2026-12-02 | B4.1, B4.2, B4.3, B4.4, B4.5, B4.6, B4.7, B4.8 | createEntry function (entry planner + 23 emulator integration tests incl. Storage, conflicts, late sync, clock mismatch; 52 unit tests). Dart: slot rules, vendor home, 4-step log screen, camera, stamper+compression, GPS, number pad, submission service. Dart not compiled |
 | 2026-12-02 | B5.1, B5.2, B5.3, B5.4, B5.5 | FilePendingStore (atomic JSON + photos), SyncService (1/2/5/15/30 min backoff, connectivity/resume/timer/WorkManager triggers, oldest first, conflicts parked), conflict screen, banners, discard on logout. Server side already covered by createEntry integration tests (late_sync, conflict). Dart not compiled |
 | 2026-12-02 | B6.1, B6.2, B6.3, B6.4, B6.5, B6.6, B6.7, B6.8, B6.9 | Totals trigger + nightly recompute + admin repair callable (29 emulator integration tests incl. 200 vendors x 4 deliveries: full recompute 7 s, dashboard reads 24-46 ms). Dart dashboards, tables logic, private photo viewer. Dart not compiled |
+| 2026-12-02 | B7.1, B7.2, B7.3, B7.4, B7.5, B7.6 | editEntry, voidEntry, markEditReviewed, adminCreateEntry (37 emulator integration tests, 73 unit tests); also fixed: impossible dates like 30 Feb were accepted. Dart: edit screen with retake photo, revision history with old/new photos, edits-to-review, log-for-vendor. Dart not compiled |
 
 ---
 
@@ -115,12 +116,12 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## B7 · Edits, revisions & admin entries
 
-- [ ] **B7.1** · Immutable revisions on create/edit/void — EDT-004
-- [ ] **B7.2** · Vendor edit (current month only, date/slot locked) — EDT-001, EDT-002, EDT-009
-- [ ] **B7.3** · Edit flag + edits-to-review screen — EDT-005, EDT-006, UI-024
-- [ ] **B7.4** · Admin edit + admin void — EDT-003, LOG-009
-- [ ] **B7.5** · Revision history view; totals follow latest revision — EDT-007, EDT-008
-- [ ] **B7.6** · Log on vendor's behalf + "Entered by admin" label — UI-030, VMG-005, VMG-006
+- [x] **B7.1** · Immutable revisions on create/edit/void — EDT-004
+- [x] **B7.2** · Vendor edit (current month only, date/slot locked) — EDT-001, EDT-002, EDT-009
+- [x] **B7.3** · Edit flag + edits-to-review screen — EDT-005, EDT-006, UI-024
+- [x] **B7.4** · Admin edit + admin void — EDT-003, LOG-009
+- [x] **B7.5** · Revision history view; totals follow latest revision — EDT-007, EDT-008
+- [x] **B7.6** · Log on vendor's behalf + "Entered by admin" label — UI-030, VMG-005, VMG-006
 
 ## B8 · Settings & notifications
 

@@ -9,6 +9,7 @@ import '../../data/models.dart';
 import '../../services.dart';
 import 'approvals_screen.dart';
 import 'audit_screen.dart';
+import 'edits_review_screen.dart';
 import 'monthly_table_screen.dart';
 
 /// UI-020 / ADB-001: today's farm total, month to date, active vendors, how many of today's Morning and Evening deliveries are
@@ -70,6 +71,19 @@ class AdminHomeScreen extends StatelessWidget {
               value: '$pending',
               badge: pending,
               onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ApprovalsScreen())),
+            ),
+            const SizedBox(height: 12),
+            StreamBuilder<List<Entry>>(
+              stream: svc.entries.watchOpenEdits(),
+              builder: (context, snap) {
+                final count = snap.data?.length ?? 0;
+                return StatTile(
+                  label: context.tr('review.title'),
+                  value: '$count',
+                  badge: count,
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const EditsReviewScreen())),
+                );
+              },
             ),
             const SizedBox(height: 12),
             _link(context, Icons.table_chart_outlined, 'monthly.title', () => const MonthlyTableScreen()),

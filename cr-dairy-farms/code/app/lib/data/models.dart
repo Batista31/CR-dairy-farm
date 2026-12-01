@@ -191,12 +191,14 @@ class Entry {
 
 // @req DATA-004
 class Revision {
-  const Revision({required this.n, required this.action, this.beforeLiters, this.afterLiters, this.byRole, this.byUid, this.reason, this.photoPath, this.at});
+  const Revision({required this.n, required this.action, this.beforeLiters, this.afterLiters, this.beforePhotoPath, this.afterPhotoPath, this.byRole, this.byUid, this.reason, this.photoPath, this.at});
 
   final int n;
   final String action; // create | edit | void
   final double? beforeLiters;
   final double? afterLiters;
+  final String? beforePhotoPath;
+  final String? afterPhotoPath;
   final String? byRole;
   final String? byUid;
   final String? reason;
@@ -211,6 +213,8 @@ class Revision {
       action: m['action'] as String? ?? 'edit',
       beforeLiters: before == null ? null : numOf(before['liters']),
       afterLiters: after == null ? null : numOf(after['liters']),
+      beforePhotoPath: before?['photoPath'] as String?,
+      afterPhotoPath: after?['photoPath'] as String?,
       byRole: m['byRole'] as String?,
       byUid: m['byUid'] as String?,
       reason: m['reason'] as String?,

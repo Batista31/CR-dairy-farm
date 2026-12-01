@@ -85,6 +85,15 @@ export function entryId(vendorId: string, date: string, slot: Slot): string {
   return `${vendorId}_${date.replaceAll('-', '')}_${slot}`;
 }
 
+/** True for a real calendar date written yyyy-MM-dd (30 February is not). */
+// @req GEN-006
+export function isRealDate(date: unknown): date is string {
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const [y, m, d] = date.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+}
+
 // @req LOG-001
 export function isSlot(value: unknown): value is Slot {
   return typeof value === 'string' && (SLOTS as readonly string[]).includes(value);

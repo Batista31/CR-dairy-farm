@@ -13,6 +13,7 @@ import '../common/entry_detail_screen.dart';
 import 'audit_screen.dart';
 import 'daily_screen.dart';
 import 'edit_vendor_screen.dart';
+import 'log_on_behalf_screen.dart';
 
 /// UI-022: profile, status and its history (including earlier rejection reasons, REG-007), a day-by-day grid of the vendor's liters
 /// for any month (ADB-003, ADB-006) and the admin's actions on one vendor.
@@ -76,6 +77,8 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
         Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: BigButton(label: context.tr('vendor.deactivate'), icon: Icons.block, outlined: true, onPressed: () => _deactivate(context, v))),
       if (v.status == 'deactivated')
         Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: BigButton(label: context.tr('vendor.reactivate'), icon: Icons.restart_alt, onPressed: () => _reactivate(context, v))),
+      if (v.status == 'active' || v.status == 'deactivated')
+        Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: BigButton(label: context.tr('behalf.title'), icon: Icons.add_task, outlined: true, onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => LogOnBehalfScreen(vendor: v))))),
       ..._monthGrid(context, v),
       SectionTitle(context.tr('vendor.history')),
       Card(

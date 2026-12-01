@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { addDays, businessDate, entryId, isSlot, istHHmm, monthKey, parseHHmm, previousMonths, isCurrentMonth } from '../src/domain/time.ts';
+import { addDays, businessDate, entryId, isRealDate, isSlot, istHHmm, monthKey, parseHHmm, previousMonths, isCurrentMonth } from '../src/domain/time.ts';
 import { formatLiters, isValidLitersNumber, parseLiters, sumLiters } from '../src/domain/liters.ts';
 
 const vec = (name: string) => JSON.parse(readFileSync(new URL(`../../contract/vectors/${name}.json`, import.meta.url), 'utf8'));
@@ -70,4 +70,10 @@ test('server-side liters check accepts only 0.1-9999.9 with one decimal', () => 
 test('liters are shown with one decimal and "L"; sums have no floating-point drift', () => {
   for (const v of liters.format) assert.equal(formatLiters(v.value), v.text);
   for (const v of liters.sum) assert.equal(sumLiters(v.values), v.total);
+});
+
+// @verifies GEN-006
+test('only real calendar dates are accepted (30 February, 31 April and 29 February in a common year are not)', () => {
+  for (const ok of ['2026-12-31', '2028-02-29', '2026-01-01']) assert.equal(isRealDate(ok), true, ok);
+  for (const bad of ['2026-02-30', '2026-04-31', '2027-02-29', '2026-13-01', '2026-00-10', '2026-12-32', '12-12-2026', '2026-1-1', '', 7, null, undefined]) assert.equal(isRealDate(bad), false, String(bad));
 });
