@@ -113,5 +113,15 @@
   "rate.startDate": "ప్రారంభ తేదీ",
   "rate.saved": "ధర సేవ్ అయింది",
   "rate.ended": "ధర వేయడం ఆగింది",
-  "rate.endTitle": "ఏ తేదీ నుండి ధర ఆపాలి?"
+  "rate.endTitle": "ఏ తేదీ నుండి ధర ఆపాలి?",
+  "reports.type": "నివేదిక",
+  "reports.monthly": "నెలవారీ సారాంశం (అన్ని విక్రేతలు)",
+  "reports.vendor": "ఒక విక్రేత, రోజు వారీగా",
+  "reports.chooseVendor": "విక్రేతను ఎంచుకోండి",
+  "reports.format": "ఫైల్ రకం",
+  "reports.pdf": "PDF ఫైల్",
+  "reports.excel": "Excel ఫైల్",
+  "reports.create": "తయారు చేసి షేర్ చేయండి",
+  "reports.creating": "నివేదిక తయారవుతోంది…",
+  "reports.failed": "నివేదిక తయారు కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి."
 }

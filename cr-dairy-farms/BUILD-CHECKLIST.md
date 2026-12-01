@@ -18,9 +18,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## Status
 
-- **Last completed:** B9.3 · Guard: no payment features
+- **Last completed:** B10.3 · Reports screen + share sheet
 - **In progress:** none
-- **Next:** B10.1
+- **Next:** B11.1
 
 ## Progress log
 
@@ -39,6 +39,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 | 2026-12-02 | B7.1, B7.2, B7.3, B7.4, B7.5, B7.6 | editEntry, voidEntry, markEditReviewed, adminCreateEntry (37 emulator integration tests, 73 unit tests); also fixed: impossible dates like 30 Feb were accepted. Dart: edit screen with retake photo, revision history with old/new photos, edits-to-review, log-for-vendor. Dart not compiled |
 | 2026-12-02 | B8.1, B8.2, B8.3, B8.4, B8.5, B8.6, B8.7, B8.8 | updateSettings (audited), scheduler with markers (44 emulator integration tests, 82 unit tests), push service (token on login, removed on logout, foreground banner, tap to open), missed-slots list, alert center with localized text. Dart not compiled; actual FCM delivery to a phone is untested |
 | 2026-12-02 | B9.1, B9.2, B9.3 | setRate/endRate with non-overlapping history, month recompute, audit (49 emulator integration tests, 88 unit tests); Dart: rate section, vendor amount line, Indian rupee format; guard test that no payment/invoice/dues code exists. Dart not compiled |
+| 2026-12-02 | B10.1, B10.2, B10.3 | generateReport function: Excel with real numeric cells, A4 PDF with repeating header and page numbers, Noto Sans + Noto Sans Telugu embedded (visually checked: conjuncts and the rupee sign render). 53 emulator integration tests, 102 unit tests. Dart reports screen with share sheet not compiled |
 
 ---
 
@@ -144,9 +145,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## B10 · Reports & export
 
-- [ ] **B10.1** · Monthly summary + vendor detail report data — RPT-001, RPT-002, RPT-004
-- [ ] **B10.2** · PDF and Excel generation, Telugu font — RPT-003, RPT-006
-- [ ] **B10.3** · Reports screen + share sheet — UI-028, RPT-005
+- [x] **B10.1** · Monthly summary + vendor detail report data — RPT-001, RPT-002, RPT-004
+- [x] **B10.2** · PDF and Excel generation, Telugu font — RPT-003, RPT-006
+- [x] **B10.3** · Reports screen + share sheet — UI-028, RPT-005
 
 ## B11 · Charts
 

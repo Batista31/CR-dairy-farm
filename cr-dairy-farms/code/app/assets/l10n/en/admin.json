@@ -113,5 +113,15 @@
   "rate.startDate": "Starts on",
   "rate.saved": "Price saved",
   "rate.ended": "Pricing stopped",
-  "rate.endTitle": "Stop pricing from which date?"
+  "rate.endTitle": "Stop pricing from which date?",
+  "reports.type": "Report",
+  "reports.monthly": "Monthly summary (all vendors)",
+  "reports.vendor": "One vendor, day by day",
+  "reports.chooseVendor": "Choose a vendor",
+  "reports.format": "File type",
+  "reports.pdf": "PDF file",
+  "reports.excel": "Excel file",
+  "reports.create": "Create and share",
+  "reports.creating": "Preparing the report…",
+  "reports.failed": "The report could not be created. Please try again."
 }

@@ -70,6 +70,12 @@ export function addDays(date: string, days: number): string {
 }
 
 // @req GEN-007
+export function daysInMonth(month: string): number {
+  const [y, m] = month.split('-').map(Number);
+  return new Date(Date.UTC(y, m, 0)).getUTCDate();
+}
+
+// @req GEN-007
 export function previousMonths(month: string, count: number): string[] {
   const [y, m] = month.split('-').map(Number);
   const out: string[] = [];

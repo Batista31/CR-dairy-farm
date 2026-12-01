@@ -9,3 +9,4 @@ export { nightlyRecompute, onEntryWritten, recomputeTotals } from './handlers/to
 export { adminCreateEntry, editEntry, markEditReviewed, voidEntry } from './handlers/changes.ts';
 export { runSchedulerNow, scheduledReminders, updateSettings } from './handlers/settings.ts';
 export { endRate, setRate } from './handlers/rates.ts';
+export { generateReport } from './handlers/reports.ts';

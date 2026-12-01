@@ -1,5 +1,8 @@
-// Implements: PRC-001, PRC-004, SET-001, SET-002, EDT-001, EDT-003, EDT-006, LOG-009, VMG-005, LOG-006, LOG-008, AUTH-003, AUTH-007, REG-002, REG-005, REG-006, REG-007, VMG-002, VMG-003, VMG-004
+// Implements: RPT-001, RPT-002, RPT-003, RPT-005, RPT-006, PRC-001, PRC-004, SET-001, SET-002, EDT-001, EDT-003, EDT-006, LOG-009, VMG-005, LOG-006, LOG-008, AUTH-003, AUTH-007, REG-002, REG-005, REG-006, REG-007, VMG-002, VMG-003, VMG-004
 // Calls to the Cloud Functions. Every change to vendors, entries and settings goes through here (see firestore.rules).
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:cloud_functions/cloud_functions.dart';
 
 // @req AUTH-007
@@ -26,6 +29,16 @@ class SessionInfo {
   final String role; // admin | vendor | none
   final String? status; // vendor status
   final bool claimsChanged;
+}
+
+/// A finished report file (PDF or Excel) returned by the server.
+// @req RPT-005
+class GeneratedReport {
+  const GeneratedReport({required this.fileName, required this.contentType, required this.bytes});
+
+  final String fileName;
+  final String contentType;
+  final Uint8List bytes;
 }
 
 // @req LOG-006
@@ -114,6 +127,13 @@ class Api {
   /// Admin: reminder times, missed cutoff and the reminders switch (SET-001, SET-002).
   Future<void> updateSettings({required String morningReminder, required String eveningReminder, required String missedCutoff, required bool remindersEnabled}) async {
     await call('updateSettings', {'morningReminder': morningReminder, 'eveningReminder': eveningReminder, 'missedCutoff': missedCutoff, 'remindersEnabled': remindersEnabled});
+  }
+
+  /// Admin: a monthly summary (`monthly`) or one vendor's month (`vendor`) as a PDF or Excel file, in the admin's language
+  /// (RPT-001..RPT-006). The server builds the file so Telugu text is always embedded correctly.
+  Future<GeneratedReport> generateReport({required String type, required String month, required String format, required String lang, String? vendorId}) async {
+    final r = await call('generateReport', {'type': type, 'month': month, 'format': format, 'lang': lang, if (vendorId != null) 'vendorId': vendorId});
+    return GeneratedReport(fileName: r['fileName'] as String, contentType: r['contentType'] as String, bytes: base64Decode(r['base64'] as String));
   }
 
   /// Admin: price per liter for a vendor from a date, default today (PRC-001).
