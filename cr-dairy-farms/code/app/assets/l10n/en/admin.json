@@ -41,5 +41,21 @@
   "audit.action.void_entry": "Voided entry",
   "audit.action.set_rate": "Set rate",
   "audit.action.end_rate": "Ended rate",
-  "audit.action.change_settings": "Changed settings"
+  "audit.action.change_settings": "Changed settings",
+  "admin.home.today": "Today",
+  "admin.home.month": "Month to date",
+  "admin.home.activeVendors": "Active vendors",
+  "admin.home.loggedToday": "Today's Morning + Evening logged",
+  "daily.total": "Total",
+  "monthly.title": "Monthly totals",
+  "monthly.grandTotal": "All vendors",
+  "monthly.days": "{days} days",
+  "monthly.entries": "{count} entries",
+  "monthly.last": "Last: {when}",
+  "monthly.flags": "{count} to review",
+  "monthly.rateMissing": "Rate missing for some days",
+  "monthly.sortName": "Sort by name",
+  "monthly.sortLiters": "Sort by liters",
+  "vendor.day": "Day",
+  "vendor.entries": "Deliveries"
 }

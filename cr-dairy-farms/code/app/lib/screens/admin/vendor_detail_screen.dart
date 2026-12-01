@@ -1,26 +1,42 @@
-// Implements: UI-022, ADB-003, REG-005, REG-006, REG-007, VMG-002, VMG-003, VMG-004
+// Implements: UI-022, ADB-003, ADB-006, REG-005, REG-006, REG-007, VMG-002, VMG-003, VMG-004
 import 'package:flutter/material.dart';
 
 import '../../core/errors.dart';
+import '../../core/ist.dart';
+import '../../core/liters.dart';
 import '../../core/strings.dart';
+import '../../core/tables.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../../services.dart';
+import '../common/entry_detail_screen.dart';
 import 'audit_screen.dart';
+import 'daily_screen.dart';
 import 'edit_vendor_screen.dart';
 
-/// UI-022: profile, status and its history (including earlier rejection reasons, REG-007) and the admin's actions on one vendor.
-/// Later checklist items add the month grid, rate, log-on-behalf and chart sections here.
-// @req UI-022, ADB-003, REG-007
-class VendorDetailScreen extends StatelessWidget {
-  const VendorDetailScreen({super.key, required this.vendorId});
+/// UI-022: profile, status and its history (including earlier rejection reasons, REG-007), a day-by-day grid of the vendor's liters
+/// for any month (ADB-003, ADB-006) and the admin's actions on one vendor.
+/// Later checklist items add the rate, log-on-behalf and chart sections here.
+// @req UI-022, ADB-003, ADB-006, REG-007
+class VendorDetailScreen extends StatefulWidget {
+  const VendorDetailScreen({super.key, required this.vendorId, this.initialMonth});
 
   final String vendorId;
+  final String? initialMonth;
+
+  @override
+  State<VendorDetailScreen> createState() => _VendorDetailScreenState();
+}
+
+// @req UI-022, ADB-003, ADB-006, REG-007
+class _VendorDetailScreenState extends State<VendorDetailScreen> {
+  late String _month = widget.initialMonth ?? Ist.monthKey(Ist.now());
+  String? _flag;
 
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<Vendor?>(
-      stream: svc.vendors.watch(vendorId),
+      stream: svc.vendors.watch(widget.vendorId),
       builder: (context, snap) {
         final vendor = snap.data;
         return Scaffold(
@@ -60,6 +76,7 @@ class VendorDetailScreen extends StatelessWidget {
         Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: BigButton(label: context.tr('vendor.deactivate'), icon: Icons.block, outlined: true, onPressed: () => _deactivate(context, v))),
       if (v.status == 'deactivated')
         Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: BigButton(label: context.tr('vendor.reactivate'), icon: Icons.restart_alt, onPressed: () => _reactivate(context, v))),
+      ..._monthGrid(context, v),
       SectionTitle(context.tr('vendor.history')),
       Card(
         child: Column(children: [
@@ -77,6 +94,80 @@ class VendorDetailScreen extends StatelessWidget {
         child: BigButton(label: context.tr('audit.title'), icon: Icons.history, outlined: true, onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AuditScreen(vendorId: v.uid)))),
       ),
     ];
+  }
+
+  /// A day-by-day grid of this vendor's liters per slot for the chosen month; tapping a cell opens the entry (ADB-003).
+  List<Widget> _monthGrid(BuildContext context, Vendor v) {
+    return [
+      SectionTitle(context.tr('vendor.entries')),
+      MonthSwitcher(month: _month, onChanged: (m) => setState(() => _month = m)),
+      SizedBox(
+        height: 52,
+        child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 12), children: [
+          for (final f in [null, ...kEntryFlags])
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+              child: ChoiceChip(label: Text(f == null ? context.tr('vendors.all') : context.tr('flag.$f')), selected: _flag == f, onSelected: (_) => setState(() => _flag = f)),
+            ),
+        ]),
+      ),
+      StreamBuilder<List<Entry>>(
+        stream: svc.entries.watchVendorMonth(v.uid, _month),
+        builder: (context, snap) {
+          if (snap.hasError) return ErrorView(message: errorText(context, snap.error!));
+          if (!snap.hasData) return const LoadingView();
+          final entries = filterByFlag(snap.data!, _flag);
+          final rows = buildDayRows(_month, entries, today: Ist.today()).where((r) => !r.isEmpty || _flag == null).toList();
+          final total = Liters.sum(entries.where((e) => e.counts).map((e) => e.liters));
+          return Column(children: [
+            Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: StatTile(label: '${context.tr('home.monthTotal')} · ${context.strings.month(_month)}', value: context.strings.liters(total))),
+            const SizedBox(height: 8),
+            Card(
+              child: Column(children: [
+                _gridHeader(context),
+                for (final r in rows) _gridRow(context, r),
+              ]),
+            ),
+          ]);
+        },
+      ),
+    ];
+  }
+
+  Widget _gridHeader(BuildContext context) {
+    final style = Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      child: Row(children: [
+        SizedBox(width: 44, child: Text(context.tr('vendor.day'), style: style)),
+        for (final s in Slot.values) Expanded(child: Text(context.tr('slot.${s.name}'), style: style, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis)),
+        SizedBox(width: 56, child: Text(context.tr('daily.total'), style: style, textAlign: TextAlign.end, maxLines: 1)),
+      ]),
+    );
+  }
+
+  Widget _gridRow(BuildContext context, DayRow r) {
+    Widget cell(Slot s) {
+      final e = r.bySlot[s];
+      return Expanded(
+        child: InkWell(
+          onTap: e == null ? null : () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => EntryDetailScreen(entryId: e.id))),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: Text(e == null ? '—' : e.liters.toStringAsFixed(1), textAlign: TextAlign.center, style: TextStyle(fontWeight: e == null ? FontWeight.w400 : FontWeight.w700, color: e != null && e.edited ? Colors.orange.shade800 : null)),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: Row(children: [
+        SizedBox(width: 44, child: Text(r.date.substring(8))),
+        for (final s in Slot.values) cell(s),
+        SizedBox(width: 56, child: Text(r.bySlot.isEmpty ? '—' : r.total.toStringAsFixed(1), textAlign: TextAlign.end, style: const TextStyle(fontWeight: FontWeight.w800))),
+      ]),
+    );
   }
 
   List<Widget> _pendingActions(BuildContext context, Vendor v) => [

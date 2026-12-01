@@ -9,7 +9,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | GEN-002 | Mobile platforms | Must | code/app/pubspec.yaml<br>code/tool/apply_platform_config.mjs | code/tool/test/platform_config.test.mjs |
 | GEN-003 | Backend services | Must | code/app/lib/main.dart<br>code/app/lib/services.dart<br>code/app/pubspec.yaml<br>code/firebase/.firebaserc<br>code/firebase/firebase.json<br>code/functions/package.json<br>code/functions/src/firebase.ts<br>code/functions/src/index.ts<br>code/functions/tsconfig.json | code/tool/test/firebase_config.test.mjs |
 | GEN-004 | Roles | Must | code/functions/src/domain/session.ts<br>code/functions/src/guards.ts | code/functions/test-integration/auth_registration.test.ts<br>code/functions/test/session_registration.test.ts |
-| GEN-005 | Unit of measure | Must | code/app/lib/core/liters.dart<br>code/functions/src/domain/liters.ts | code/app/test/core_vectors_test.dart<br>code/contract/vectors/liters.json<br>code/functions/test/time_liters.test.ts |
+| GEN-005 | Unit of measure | Must | code/app/lib/core/liters.dart<br>code/functions/src/domain/liters.ts<br>code/functions/src/domain/totals.ts | code/app/test/core_vectors_test.dart<br>code/contract/vectors/liters.json<br>code/functions/test/time_liters.test.ts<br>code/functions/test/totals.test.ts |
 | GEN-006 | Business time zone | Must | code/app/lib/core/ist.dart<br>code/functions/src/domain/time.ts | code/app/test/core_vectors_test.dart<br>code/contract/vectors/time.json<br>code/functions/test/time_liters.test.ts |
 | GEN-007 | Month definition | Must | code/app/lib/core/ist.dart<br>code/functions/src/domain/time.ts | code/app/test/core_vectors_test.dart<br>code/contract/vectors/time.json<br>code/functions/test/time_liters.test.ts |
 | AUTH-001 | Phone OTP sign-in | Must | code/app/assets/l10n/en/auth.json<br>code/app/assets/l10n/te/auth.json<br>code/app/lib/auth/phone_auth.dart<br>code/app/lib/core/validators.dart<br>code/app/lib/screens/common/login_screen.dart<br>code/functions/src/domain/validation.ts<br>code/functions/src/guards.ts | code/app/test/auth_flow_test.dart<br>code/functions/test/session_registration.test.ts |
@@ -43,15 +43,15 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | LOG-006 | Entry contents | Must | code/app/lib/data/api.dart<br>code/app/lib/data/draft_entry.dart<br>code/app/lib/data/submission_service.dart<br>code/functions/src/domain/entries.ts<br>code/functions/src/handlers/entries.ts | code/functions/test-integration/entries.test.ts<br>code/functions/test/create_entry.test.ts |
 | LOG-007 | Submit confirmation | Must | code/app/lib/screens/vendor/log_delivery_screen.dart | — |
 | LOG-008 | Slot uniqueness enforced by server | Must | code/app/lib/core/ids.dart<br>code/app/lib/core/ist.dart<br>code/app/lib/data/api.dart<br>code/app/lib/data/draft_entry.dart<br>code/app/lib/data/submission_service.dart<br>code/functions/src/domain/entries.ts<br>code/functions/src/domain/time.ts<br>code/functions/src/handlers/entries.ts | code/app/test/core_vectors_test.dart<br>code/app/test/logging_test.dart<br>code/contract/vectors/time.json<br>code/functions/test-integration/entries.test.ts<br>code/functions/test/create_entry.test.ts<br>code/functions/test/time_liters.test.ts |
-| LOG-009 | No delete; admin void | Must | code/functions/src/domain/validation.ts | code/functions/test/create_entry.test.ts |
+| LOG-009 | No delete; admin void | Must | code/functions/src/domain/totals.ts<br>code/functions/src/domain/validation.ts | code/app/test/tables_test.dart<br>code/functions/test-integration/totals.test.ts<br>code/functions/test/create_entry.test.ts<br>code/functions/test/totals.test.ts |
 | LOG-010 | Unusual quantity warning | Could | code/app/lib/core/unusual_quantity.dart<br>code/app/lib/screens/vendor/log_delivery_screen.dart | code/app/test/logging_test.dart |
 | PHO-001 | Photo mandatory for vendor entries | Must | code/app/lib/screens/vendor/log_delivery_screen.dart<br>code/functions/src/domain/entries.ts<br>code/functions/src/handlers/entries.ts | code/functions/test-integration/entries.test.ts<br>code/functions/test/create_entry.test.ts |
 | PHO-002 | Camera only | Must | code/app/lib/media/camera_capture.dart<br>code/app/lib/screens/vendor/log_delivery_screen.dart<br>code/tool/apply_platform_config.mjs | code/tool/test/platform_config.test.mjs |
 | PHO-003 | Date/time stamp on photo | Must | code/app/lib/media/photo_stamper.dart<br>code/app/lib/screens/vendor/log_delivery_screen.dart | code/app/test/logging_test.dart |
-| PHO-004 | GPS location | Must | code/app/assets/l10n/en/vendor.json<br>code/app/assets/l10n/te/vendor.json<br>code/app/lib/media/location_service.dart<br>code/app/lib/screens/vendor/log_delivery_screen.dart<br>code/functions/src/domain/entries.ts<br>code/functions/src/handlers/entries.ts<br>code/tool/apply_platform_config.mjs | code/functions/test-integration/entries.test.ts<br>code/functions/test/create_entry.test.ts<br>code/tool/test/platform_config.test.mjs |
+| PHO-004 | GPS location | Must | code/app/assets/l10n/en/vendor.json<br>code/app/assets/l10n/te/vendor.json<br>code/app/lib/media/location_service.dart<br>code/app/lib/screens/common/entry_detail_screen.dart<br>code/app/lib/screens/vendor/log_delivery_screen.dart<br>code/functions/src/domain/entries.ts<br>code/functions/src/handlers/entries.ts<br>code/tool/apply_platform_config.mjs | code/functions/test-integration/entries.test.ts<br>code/functions/test/create_entry.test.ts<br>code/tool/test/platform_config.test.mjs |
 | PHO-005 | Photo compression | Must | code/app/lib/media/photo_stamper.dart<br>code/app/lib/screens/vendor/log_delivery_screen.dart<br>code/firebase/storage.rules | code/firebase/test/rules.test.ts |
 | PHO-006 | Photo storage and access | Must | code/app/lib/core/slot_rules.dart<br>code/app/lib/data/submission_service.dart<br>code/firebase/storage.rules<br>code/functions/src/domain/entries.ts<br>code/functions/src/firebase.ts<br>code/functions/src/handlers/entries.ts | code/app/test/logging_test.dart<br>code/contract/vectors/slots.json<br>code/firebase/test/rules.test.ts<br>code/functions/test-integration/entries.test.ts<br>code/functions/test/create_entry.test.ts |
-| PHO-007 | Photo viewer | Must | — | — |
+| PHO-007 | Photo viewer | Must | code/app/lib/core/storage_image.dart<br>code/app/lib/screens/common/entry_detail_screen.dart | — |
 | PHO-008 | Retake before submit | Must | code/app/lib/media/camera_capture.dart<br>code/app/lib/screens/vendor/log_delivery_screen.dart | — |
 | PHO-009 | Clock tamper check | Should | code/functions/src/domain/entries.ts<br>code/functions/src/handlers/entries.ts | code/functions/test-integration/entries.test.ts<br>code/functions/test/create_entry.test.ts |
 | EDT-001 | Vendor edit | Must | code/functions/src/domain/editWindow.ts<br>code/functions/src/domain/validation.ts | code/functions/test/edit_window.test.ts |
@@ -61,7 +61,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | EDT-005 | Admin flagged on vendor edit | Must | — | — |
 | EDT-006 | Edit review list | Must | — | — |
 | EDT-007 | Revision history view | Should | — | — |
-| EDT-008 | Totals follow latest value | Must | — | — |
+| EDT-008 | Totals follow latest value | Must | code/functions/src/domain/totals.ts | code/functions/test-integration/totals.test.ts<br>code/functions/test/totals.test.ts |
 | EDT-009 | Date and slot immutable | Must | code/functions/src/domain/editWindow.ts | code/functions/test/edit_window.test.ts |
 | OFF-001 | Save offline | Must | code/app/lib/data/draft_entry.dart<br>code/app/lib/data/file_pending_store.dart<br>code/app/lib/data/pending_store.dart<br>code/app/lib/data/submission_service.dart<br>code/app/lib/screens/vendor/log_delivery_screen.dart | code/app/test/logging_test.dart<br>code/app/test/offline_sync_test.dart |
 | OFF-002 | Automatic sync | Must | code/app/lib/data/background_sync.dart<br>code/app/lib/data/sync_service.dart<br>code/app/lib/main.dart<br>code/app/lib/services.dart | code/app/test/offline_sync_test.dart |
@@ -71,21 +71,21 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | OFF-006 | Unsynced data protection | Must | code/app/lib/data/file_pending_store.dart<br>code/app/lib/data/pending_store.dart<br>code/app/lib/screens/common/settings_screen.dart<br>code/app/lib/screens/vendor/vendor_home_screen.dart<br>code/app/lib/services.dart | code/app/test/offline_sync_test.dart |
 | OFF-007 | Offline viewing | Should | code/app/lib/core/app_shell.dart<br>code/app/lib/core/widgets.dart<br>code/app/lib/main.dart | — |
 | VDB-001 | Vendor Home summary | Must | code/app/lib/screens/vendor/vendor_home_screen.dart | — |
-| VDB-002 | Monthly history | Must | code/app/lib/core/widgets.dart | — |
-| VDB-003 | Entry detail (vendor) | Must | — | — |
+| VDB-002 | Monthly history | Must | code/app/lib/core/tables.dart<br>code/app/lib/core/widgets.dart<br>code/app/lib/screens/vendor/history_screen.dart | code/app/test/tables_test.dart |
+| VDB-003 | Entry detail (vendor) | Must | code/app/lib/screens/common/entry_detail_screen.dart<br>code/app/lib/screens/vendor/history_screen.dart | — |
 | VDB-004 | Amount (when priced) | Should | — | — |
 | VDB-005 | Own data only | Must | code/firebase/firestore.rules | code/firebase/test/rules.test.ts |
 | ADB-001 | Admin Home summary | Must | code/app/lib/screens/admin/admin_home_screen.dart | — |
-| ADB-002 | Per-vendor monthly table | Must | — | — |
-| ADB-003 | Vendor detail (admin) | Must | code/app/lib/screens/admin/vendor_detail_screen.dart | — |
-| ADB-004 | Daily view | Must | — | — |
+| ADB-002 | Per-vendor monthly table | Must | code/app/lib/core/tables.dart<br>code/app/lib/screens/admin/monthly_table_screen.dart | code/app/test/tables_test.dart |
+| ADB-003 | Vendor detail (admin) | Must | code/app/lib/core/tables.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart<br>code/app/lib/screens/common/entry_detail_screen.dart | code/app/test/tables_test.dart |
+| ADB-004 | Daily view | Must | code/app/lib/core/tables.dart<br>code/app/lib/screens/admin/daily_screen.dart | code/app/test/tables_test.dart |
 | ADB-005 | Missed slots list | Must | — | — |
-| ADB-006 | Flag filter | Should | code/app/lib/core/widgets.dart | — |
-| ADB-007 | Money columns only when priced | Should | — | — |
-| ADB-008 | Server-maintained totals | Must | — | — |
+| ADB-006 | Flag filter | Should | code/app/lib/core/tables.dart<br>code/app/lib/core/widgets.dart<br>code/app/lib/screens/admin/daily_screen.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart | code/app/test/tables_test.dart |
+| ADB-007 | Money columns only when priced | Should | code/app/lib/screens/admin/monthly_table_screen.dart | — |
+| ADB-008 | Server-maintained totals | Must | code/functions/src/domain/totals.ts<br>code/functions/src/handlers/totalsJobs.ts<br>code/functions/src/totals.ts | code/functions/test-integration/totals.test.ts<br>code/functions/test-integration/zz_scale.test.ts<br>code/functions/test/totals.test.ts |
 | PRC-001 | Set rate per vendor | Should | — | — |
-| PRC-002 | Rate history | Should | — | — |
-| PRC-003 | Hide money when not fully priced | Must | — | code/app/test/models_test.dart |
+| PRC-002 | Rate history | Should | code/functions/src/domain/totals.ts<br>code/functions/src/totals.ts | code/functions/test-integration/totals.test.ts<br>code/functions/test/totals.test.ts |
+| PRC-003 | Hide money when not fully priced | Must | code/app/lib/screens/admin/monthly_table_screen.dart<br>code/functions/src/domain/totals.ts<br>code/functions/src/totals.ts | code/app/test/models_test.dart<br>code/functions/test-integration/totals.test.ts<br>code/functions/test/totals.test.ts |
 | PRC-004 | End a rate | Could | — | — |
 | PRC-005 | Vendor sees amount | Should | — | — |
 | PRC-006 | No payment features | Must | — | — |
@@ -105,9 +105,9 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | RPT-004 | Report header and rules | Must | — | — |
 | RPT-005 | Share/save | Must | — | — |
 | RPT-006 | Report language | Should | — | — |
-| CHT-001 | Vendor: daily chart | Should | — | — |
+| CHT-001 | Vendor: daily chart | Should | code/app/lib/core/tables.dart | — |
 | CHT-002 | Vendor: 6-month trend | Could | — | — |
-| CHT-003 | Admin: daily farm total | Should | — | — |
+| CHT-003 | Admin: daily farm total | Should | code/app/lib/core/tables.dart | — |
 | CHT-004 | Admin: vendor comparison | Should | — | — |
 | CHT-005 | Admin: single vendor daily chart | Could | — | — |
 | CHT-006 | Liters only | Must | — | — |
@@ -131,8 +131,8 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | UI-007 | Deactivated | Must | code/app/lib/screens/common/status_screens.dart | — |
 | UI-010 | Vendor Home | Must | code/app/lib/screens/vendor/vendor_home_screen.dart | — |
 | UI-011 | Log delivery | Must | code/app/lib/media/camera_capture.dart<br>code/app/lib/screens/vendor/log_delivery_screen.dart | — |
-| UI-012 | History | Must | — | — |
-| UI-013 | Entry detail | Must | — | — |
+| UI-012 | History | Must | code/app/lib/screens/vendor/history_screen.dart | — |
+| UI-013 | Entry detail | Must | code/app/lib/screens/common/entry_detail_screen.dart | — |
 | UI-014 | Vendor charts | Should | — | — |
 | UI-015 | Settings | Must | code/app/lib/screens/common/settings_screen.dart | — |
 | UI-016 | Sync conflict | Must | code/app/lib/screens/vendor/attention_screen.dart | — |
@@ -141,21 +141,21 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | UI-022 | Vendor detail | Must | code/app/lib/screens/admin/edit_vendor_screen.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart | — |
 | UI-023 | Approvals | Must | code/app/lib/screens/admin/approvals_screen.dart | — |
 | UI-024 | Edits to review | Must | — | — |
-| UI-025 | Daily view | Must | — | — |
+| UI-025 | Daily view | Must | code/app/lib/screens/admin/daily_screen.dart | — |
 | UI-026 | Missed slots | Must | — | — |
 | UI-027 | Alerts | Must | — | — |
 | UI-028 | Reports | Must | — | — |
 | UI-029 | Admin settings | Must | — | — |
 | UI-030 | Log on behalf | Must | — | — |
 | UI-031 | Audit log | Should | code/app/lib/screens/admin/audit_screen.dart | — |
-| UI-032 | Entry detail (admin) | Must | — | — |
+| UI-032 | Entry detail (admin) | Must | code/app/lib/screens/common/entry_detail_screen.dart | — |
 | UI-040 | Field-friendly design | Must | code/app/lib/core/errors.dart<br>code/app/lib/core/liters.dart<br>code/app/lib/core/theme.dart<br>code/app/lib/core/widgets.dart<br>code/app/lib/screens/vendor/liters_keypad.dart | code/app/test/shell_test.dart |
 | SEC-001 | Data isolation | Must | code/firebase/firestore.rules<br>code/firebase/storage.rules | code/firebase/test/rules.test.ts |
 | SEC-002 | Only active vendors write | Must | code/firebase/firestore.rules<br>code/firebase/storage.rules<br>code/functions/src/guards.ts<br>code/functions/src/handlers/entries.ts | code/firebase/test/rules.test.ts<br>code/functions/test-integration/entries.test.ts |
 | SEC-003 | Server-side edit window | Must | code/functions/src/domain/editWindow.ts | code/functions/test/edit_window.test.ts |
 | SEC-004 | Protected fields | Must | code/app/lib/core/errors.dart<br>code/firebase/firestore.rules | code/firebase/test/rules.test.ts |
 | SEC-005 | Immutable audit data | Must | code/firebase/firestore.rules | code/firebase/test/rules.test.ts |
-| SEC-006 | Private photos | Must | code/firebase/storage.rules | code/firebase/test/rules.test.ts |
+| SEC-006 | Private photos | Must | code/app/lib/core/storage_image.dart<br>code/firebase/storage.rules | code/firebase/test/rules.test.ts |
 | SEC-007 | App Check | Should | code/app/lib/main.dart | — |
 | SEC-008 | Privacy notice and consent | Must | code/app/lib/screens/common/signup_screen.dart<br>code/functions/src/handlers/auth.ts | code/functions/test-integration/auth_registration.test.ts |
 | SEC-009 | Transport security | Must | code/tool/apply_platform_config.mjs | code/tool/test/platform_config.test.mjs |
@@ -163,7 +163,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | DATA-002 | vendors/{uid} | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/store/mappers.ts | code/app/test/models_test.dart |
 | DATA-003 | entries/{vendorId_yyyyMMdd_slot} | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/handlers/entries.ts<br>code/functions/src/store/mappers.ts | code/app/test/models_test.dart |
 | DATA-004 | entries/{id}/revisions/{n} | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/handlers/entries.ts<br>code/functions/src/store/mappers.ts | — |
-| DATA-005 | totals | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts | code/app/test/models_test.dart |
+| DATA-005 | totals | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/totals.ts<br>code/functions/src/domain/types.ts<br>code/functions/src/handlers/totalsJobs.ts<br>code/functions/src/totals.ts | code/app/test/models_test.dart<br>code/functions/test-integration/totals.test.ts<br>code/functions/test/totals.test.ts |
 | DATA-006 | rates/{vendorId}/history/{id} | Should | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/store/mappers.ts | — |
 | DATA-007 | settings/app | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/store/mappers.ts | code/app/test/models_test.dart |
 | DATA-008 | alerts/{id} | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/notify.ts | — |
@@ -173,9 +173,9 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | DATA-012 | Retention | Must | — | — |
 | DATA-013 | Indexes | Must | code/firebase/firestore.indexes.json | code/tool/test/firebase_config.test.mjs |
 | DATA-014 | schedulerMarkers/{key} | Must | — | — |
-| NFR-001 | Screen load time | Must | — | — |
+| NFR-001 | Screen load time | Must | — | code/functions/test-integration/zz_scale.test.ts |
 | NFR-002 | Submission time | Must | code/app/lib/data/submission_service.dart | — |
-| NFR-003 | Scale | Must | — | — |
+| NFR-003 | Scale | Must | — | code/functions/test-integration/zz_scale.test.ts |
 | NFR-004 | Low-end devices | Should | — | — |
 | NFR-005 | Usability | Should | code/app/lib/screens/vendor/log_delivery_screen.dart | — |
 | NFR-006 | Accessibility | Should | code/app/lib/core/theme.dart<br>code/app/lib/core/widgets.dart | code/app/test/shell_test.dart |

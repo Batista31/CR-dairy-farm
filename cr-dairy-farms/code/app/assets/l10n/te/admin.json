@@ -41,5 +41,21 @@
   "audit.action.void_entry": "నమోదును రద్దు చేశారు",
   "audit.action.set_rate": "రేటు నిర్ణయించారు",
   "audit.action.end_rate": "రేటును ముగించారు",
-  "audit.action.change_settings": "సెట్టింగ్‌లు మార్చారు"
+  "audit.action.change_settings": "సెట్టింగ్‌లు మార్చారు",
+  "admin.home.today": "ఈ రోజు",
+  "admin.home.month": "ఈ నెల ఇప్పటి వరకు",
+  "admin.home.activeVendors": "యాక్టివ్ విక్రేతలు",
+  "admin.home.loggedToday": "ఈ రోజు ఉదయం + సాయంత్రం నమోదైనవి",
+  "daily.total": "మొత్తం",
+  "monthly.title": "నెలవారీ మొత్తాలు",
+  "monthly.grandTotal": "అన్ని విక్రేతలు",
+  "monthly.days": "{days} రోజులు",
+  "monthly.entries": "{count} నమోదులు",
+  "monthly.last": "చివరిది: {when}",
+  "monthly.flags": "{count} సమీక్షకు",
+  "monthly.rateMissing": "కొన్ని రోజులకు రేటు లేదు",
+  "monthly.sortName": "పేరు ప్రకారం",
+  "monthly.sortLiters": "లీటర్ల ప్రకారం",
+  "vendor.day": "రోజు",
+  "vendor.entries": "డెలివరీలు"
 }

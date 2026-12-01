@@ -11,6 +11,7 @@ import '../../core/widgets.dart';
 import '../../data/draft_entry.dart';
 import '../../data/models.dart';
 import '../../services.dart';
+import '../common/entry_detail_screen.dart';
 import 'attention_screen.dart';
 import 'log_delivery_screen.dart';
 
@@ -88,10 +89,12 @@ class _VendorHomeScreenState extends State<VendorHomeScreen> {
           stream: svc.totals.watchVendorMonth(_uid, month),
           builder: (context, snap) {
             final liters = snap.data?.liters ?? 0;
+            final days = snap.data?.daysLogged ?? 0;
+            final pendingText = pendingLiters > 0 ? context.tr('home.pendingLiters', {'liters': context.strings.liters(pendingLiters)}) : null;
             return StatTile(
               label: '${context.tr('home.monthTotal')} · ${context.strings.month(month)}',
               value: context.strings.liters(liters),
-              sub: pendingLiters > 0 ? context.tr('home.pendingLiters', {'liters': context.strings.liters(pendingLiters)}) : null,
+              sub: [context.tr('home.daysLogged', {'days': days}), if (pendingText != null) pendingText].join('  ·  '),
             );
           },
         ),
@@ -125,6 +128,7 @@ class _VendorHomeScreenState extends State<VendorHomeScreen> {
             if (entry.adminEntered) FlagChip('admin_entered'),
           ]),
           trailing: Text(context.strings.liters(entry.liters), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+          onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => EntryDetailScreen(entryId: entry.id))),
         ),
       );
     }

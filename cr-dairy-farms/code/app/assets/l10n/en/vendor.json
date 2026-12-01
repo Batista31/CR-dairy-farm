@@ -53,5 +53,17 @@
   "attention.noFreeSlot": "No free slot left on that day",
   "attention.discard": "Discard my delivery",
   "attention.discardConfirm": "Discard this delivery and its photo?",
-  "attention.failed": "Could not be saved"
+  "attention.failed": "Could not be saved",
+  "entry.photo": "Photo",
+  "entry.location": "Location",
+  "entry.viewOnMap": "View on map",
+  "entry.needsReview": "Edited – needs review",
+  "entry.voidReason": "Reason it was cancelled",
+  "entry.slot": "Delivery",
+  "entry.date": "Date",
+  "entry.captured": "Photo taken",
+  "entry.received": "Received by the farm",
+  "entry.note": "Note",
+  "entry.enteredBy": "Entered by",
+  "home.daysLogged": "{days} days logged"
 }

@@ -18,9 +18,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## Status
 
-- **Last completed:** B5.5 · Pending badge, logout warning, offline viewing banner
+- **Last completed:** B6.9 · Performance check at 200 vendors
 - **In progress:** none
-- **Next:** B6.1
+- **Next:** B7.1
 
 ## Progress log
 
@@ -35,6 +35,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 | 2026-12-02 | B3.1, B3.2, B3.3, B3.4, B3.5, B3.6 | reviewVendor + editVendorProfile functions with audit log (14 emulator integration tests pass, 37 unit tests pass); admin screens: approvals, vendors list+filter+search, vendor detail, edit profile, audit log. Dart not compiled |
 | 2026-12-02 | B4.1, B4.2, B4.3, B4.4, B4.5, B4.6, B4.7, B4.8 | createEntry function (entry planner + 23 emulator integration tests incl. Storage, conflicts, late sync, clock mismatch; 52 unit tests). Dart: slot rules, vendor home, 4-step log screen, camera, stamper+compression, GPS, number pad, submission service. Dart not compiled |
 | 2026-12-02 | B5.1, B5.2, B5.3, B5.4, B5.5 | FilePendingStore (atomic JSON + photos), SyncService (1/2/5/15/30 min backoff, connectivity/resume/timer/WorkManager triggers, oldest first, conflicts parked), conflict screen, banners, discard on logout. Server side already covered by createEntry integration tests (late_sync, conflict). Dart not compiled |
+| 2026-12-02 | B6.1, B6.2, B6.3, B6.4, B6.5, B6.6, B6.7, B6.8, B6.9 | Totals trigger + nightly recompute + admin repair callable (29 emulator integration tests incl. 200 vendors x 4 deliveries: full recompute 7 s, dashboard reads 24-46 ms). Dart dashboards, tables logic, private photo viewer. Dart not compiled |
 
 ---
 
@@ -102,15 +103,15 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## B6 · Totals & dashboards
 
-- [ ] **B6.1** · Server aggregates (daily/monthly per vendor and farm) + nightly recompute — ADB-008, DATA-005
-- [ ] **B6.2** · Vendor Home month summary — VDB-001
-- [ ] **B6.3** · Vendor monthly history — UI-012, VDB-002
-- [ ] **B6.4** · Entry detail (vendor) + photo viewer — UI-013, VDB-003, PHO-007
-- [ ] **B6.5** · Admin Home summary & badges — UI-020, ADB-001
-- [ ] **B6.6** · Per-vendor monthly table — ADB-002
-- [ ] **B6.7** · Vendor detail month grid + admin entry detail — ADB-003, UI-032
-- [ ] **B6.8** · Daily view + flag filters — UI-025, ADB-004, ADB-006
-- [ ] **B6.9** · Performance check at 200 vendors — NFR-001, NFR-003
+- [x] **B6.1** · Server aggregates (daily/monthly per vendor and farm) + nightly recompute — ADB-008, DATA-005
+- [x] **B6.2** · Vendor Home month summary — VDB-001
+- [x] **B6.3** · Vendor monthly history — UI-012, VDB-002
+- [x] **B6.4** · Entry detail (vendor) + photo viewer — UI-013, VDB-003, PHO-007
+- [x] **B6.5** · Admin Home summary & badges — UI-020, ADB-001
+- [x] **B6.6** · Per-vendor monthly table — ADB-002
+- [x] **B6.7** · Vendor detail month grid + admin entry detail — ADB-003, UI-032
+- [x] **B6.8** · Daily view + flag filters — UI-025, ADB-004, ADB-006
+- [x] **B6.9** · Performance check at 200 vendors — NFR-001, NFR-003
 
 ## B7 · Edits, revisions & admin entries
 
