@@ -1,4 +1,4 @@
-// Implements: GEN-003
+// Implements: GEN-003, OFF-002, OFF-006
 // The app's shared services: Firebase access, repositories and the signed-in session, created once at start-up.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -11,7 +11,15 @@ import 'data/api.dart';
 import 'data/pending_store.dart';
 import 'data/repositories.dart';
 import 'data/submission_service.dart';
+import 'data/sync_service.dart';
 import 'media/location_service.dart';
+
+/// True when the phone has some kind of connection (it may still be too weak to upload).
+// @req OFF-002
+Future<bool> deviceIsOnline() async {
+  final r = await Connectivity().checkConnectivity();
+  return r.isNotEmpty && !r.every((c) => c == ConnectivityResult.none);
+}
 
 // @req GEN-003
 class Services {
@@ -30,16 +38,19 @@ class Services {
     required this.session,
     required this.pending,
     required this.submission,
+    required this.sync,
     required this.location,
   });
 
-  factory Services.live() {
+  /// [pending] is the on-phone queue (a [FilePendingStore] in the app, so it survives restarts).
+  factory Services.live({required PendingStore pending}) {
     final auth = FirebaseAuth.instance;
     final db = FirebaseFirestore.instance;
     final api = Api.instance();
     final users = UserRepository(db);
     final vendors = VendorRepository(db);
-    final pending = InMemoryPendingStore();
+    final session = SessionController(auth: auth, api: api, vendors: vendors, users: users);
+    final submission = SubmissionService(api: api, storage: FirebaseStorage.instance, pending: pending, isOnline: deviceIsOnline);
     return Services(
       auth: auth,
       api: api,
@@ -52,16 +63,14 @@ class Services {
       alerts: AlertRepository(db),
       audit: AuditRepository(db),
       phone: FirebasePhoneAuthGateway(auth),
-      session: SessionController(auth: auth, api: api, vendors: vendors, users: users),
+      session: session,
       pending: pending,
-      submission: SubmissionService(
-        api: api,
-        storage: FirebaseStorage.instance,
-        pending: pending,
-        isOnline: () async {
-          final r = await Connectivity().checkConnectivity();
-          return r.isNotEmpty && !r.every((c) => c == ConnectivityResult.none);
-        },
+      submission: submission,
+      sync: SyncService(
+        store: pending,
+        attempt: submission.attempt,
+        isOnline: deviceIsOnline,
+        currentVendorId: () => session.phase == SessionPhase.active ? session.uid : null,
       ),
       location: LocationService(),
     );
@@ -81,10 +90,21 @@ class Services {
   final SessionController session;
   final PendingStore pending;
   final SubmissionService submission;
+  final SyncService sync;
   final LocationService location;
 
-  /// Number of entries saved on this phone but not uploaded yet (replaced by the sync service in the offline block, OFF-006).
-  Future<int> Function() pendingEntryCount = () async => 0;
+  /// Deliveries of the signed-in vendor saved on this phone but not uploaded yet (OFF-006).
+  Future<int> pendingEntryCount() async {
+    final id = session.uid;
+    if (id == null) return 0;
+    return (await pending.all()).where((d) => d.vendorId == id).length;
+  }
+
+  /// Throws away everything still waiting on this phone for the signed-in vendor; done when they log out (OFF-006).
+  Future<void> discardPending() async {
+    final id = session.uid;
+    if (id != null) await pending.clearFor(id);
+  }
 }
 
 /// The one instance used by screens. Tests replace it with fakes.

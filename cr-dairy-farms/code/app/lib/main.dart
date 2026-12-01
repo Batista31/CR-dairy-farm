@@ -1,4 +1,4 @@
-// Implements: GEN-003, NFR-008, SEC-007, AUTH-005, AUTH-006
+// Implements: GEN-003, NFR-008, SEC-007, AUTH-005, AUTH-006, OFF-002, OFF-007, DATA-010
 import 'dart:ui';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -12,12 +12,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'auth/session_controller.dart';
 import 'core/strings.dart';
+import 'data/background_sync.dart';
+import 'data/file_pending_store.dart';
 import 'firebase_options.dart';
 import 'screens/common/root_gate.dart';
 import 'services.dart';
 
 /// Starts Firebase, App Check (SEC-007) and crash reporting without personal data (NFR-008), then restores the session (AUTH-005).
-// @req GEN-003, NFR-008, SEC-007, AUTH-005
+// @req GEN-003, NFR-008, SEC-007, AUTH-005, OFF-002, OFF-007, DATA-010
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -33,9 +35,14 @@ Future<void> main() async {
     return true;
   };
   await _clearCachedDataIfLoggedOut();
+  // Everything already loaded stays readable without a connection (OFF-007).
+  FirebaseFirestore.instance.settings = const Settings(persistenceEnabled: true, cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED);
   await localeController.restore();
-  svc = Services.live();
+  svc = Services.live(pending: await FilePendingStore.open());
+  svc.session.onResume = () => svc.sync.syncNow(force: true);
   svc.session.start();
+  svc.sync.start();
+  await registerBackgroundSync();
   runApp(const CrDairyApp(home: RootGate()));
 }
 

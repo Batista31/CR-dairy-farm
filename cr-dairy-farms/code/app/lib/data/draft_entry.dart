@@ -42,10 +42,10 @@ class DraftEntry {
   String get entryId => Ist.entryId(vendorId, date, slot);
   String get photoPath => SlotRules.photoPath(vendorId, date, slot, revision);
 
-  DraftEntry copyWith({int? revision, bool? offline, String? photoFile}) => DraftEntry(
-        clientRequestId: clientRequestId,
+  DraftEntry copyWith({int? revision, bool? offline, String? photoFile, Slot? slot, String? clientRequestId}) => DraftEntry(
+        clientRequestId: clientRequestId ?? this.clientRequestId,
         vendorId: vendorId,
-        slot: slot,
+        slot: slot ?? this.slot,
         liters: liters,
         photoFile: photoFile ?? this.photoFile,
         capturedAt: capturedAt,

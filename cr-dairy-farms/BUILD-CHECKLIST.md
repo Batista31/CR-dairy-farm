@@ -18,9 +18,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## Status
 
-- **Last completed:** B4.8 · Upload: storage path, entry fields, server receive time, clock-mismatch flag
+- **Last completed:** B5.5 · Pending badge, logout warning, offline viewing banner
 - **In progress:** none
-- **Next:** B5.1
+- **Next:** B6.1
 
 ## Progress log
 
@@ -34,6 +34,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 | 2026-12-02 | B2.1, B2.2, B2.3, B2.4, B2.5, B2.6, B2.7, B2.8 | Phone-OTP login state machine, session controller (restore, 60 s re-check), sign-up, pending/rejected/deactivated screens, settings+logout; server: bootstrapSession and registerVendor with notification core. 8 emulator integration tests pass, 30 unit tests pass. Dart screens/tests written, not compiled (no Flutter SDK here) |
 | 2026-12-02 | B3.1, B3.2, B3.3, B3.4, B3.5, B3.6 | reviewVendor + editVendorProfile functions with audit log (14 emulator integration tests pass, 37 unit tests pass); admin screens: approvals, vendors list+filter+search, vendor detail, edit profile, audit log. Dart not compiled |
 | 2026-12-02 | B4.1, B4.2, B4.3, B4.4, B4.5, B4.6, B4.7, B4.8 | createEntry function (entry planner + 23 emulator integration tests incl. Storage, conflicts, late sync, clock mismatch; 52 unit tests). Dart: slot rules, vendor home, 4-step log screen, camera, stamper+compression, GPS, number pad, submission service. Dart not compiled |
+| 2026-12-02 | B5.1, B5.2, B5.3, B5.4, B5.5 | FilePendingStore (atomic JSON + photos), SyncService (1/2/5/15/30 min backoff, connectivity/resume/timer/WorkManager triggers, oldest first, conflicts parked), conflict screen, banners, discard on logout. Server side already covered by createEntry integration tests (late_sync, conflict). Dart not compiled |
 
 ---
 
@@ -93,11 +94,11 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## B5 · Offline capture & sync
 
-- [ ] **B5.1** · On-device pending store (entries + photos) — DATA-010, OFF-001
-- [ ] **B5.2** · Auto-sync with backoff, capture-time preserved — OFF-002, OFF-003
-- [ ] **B5.3** · Sync conflict handling + conflict screen — OFF-004, UI-016
-- [ ] **B5.4** · Late-sync flag — OFF-005
-- [ ] **B5.5** · Pending badge, logout warning, offline viewing banner — OFF-006, OFF-007
+- [x] **B5.1** · On-device pending store (entries + photos) — DATA-010, OFF-001
+- [x] **B5.2** · Auto-sync with backoff, capture-time preserved — OFF-002, OFF-003
+- [x] **B5.3** · Sync conflict handling + conflict screen — OFF-004, UI-016
+- [x] **B5.4** · Late-sync flag — OFF-005
+- [x] **B5.5** · Pending badge, logout warning, offline viewing banner — OFF-006, OFF-007
 
 ## B6 · Totals & dashboards
 

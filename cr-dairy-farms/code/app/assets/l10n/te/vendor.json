@@ -40,5 +40,18 @@
   "log.error.stale": "మీరు నమోదు చేస్తున్నప్పుడు డెలివరీ మారింది. దయచేసి మళ్లీ ప్రయత్నించండి.",
   "log.error.slotOrder": "అదనపు 2 కంటే ముందు అదనపు 1 వాడండి.",
   "log.error.photo": "ఫోటో అప్‌లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.",
-  "log.error.notActive": "మీ ఖాతా యాక్టివ్‌గా లేదు."
+  "log.error.notActive": "మీ ఖాతా యాక్టివ్‌గా లేదు.",
+  "sync.pendingBanner": "{count} డెలివరీలు అప్‌లోడ్ కోసం వేచి ఉన్నాయి",
+  "sync.uploadNow": "ఇప్పుడే అప్‌లోడ్ చేయండి",
+  "sync.attentionBanner": "{count} డెలివరీలకు మీ శ్రద్ధ అవసరం",
+  "attention.title": "శ్రద్ధ అవసరమైన డెలివరీలు",
+  "attention.empty": "మీ శ్రద్ధ అవసరమైనవి ఏవీ లేవు",
+  "attention.conflictTitle": "స్లాట్ ఇప్పటికే నమోదైంది",
+  "attention.farmRecord": "ఫారం రికార్డులో: {liters}",
+  "attention.yours": "మీ డెలివరీ: {liters}",
+  "attention.useSlot": "మరొక స్లాట్‌లో సేవ్ చేయండి",
+  "attention.noFreeSlot": "ఆ రోజు ఖాళీ స్లాట్ లేదు",
+  "attention.discard": "నా డెలివరీని వదిలేయండి",
+  "attention.discardConfirm": "ఈ డెలివరీని మరియు దాని ఫోటోను వదిలేయాలా?",
+  "attention.failed": "సేవ్ చేయలేకపోయింది"
 }

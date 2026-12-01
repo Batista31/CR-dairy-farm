@@ -63,13 +63,13 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | EDT-007 | Revision history view | Should | — | — |
 | EDT-008 | Totals follow latest value | Must | — | — |
 | EDT-009 | Date and slot immutable | Must | code/functions/src/domain/editWindow.ts | code/functions/test/edit_window.test.ts |
-| OFF-001 | Save offline | Must | code/app/lib/data/draft_entry.dart<br>code/app/lib/data/pending_store.dart<br>code/app/lib/data/submission_service.dart<br>code/app/lib/screens/vendor/log_delivery_screen.dart | code/app/test/logging_test.dart |
-| OFF-002 | Automatic sync | Must | — | — |
-| OFF-003 | Original capture time kept | Must | code/app/lib/data/draft_entry.dart<br>code/functions/src/domain/entries.ts<br>code/functions/src/handlers/entries.ts | code/app/test/logging_test.dart<br>code/functions/test/create_entry.test.ts |
-| OFF-004 | Sync conflict | Must | code/app/lib/data/submission_service.dart<br>code/functions/src/domain/entries.ts<br>code/functions/src/handlers/entries.ts | code/functions/test-integration/entries.test.ts<br>code/functions/test/create_entry.test.ts |
-| OFF-005 | Late sync flag | Must | code/functions/src/domain/entries.ts<br>code/functions/src/handlers/entries.ts | code/functions/test-integration/entries.test.ts<br>code/functions/test/create_entry.test.ts |
-| OFF-006 | Unsynced data protection | Must | code/app/lib/data/pending_store.dart<br>code/app/lib/screens/common/settings_screen.dart<br>code/app/lib/screens/vendor/vendor_home_screen.dart | — |
-| OFF-007 | Offline viewing | Should | code/app/lib/core/app_shell.dart<br>code/app/lib/core/widgets.dart | — |
+| OFF-001 | Save offline | Must | code/app/lib/data/draft_entry.dart<br>code/app/lib/data/file_pending_store.dart<br>code/app/lib/data/pending_store.dart<br>code/app/lib/data/submission_service.dart<br>code/app/lib/screens/vendor/log_delivery_screen.dart | code/app/test/logging_test.dart<br>code/app/test/offline_sync_test.dart |
+| OFF-002 | Automatic sync | Must | code/app/lib/data/background_sync.dart<br>code/app/lib/data/sync_service.dart<br>code/app/lib/main.dart<br>code/app/lib/services.dart | code/app/test/offline_sync_test.dart |
+| OFF-003 | Original capture time kept | Must | code/app/lib/data/draft_entry.dart<br>code/app/lib/data/sync_service.dart<br>code/functions/src/domain/entries.ts<br>code/functions/src/handlers/entries.ts | code/app/test/logging_test.dart<br>code/app/test/offline_sync_test.dart<br>code/functions/test/create_entry.test.ts |
+| OFF-004 | Sync conflict | Must | code/app/lib/data/file_pending_store.dart<br>code/app/lib/data/pending_store.dart<br>code/app/lib/data/submission_service.dart<br>code/app/lib/data/sync_service.dart<br>code/app/lib/screens/vendor/attention_screen.dart<br>code/app/lib/screens/vendor/vendor_home_screen.dart<br>code/functions/src/domain/entries.ts<br>code/functions/src/handlers/entries.ts | code/app/test/offline_sync_test.dart<br>code/functions/test-integration/entries.test.ts<br>code/functions/test/create_entry.test.ts |
+| OFF-005 | Late sync flag | Must | code/functions/src/domain/entries.ts<br>code/functions/src/handlers/entries.ts | code/app/test/offline_sync_test.dart<br>code/functions/test-integration/entries.test.ts<br>code/functions/test/create_entry.test.ts |
+| OFF-006 | Unsynced data protection | Must | code/app/lib/data/file_pending_store.dart<br>code/app/lib/data/pending_store.dart<br>code/app/lib/screens/common/settings_screen.dart<br>code/app/lib/screens/vendor/vendor_home_screen.dart<br>code/app/lib/services.dart | code/app/test/offline_sync_test.dart |
+| OFF-007 | Offline viewing | Should | code/app/lib/core/app_shell.dart<br>code/app/lib/core/widgets.dart<br>code/app/lib/main.dart | — |
 | VDB-001 | Vendor Home summary | Must | code/app/lib/screens/vendor/vendor_home_screen.dart | — |
 | VDB-002 | Monthly history | Must | code/app/lib/core/widgets.dart | — |
 | VDB-003 | Entry detail (vendor) | Must | — | — |
@@ -135,7 +135,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | UI-013 | Entry detail | Must | — | — |
 | UI-014 | Vendor charts | Should | — | — |
 | UI-015 | Settings | Must | code/app/lib/screens/common/settings_screen.dart | — |
-| UI-016 | Sync conflict | Must | — | — |
+| UI-016 | Sync conflict | Must | code/app/lib/screens/vendor/attention_screen.dart | — |
 | UI-020 | Admin Home | Must | code/app/lib/screens/admin/admin_home_screen.dart | — |
 | UI-021 | Vendors | Must | code/app/lib/screens/admin/vendors_screen.dart | — |
 | UI-022 | Vendor detail | Must | code/app/lib/screens/admin/edit_vendor_screen.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart | — |
@@ -168,7 +168,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | DATA-007 | settings/app | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/store/mappers.ts | code/app/test/models_test.dart |
 | DATA-008 | alerts/{id} | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/notify.ts | — |
 | DATA-009 | auditLog/{id} | Should | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/audit.ts<br>code/functions/src/domain/types.ts | — |
-| DATA-010 | Local pending store | Must | code/app/lib/data/draft_entry.dart<br>code/app/lib/data/pending_store.dart | code/app/test/logging_test.dart |
+| DATA-010 | Local pending store | Must | code/app/lib/data/draft_entry.dart<br>code/app/lib/data/file_pending_store.dart<br>code/app/lib/data/pending_store.dart<br>code/app/lib/main.dart | code/app/test/logging_test.dart<br>code/app/test/offline_sync_test.dart |
 | DATA-011 | Backups | Should | — | — |
 | DATA-012 | Retention | Must | — | — |
 | DATA-013 | Indexes | Must | code/firebase/firestore.indexes.json | code/tool/test/firebase_config.test.mjs |

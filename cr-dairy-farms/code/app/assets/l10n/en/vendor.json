@@ -40,5 +40,18 @@
   "log.error.stale": "The delivery changed while you were entering it. Please try again.",
   "log.error.slotOrder": "Use Extra 1 before Extra 2.",
   "log.error.photo": "The photo was not uploaded. Please try again.",
-  "log.error.notActive": "Your account is not active."
+  "log.error.notActive": "Your account is not active.",
+  "sync.pendingBanner": "{count} deliveries waiting to upload",
+  "sync.uploadNow": "Upload now",
+  "sync.attentionBanner": "{count} deliveries need your attention",
+  "attention.title": "Deliveries needing attention",
+  "attention.empty": "Nothing needs your attention",
+  "attention.conflictTitle": "Slot already logged",
+  "attention.farmRecord": "On the farm's record: {liters}",
+  "attention.yours": "Your delivery: {liters}",
+  "attention.useSlot": "Save in another slot",
+  "attention.noFreeSlot": "No free slot left on that day",
+  "attention.discard": "Discard my delivery",
+  "attention.discardConfirm": "Discard this delivery and its photo?",
+  "attention.failed": "Could not be saved"
 }

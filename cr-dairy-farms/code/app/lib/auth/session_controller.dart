@@ -31,6 +31,9 @@ class SessionController extends ChangeNotifier with WidgetsBindingObserver {
   final VendorRepository _vendors;
   final UserRepository _users;
 
+  /// Called every time the app returns to the foreground (the offline sync uses it).
+  VoidCallback? onResume;
+
   SessionPhase phase = SessionPhase.starting;
   User? user;
   Vendor? vendor;
@@ -65,7 +68,10 @@ class SessionController extends ChangeNotifier with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) refresh();
+    if (state == AppLifecycleState.resumed) {
+      refresh();
+      onResume?.call();
+    }
   }
 
   Future<void> _saveLanguage(String code) async {

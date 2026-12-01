@@ -11,6 +11,7 @@ import '../../core/widgets.dart';
 import '../../data/draft_entry.dart';
 import '../../data/models.dart';
 import '../../services.dart';
+import 'attention_screen.dart';
 import 'log_delivery_screen.dart';
 
 /// UI-010: this month's total, today's slots and the "Log delivery" button. Morning and Evening always show; Extra 1 and 2
@@ -80,6 +81,7 @@ class _VendorHomeScreenState extends State<VendorHomeScreen> {
     final shown = [Slot.morning, Slot.evening, if (used.contains(Slot.extra1)) Slot.extra1, if (used.contains(Slot.extra2)) Slot.extra2];
 
     return ListView(padding: const EdgeInsets.only(bottom: 24), children: [
+      const _SyncBanners(),
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
         child: StreamBuilder<MonthlyTotals>(
@@ -145,5 +147,53 @@ class _VendorHomeScreenState extends State<VendorHomeScreen> {
         onTap: () => _openLog(slot),
       ),
     );
+  }
+}
+
+/// Shows how many deliveries are waiting to upload (with an "Upload now" button) and how many need the vendor's decision (OFF-006).
+// @req OFF-006, OFF-004
+class _SyncBanners extends StatelessWidget {
+  const _SyncBanners();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(children: [
+      StreamBuilder<int>(
+        stream: svc.pending.watchCount().asyncMap((_) => svc.pendingEntryCount()),
+        builder: (context, snap) {
+          final count = snap.data ?? 0;
+          if (count == 0) return const SizedBox.shrink();
+          return Material(
+            color: const Color(0xFFFFF3E0),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              child: Row(children: [
+                const Icon(Icons.cloud_upload_outlined, color: Color(0xFFB45309)),
+                const SizedBox(width: 12),
+                Expanded(child: Text(context.tr('sync.pendingBanner', {'count': count}))),
+                TextButton(onPressed: () => svc.sync.syncNow(force: true), child: Text(context.tr('sync.uploadNow'))),
+              ]),
+            ),
+          );
+        },
+      ),
+      StreamBuilder<int>(
+        stream: svc.pending.watchAttentionCount(),
+        builder: (context, snap) {
+          final count = snap.data ?? 0;
+          if (count == 0) return const SizedBox.shrink();
+          return Material(
+            color: const Color(0xFFFDECEA),
+            child: ListTile(
+              dense: true,
+              leading: const Icon(Icons.warning_amber, color: Color(0xFFB3261E)),
+              title: Text(context.tr('sync.attentionBanner', {'count': count})),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AttentionScreen())),
+            ),
+          );
+        },
+      ),
+    ]);
   }
 }

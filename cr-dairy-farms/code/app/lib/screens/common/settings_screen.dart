@@ -58,7 +58,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       message: pending > 0 ? context.tr('settings.logoutPending', {'count': pending}) : null,
       confirmLabel: context.tr('settings.logout'),
     );
-    if (ok) await svc.session.signOut();
+    if (ok) {
+      await svc.discardPending();
+      await svc.session.signOut();
+    }
   }
 
   @override
