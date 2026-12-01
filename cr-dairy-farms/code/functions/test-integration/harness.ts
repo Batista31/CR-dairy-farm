@@ -61,3 +61,22 @@ export async function resetEmulators(): Promise<void> {
 }
 
 export const VALID_SIGNUP = { name: 'Ravi Kumar', shopName: 'Ravi Milk Centre', address: '12 Main Road, Hyderabad', area: 'Kukatpally', language: 'en', consent: true };
+
+/** Signs in the admin (the configured phone number) and runs the session bootstrap, as the app does. */
+export async function adminCaller(): Promise<Caller> {
+  const admin = await signIn('adminUid', ADMIN_PHONE);
+  await call('bootstrapSession', {}, admin);
+  return admin;
+}
+
+/** Signs a vendor up through the real registerVendor function; optionally forces a status afterwards. */
+export async function newVendor(uid: string, phone: string, status?: string): Promise<Caller> {
+  const v = await signIn(uid, phone);
+  const r = await call('registerVendor', { ...VALID_SIGNUP, name: `Vendor ${uid}` }, v);
+  if (!r.ok) throw new Error(`registerVendor failed: ${JSON.stringify(r)}`);
+  if (status && status !== 'pending') {
+    await adminDb.doc(`vendors/${uid}`).update({ status, approvedAt: status === 'active' ? new Date() : null });
+    await adminAuth.setCustomUserClaims(uid, { role: 'vendor', status });
+  }
+  return v;
+}

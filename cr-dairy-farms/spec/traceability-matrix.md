@@ -15,7 +15,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | AUTH-001 | Phone OTP sign-in | Must | code/app/assets/l10n/en/auth.json<br>code/app/assets/l10n/te/auth.json<br>code/app/lib/auth/phone_auth.dart<br>code/app/lib/core/validators.dart<br>code/app/lib/screens/common/login_screen.dart<br>code/functions/src/domain/validation.ts<br>code/functions/src/guards.ts | code/app/test/auth_flow_test.dart<br>code/functions/test/session_registration.test.ts |
 | AUTH-002 | OTP errors and resend | Must | code/app/lib/auth/phone_auth.dart<br>code/app/lib/screens/common/login_screen.dart | code/app/test/auth_flow_test.dart |
 | AUTH-003 | Post-login routing | Must | code/app/lib/auth/session_controller.dart<br>code/app/lib/data/api.dart<br>code/app/lib/screens/common/root_gate.dart<br>code/functions/src/domain/session.ts<br>code/functions/src/handlers/auth.ts | code/functions/test-integration/auth_registration.test.ts<br>code/functions/test/session_registration.test.ts |
-| AUTH-004 | Single admin bootstrap | Must | code/firebase/firestore.rules<br>code/functions/.env.demo-crdairy<br>code/functions/src/domain/session.ts<br>code/functions/src/guards.ts<br>code/functions/src/handlers/auth.ts | code/firebase/test/rules.test.ts<br>code/functions/test-integration/auth_registration.test.ts<br>code/functions/test/session_registration.test.ts |
+| AUTH-004 | Single admin bootstrap | Must | code/firebase/firestore.rules<br>code/functions/.env.demo-crdairy<br>code/functions/src/domain/session.ts<br>code/functions/src/guards.ts<br>code/functions/src/handlers/auth.ts | code/firebase/test/rules.test.ts<br>code/functions/test-integration/auth_registration.test.ts<br>code/functions/test-integration/vendors.test.ts<br>code/functions/test/session_registration.test.ts |
 | AUTH-005 | Persistent session | Must | code/app/lib/auth/session_controller.dart<br>code/app/lib/main.dart<br>code/app/lib/screens/common/root_gate.dart | — |
 | AUTH-006 | Logout | Must | code/app/lib/auth/phone_auth.dart<br>code/app/lib/auth/session_controller.dart<br>code/app/lib/main.dart<br>code/app/lib/screens/common/settings_screen.dart | — |
 | AUTH-007 | Server-side role enforcement | Must | code/app/lib/data/api.dart<br>code/firebase/firestore.rules<br>code/functions/src/domain/session.ts<br>code/functions/src/guards.ts<br>code/functions/src/handlers/auth.ts | code/firebase/test/rules.test.ts<br>code/functions/test-integration/auth_registration.test.ts<br>code/functions/test/session_registration.test.ts |
@@ -23,18 +23,18 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | REG-001 | Sign-up form | Must | code/app/assets/l10n/en/auth.json<br>code/app/assets/l10n/te/auth.json<br>code/app/lib/core/validators.dart<br>code/app/lib/screens/common/signup_screen.dart<br>code/functions/src/domain/session.ts<br>code/functions/src/domain/validation.ts<br>code/functions/src/handlers/auth.ts | code/app/test/auth_flow_test.dart<br>code/contract/vectors/signup.json<br>code/functions/test-integration/auth_registration.test.ts<br>code/functions/test/session_registration.test.ts |
 | REG-002 | Submit sign-up | Must | code/app/lib/data/api.dart<br>code/app/lib/screens/common/signup_screen.dart<br>code/functions/src/domain/session.ts<br>code/functions/src/handlers/auth.ts | code/functions/test-integration/auth_registration.test.ts<br>code/functions/test/session_registration.test.ts |
 | REG-003 | Pending state | Must | code/app/lib/screens/common/status_screens.dart | — |
-| REG-004 | Approval queue | Must | — | — |
-| REG-005 | Approve | Must | — | — |
-| REG-006 | Reject with reason | Must | code/app/lib/core/validators.dart<br>code/app/lib/screens/common/status_screens.dart<br>code/functions/src/domain/validation.ts | code/app/test/auth_flow_test.dart<br>code/contract/vectors/signup.json<br>code/functions/test/session_registration.test.ts |
-| REG-007 | Resubmit after rejection | Should | code/app/lib/data/api.dart<br>code/app/lib/screens/common/signup_screen.dart<br>code/app/lib/screens/common/status_screens.dart<br>code/functions/src/domain/session.ts<br>code/functions/src/handlers/auth.ts | code/functions/test-integration/auth_registration.test.ts<br>code/functions/test/session_registration.test.ts |
+| REG-004 | Approval queue | Must | code/app/assets/l10n/en/admin.json<br>code/app/assets/l10n/te/admin.json<br>code/app/lib/screens/admin/admin_home_screen.dart<br>code/app/lib/screens/admin/approvals_screen.dart | — |
+| REG-005 | Approve | Must | code/app/lib/data/api.dart<br>code/app/lib/screens/admin/approvals_screen.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart<br>code/functions/src/domain/vendorReview.ts<br>code/functions/src/handlers/vendors.ts | code/functions/test-integration/vendors.test.ts<br>code/functions/test/vendor_review.test.ts |
+| REG-006 | Reject with reason | Must | code/app/lib/core/validators.dart<br>code/app/lib/data/api.dart<br>code/app/lib/screens/admin/approvals_screen.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart<br>code/app/lib/screens/common/status_screens.dart<br>code/functions/src/domain/validation.ts<br>code/functions/src/domain/vendorReview.ts<br>code/functions/src/handlers/vendors.ts | code/app/test/auth_flow_test.dart<br>code/contract/vectors/signup.json<br>code/functions/test-integration/vendors.test.ts<br>code/functions/test/session_registration.test.ts<br>code/functions/test/vendor_review.test.ts |
+| REG-007 | Resubmit after rejection | Should | code/app/lib/data/api.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart<br>code/app/lib/screens/common/signup_screen.dart<br>code/app/lib/screens/common/status_screens.dart<br>code/functions/src/domain/session.ts<br>code/functions/src/handlers/auth.ts | code/functions/test-integration/auth_registration.test.ts<br>code/functions/test/session_registration.test.ts |
 | REG-008 | One account per phone number | Must | code/functions/src/domain/session.ts<br>code/functions/src/handlers/auth.ts | code/functions/test-integration/auth_registration.test.ts<br>code/functions/test/session_registration.test.ts |
-| VMG-001 | Vendor list | Must | — | — |
-| VMG-002 | Edit vendor profile | Must | code/app/lib/core/validators.dart<br>code/functions/src/domain/validation.ts | code/app/test/auth_flow_test.dart<br>code/contract/vectors/signup.json<br>code/functions/test/session_registration.test.ts |
-| VMG-003 | Deactivate vendor | Must | code/app/lib/screens/common/status_screens.dart<br>code/functions/src/domain/validation.ts | — |
-| VMG-004 | Reactivate vendor | Must | — | — |
+| VMG-001 | Vendor list | Must | code/app/assets/l10n/en/admin.json<br>code/app/assets/l10n/te/admin.json<br>code/app/lib/core/vendor_filter.dart<br>code/app/lib/screens/admin/vendors_screen.dart | code/app/test/admin_logic_test.dart |
+| VMG-002 | Edit vendor profile | Must | code/app/lib/core/validators.dart<br>code/app/lib/data/api.dart<br>code/app/lib/screens/admin/edit_vendor_screen.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart<br>code/functions/src/domain/validation.ts<br>code/functions/src/domain/vendorReview.ts<br>code/functions/src/handlers/vendors.ts | code/app/test/auth_flow_test.dart<br>code/contract/vectors/signup.json<br>code/functions/test-integration/vendors.test.ts<br>code/functions/test/session_registration.test.ts<br>code/functions/test/vendor_review.test.ts |
+| VMG-003 | Deactivate vendor | Must | code/app/lib/data/api.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart<br>code/app/lib/screens/common/status_screens.dart<br>code/functions/src/domain/validation.ts<br>code/functions/src/domain/vendorReview.ts<br>code/functions/src/handlers/vendors.ts | code/functions/test-integration/vendors.test.ts<br>code/functions/test/vendor_review.test.ts |
+| VMG-004 | Reactivate vendor | Must | code/app/lib/data/api.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart<br>code/functions/src/domain/vendorReview.ts<br>code/functions/src/handlers/vendors.ts | code/functions/test-integration/vendors.test.ts<br>code/functions/test/vendor_review.test.ts |
 | VMG-005 | Log on vendor's behalf | Must | — | — |
 | VMG-006 | Vendor sees admin entries | Must | — | — |
-| VMG-007 | Admin audit log | Should | — | — |
+| VMG-007 | Admin audit log | Should | code/app/lib/core/audit_text.dart<br>code/app/lib/screens/admin/audit_screen.dart<br>code/functions/src/audit.ts<br>code/functions/src/domain/vendorReview.ts<br>code/functions/src/handlers/vendors.ts | code/app/test/admin_logic_test.dart<br>code/functions/test-integration/vendors.test.ts<br>code/functions/test/vendor_review.test.ts |
 | LOG-001 | Delivery slots | Must | code/app/lib/core/ist.dart<br>code/functions/src/domain/time.ts | code/app/test/core_vectors_test.dart<br>code/functions/test/time_liters.test.ts |
 | LOG-002 | Today's slots on Vendor Home | Must | — | — |
 | LOG-003 | Log delivery flow | Must | — | — |
@@ -75,9 +75,9 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | VDB-003 | Entry detail (vendor) | Must | — | — |
 | VDB-004 | Amount (when priced) | Should | — | — |
 | VDB-005 | Own data only | Must | code/firebase/firestore.rules | code/firebase/test/rules.test.ts |
-| ADB-001 | Admin Home summary | Must | — | — |
+| ADB-001 | Admin Home summary | Must | code/app/lib/screens/admin/admin_home_screen.dart | — |
 | ADB-002 | Per-vendor monthly table | Must | — | — |
-| ADB-003 | Vendor detail (admin) | Must | — | — |
+| ADB-003 | Vendor detail (admin) | Must | code/app/lib/screens/admin/vendor_detail_screen.dart | — |
 | ADB-004 | Daily view | Must | — | — |
 | ADB-005 | Missed slots list | Must | — | — |
 | ADB-006 | Flag filter | Should | code/app/lib/core/widgets.dart | — |
@@ -95,7 +95,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | NTF-004 | Admin alert: vendor edit | Must | — | — |
 | NTF-005 | Admin alert: missed slots digest | Must | — | — |
 | NTF-006 | Admin alert: sync conflict | Should | — | — |
-| NTF-007 | Vendor account & entry notifications | Must | — | code/functions/test/messages.test.ts |
+| NTF-007 | Vendor account & entry notifications | Must | code/functions/src/handlers/vendors.ts | code/functions/test/messages.test.ts |
 | NTF-008 | Admin alert center | Must | code/functions/src/notify.ts | — |
 | NTF-009 | Deep links | Should | code/functions/src/notify.ts | — |
 | NTF-010 | Language of notifications | Must | code/functions/src/domain/messages.ts<br>code/functions/src/notify.ts | code/functions/test/messages.test.ts |
@@ -116,7 +116,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | SET-003 | Settings take effect | Must | — | — |
 | SET-004 | Common user settings | Must | code/app/lib/screens/common/settings_screen.dart | — |
 | SET-005 | Settings audit | Should | — | — |
-| I18N-001 | Two languages | Must | code/app/assets/l10n/en/auth.json<br>code/app/assets/l10n/en/common.json<br>code/app/assets/l10n/te/auth.json<br>code/app/assets/l10n/te/common.json<br>code/app/lib/app.dart<br>code/app/lib/core/strings.dart | code/app/test/shell_test.dart<br>code/tool/test/l10n.test.mjs |
+| I18N-001 | Two languages | Must | code/app/assets/l10n/en/admin.json<br>code/app/assets/l10n/en/auth.json<br>code/app/assets/l10n/en/common.json<br>code/app/assets/l10n/te/admin.json<br>code/app/assets/l10n/te/auth.json<br>code/app/assets/l10n/te/common.json<br>code/app/lib/app.dart<br>code/app/lib/core/strings.dart | code/app/test/shell_test.dart<br>code/tool/test/l10n.test.mjs |
 | I18N-002 | Choosing language | Must | code/app/lib/app.dart<br>code/app/lib/auth/session_controller.dart<br>code/app/lib/core/strings.dart<br>code/app/lib/data/repositories.dart<br>code/app/lib/screens/common/language_picker_screen.dart<br>code/app/lib/screens/common/root_gate.dart<br>code/app/lib/screens/common/settings_screen.dart | — |
 | I18N-003 | Server messages localized | Must | code/functions/src/domain/messages.ts<br>code/functions/src/notify.ts | code/functions/test/messages.test.ts |
 | I18N-004 | Numbers and dates | Must | code/app/lib/core/strings.dart<br>code/functions/src/domain/messages.ts | code/app/test/shell_test.dart<br>code/functions/test/messages.test.ts<br>code/tool/test/l10n.test.mjs |
@@ -136,10 +136,10 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | UI-014 | Vendor charts | Should | — | — |
 | UI-015 | Settings | Must | code/app/lib/screens/common/settings_screen.dart | — |
 | UI-016 | Sync conflict | Must | — | — |
-| UI-020 | Admin Home | Must | — | — |
-| UI-021 | Vendors | Must | — | — |
-| UI-022 | Vendor detail | Must | — | — |
-| UI-023 | Approvals | Must | — | — |
+| UI-020 | Admin Home | Must | code/app/lib/screens/admin/admin_home_screen.dart | — |
+| UI-021 | Vendors | Must | code/app/lib/screens/admin/vendors_screen.dart | — |
+| UI-022 | Vendor detail | Must | code/app/lib/screens/admin/edit_vendor_screen.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart | — |
+| UI-023 | Approvals | Must | code/app/lib/screens/admin/approvals_screen.dart | — |
 | UI-024 | Edits to review | Must | — | — |
 | UI-025 | Daily view | Must | — | — |
 | UI-026 | Missed slots | Must | — | — |
@@ -147,13 +147,13 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | UI-028 | Reports | Must | — | — |
 | UI-029 | Admin settings | Must | — | — |
 | UI-030 | Log on behalf | Must | — | — |
-| UI-031 | Audit log | Should | — | — |
+| UI-031 | Audit log | Should | code/app/lib/screens/admin/audit_screen.dart | — |
 | UI-032 | Entry detail (admin) | Must | — | — |
-| UI-040 | Field-friendly design | Must | code/app/lib/core/theme.dart<br>code/app/lib/core/widgets.dart | code/app/test/shell_test.dart |
+| UI-040 | Field-friendly design | Must | code/app/lib/core/errors.dart<br>code/app/lib/core/theme.dart<br>code/app/lib/core/widgets.dart | code/app/test/shell_test.dart |
 | SEC-001 | Data isolation | Must | code/firebase/firestore.rules<br>code/firebase/storage.rules | code/firebase/test/rules.test.ts |
 | SEC-002 | Only active vendors write | Must | code/firebase/firestore.rules<br>code/firebase/storage.rules<br>code/functions/src/guards.ts | code/firebase/test/rules.test.ts |
 | SEC-003 | Server-side edit window | Must | code/functions/src/domain/editWindow.ts | code/functions/test/edit_window.test.ts |
-| SEC-004 | Protected fields | Must | code/firebase/firestore.rules | code/firebase/test/rules.test.ts |
+| SEC-004 | Protected fields | Must | code/app/lib/core/errors.dart<br>code/firebase/firestore.rules | code/firebase/test/rules.test.ts |
 | SEC-005 | Immutable audit data | Must | code/firebase/firestore.rules | code/firebase/test/rules.test.ts |
 | SEC-006 | Private photos | Must | code/firebase/storage.rules | code/firebase/test/rules.test.ts |
 | SEC-007 | App Check | Should | code/app/lib/main.dart | — |
@@ -167,7 +167,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | DATA-006 | rates/{vendorId}/history/{id} | Should | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/store/mappers.ts | — |
 | DATA-007 | settings/app | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/store/mappers.ts | code/app/test/models_test.dart |
 | DATA-008 | alerts/{id} | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/notify.ts | — |
-| DATA-009 | auditLog/{id} | Should | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts | — |
+| DATA-009 | auditLog/{id} | Should | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/audit.ts<br>code/functions/src/domain/types.ts | — |
 | DATA-010 | Local pending store | Must | — | — |
 | DATA-011 | Backups | Should | — | — |
 | DATA-012 | Retention | Must | — | — |

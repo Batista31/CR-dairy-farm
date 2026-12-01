@@ -7,11 +7,12 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'ist.dart';
 import 'liters.dart';
 
 /// Translation files live in assets/l10n/<lang>/<part>.json. Every key must exist in both languages (checked in CI).
 // @req I18N-001
-const List<String> kL10nParts = ['common', 'auth'];
+const List<String> kL10nParts = ['common', 'auth', 'admin'];
 
 // @req I18N-001, I18N-004
 class AppStrings {
@@ -91,6 +92,9 @@ class AppStrings {
   }
 
   String liters(num value) => Liters.format(value);
+
+  /// "12 Jan 2026 14:05" in IST for a point in time.
+  String dateTime(DateTime t) => '${date(Ist.dateKey(t))} ${Ist.hhmm(t)}';
 }
 
 // @req I18N-001

@@ -18,9 +18,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## Status
 
-- **Last completed:** B2.8 · Settings screen (language, notification status, version) + logout
+- **Last completed:** B3.6 · Admin audit log writer + viewer
 - **In progress:** none
-- **Next:** B3.1
+- **Next:** B4.1
 
 ## Progress log
 
@@ -32,6 +32,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 | 2026-12-02 | B0.4, B0.5, B0.6, B0.7, B0.8 | App scaffold, Firebase/Functions wiring, localization (EN+TE parity check), IST/liters core with shared vectors, theme, shell. Node+TypeScript tests pass (38). Dart tests are written but NOT run: Flutter SDK is not installed on this machine |
 | 2026-12-02 | B1.1, B1.2, B1.3, B1.4, B1.5 | Dart models+read repositories, TS types, indexes, Firestore+Storage rules, edit-window logic. Rules tests 15/15 pass on the Firebase emulator (also fixed: photos could be overwritten). Spec v1.1 (CHANGELOG.md). Dart tests written, not run |
 | 2026-12-02 | B2.1, B2.2, B2.3, B2.4, B2.5, B2.6, B2.7, B2.8 | Phone-OTP login state machine, session controller (restore, 60 s re-check), sign-up, pending/rejected/deactivated screens, settings+logout; server: bootstrapSession and registerVendor with notification core. 8 emulator integration tests pass, 30 unit tests pass. Dart screens/tests written, not compiled (no Flutter SDK here) |
+| 2026-12-02 | B3.1, B3.2, B3.3, B3.4, B3.5, B3.6 | reviewVendor + editVendorProfile functions with audit log (14 emulator integration tests pass, 37 unit tests pass); admin screens: approvals, vendors list+filter+search, vendor detail, edit profile, audit log. Dart not compiled |
 
 ---
 
@@ -71,12 +72,12 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## B3 · Admin: approvals & vendor management
 
-- [ ] **B3.1** · Approval queue, approve, reject with reason — UI-023, REG-004, REG-005, REG-006
-- [ ] **B3.2** · Resubmit after rejection with history — REG-007
-- [ ] **B3.3** · Vendor list with filter/search — UI-021, VMG-001
-- [ ] **B3.4** · Vendor detail shell + edit profile — UI-022, VMG-002
-- [ ] **B3.5** · Deactivate / reactivate — VMG-003, VMG-004
-- [ ] **B3.6** · Admin audit log writer + viewer — VMG-007, UI-031
+- [x] **B3.1** · Approval queue, approve, reject with reason — UI-023, REG-004, REG-005, REG-006
+- [x] **B3.2** · Resubmit after rejection with history — REG-007
+- [x] **B3.3** · Vendor list with filter/search — UI-021, VMG-001
+- [x] **B3.4** · Vendor detail shell + edit profile — UI-022, VMG-002
+- [x] **B3.5** · Deactivate / reactivate — VMG-003, VMG-004
+- [x] **B3.6** · Admin audit log writer + viewer — VMG-007, UI-031
 
 ## B4 · Daily delivery logging
 

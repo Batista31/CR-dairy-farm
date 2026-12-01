@@ -216,7 +216,7 @@ Future<String?> showReasonDialog(BuildContext context, {required String title, r
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setState) {
         final text = controller.text.trim();
-        final valid = !required && text.isEmpty || text.length >= minLength;
+        final valid = required ? text.runes.length >= minLength : true;
         return AlertDialog(
           title: Text(title),
           content: TextField(

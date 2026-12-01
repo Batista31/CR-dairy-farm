@@ -3,3 +3,4 @@
 import './firebase.ts';
 
 export { bootstrapSession, registerVendor } from './handlers/auth.ts';
+export { editVendorProfile, reviewVendor } from './handlers/vendors.ts';

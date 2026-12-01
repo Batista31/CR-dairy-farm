@@ -1,4 +1,4 @@
-// Implements: AUTH-003, AUTH-007, REG-002, REG-007
+// Implements: AUTH-003, AUTH-007, REG-002, REG-005, REG-006, REG-007, VMG-002, VMG-003, VMG-004
 // Calls to the Cloud Functions. Every change to vendors, entries and settings goes through here (see firestore.rules).
 import 'package:cloud_functions/cloud_functions.dart';
 
@@ -56,5 +56,15 @@ class Api {
   /// Vendor sign-up or resubmission after a rejection (REG-002, REG-007).
   Future<void> registerVendor({required String name, required String shopName, required String address, required String area, required String language}) async {
     await call('registerVendor', {'name': name, 'shopName': shopName, 'address': address, 'area': area, 'language': language, 'consent': true});
+  }
+
+  /// Admin: approve | reject (reason required) | deactivate (reason optional) | reactivate (REG-005, REG-006, VMG-003, VMG-004).
+  Future<void> reviewVendor({required String vendorId, required String action, String? reason}) async {
+    await call('reviewVendor', {'vendorId': vendorId, 'action': action, if (reason != null) 'reason': reason});
+  }
+
+  /// Admin: change name, shop, address or area. The phone number cannot be changed (VMG-002).
+  Future<void> editVendorProfile({required String vendorId, required String name, required String shopName, required String address, required String area}) async {
+    await call('editVendorProfile', {'vendorId': vendorId, 'name': name, 'shopName': shopName, 'address': address, 'area': area});
   }
 }

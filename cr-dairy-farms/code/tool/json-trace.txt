@@ -9,6 +9,8 @@ app/assets/l10n/en/common.json: I18N-001
 app/assets/l10n/te/common.json: I18N-001
 app/assets/l10n/en/auth.json: I18N-001, AUTH-001, REG-001
 app/assets/l10n/te/auth.json: I18N-001, AUTH-001, REG-001
+app/assets/l10n/en/admin.json: I18N-001, REG-004, VMG-001
+app/assets/l10n/te/admin.json: I18N-001, REG-004, VMG-001
 
 # Shared test vectors used by both the Dart app and the TypeScript functions
 contract/vectors/time.json: GEN-006, GEN-007, LOG-008
