@@ -1,0 +1,93 @@
+# Implements: GEN-002, NFR-007, TRC-006
+# Builds the Android and iOS apps. Run it by hand (Actions > Release > Run workflow).
+# Needs these repository secrets (base64 of each file):
+#   FIREBASE_OPTIONS_DART     lib/firebase_options.dart created by `flutterfire configure`
+#   GOOGLE_SERVICES_JSON      android/app/google-services.json
+#   GOOGLE_SERVICE_INFO_PLIST ios/Runner/GoogleService-Info.plist
+name: Release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: All checks, including the coverage gate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cr-dairy-farms
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test "code/tool/test/*.test.mjs"
+      - run: node code/tool/checklist_check.mjs
+      # @req TRC-006: every Must requirement must have code and a test before a release is built.
+      - run: node code/tool/trace_check.mjs --strict --check
+
+  android:
+    name: Android (APK per CPU type, size checked)
+    needs: verify
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cr-dairy-farms/code/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Create the Android project and apply the app's platform settings (name, permissions, no cleartext, minSdk 24)
+        run: |
+          flutter create . --platforms=android --org com.crdairy --project-name cr_dairy_farms
+          node ../tool/apply_platform_config.mjs .
+      - name: Firebase files
+        run: |
+          echo "${{ secrets.FIREBASE_OPTIONS_DART }}" | base64 -d > lib/firebase_options.dart
+          echo "${{ secrets.GOOGLE_SERVICES_JSON }}" | base64 -d > android/app/google-services.json
+      - run: flutter pub get
+      - run: flutter test
+      - run: flutter build apk --release --split-per-abi
+      - name: Download size must stay under 40 MB (NFR-007)
+        working-directory: cr-dairy-farms/code/app
+        run: node ../tool/check_app_size.mjs build/app/outputs/flutter-apk/*-release.apk --max-mb 40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: cr-dairy-farms/code/app/build/app/outputs/flutter-apk/*-release.apk
+
+  ios:
+    name: iPhone build (not code-signed)
+    needs: verify
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: cr-dairy-farms/code/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Create the iOS project and apply the app's platform settings (name, permissions, iOS 14)
+        run: |
+          flutter create . --platforms=ios --org com.crdairy --project-name cr_dairy_farms
+          node ../tool/apply_platform_config.mjs .
+      - name: Firebase files
+        run: |
+          echo "${{ secrets.FIREBASE_OPTIONS_DART }}" | base64 -d > lib/firebase_options.dart
+          echo "${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}" | base64 -d > ios/Runner/GoogleService-Info.plist
+      - run: flutter pub get
+      - run: flutter build ipa --release --no-codesign

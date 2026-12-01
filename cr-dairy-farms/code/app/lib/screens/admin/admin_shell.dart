@@ -9,7 +9,8 @@ import 'daily_screen.dart';
 import 'reports_screen.dart';
 import 'vendors_screen.dart';
 
-/// Admin navigation: Home, Vendors, Daily, Reports, Settings (UI-000). Tabs other than Settings are added in later checklist items.
+/// Admin navigation: Home, Vendors, Daily, Reports, Settings (UI-000). Approvals, edits to review, missed deliveries and alerts open
+/// from the badges on the admin Home screen.
 // @req UI-000
 class AdminShell extends StatelessWidget {
   const AdminShell({super.key});
@@ -24,13 +25,4 @@ class AdminShell extends StatelessWidget {
       ShellTab(labelKey: 'nav.settings', icon: Icons.settings_outlined, selectedIcon: Icons.settings, builder: (_) => const SettingsScreen(extra: [AdminSettingsSection()])),
     ]);
   }
-}
-
-// @req UI-000
-class _Pending extends StatelessWidget {
-  const _Pending(this.labelKey);
-  final String labelKey;
-
-  @override
-  Widget build(BuildContext context) => const Scaffold(body: SizedBox.expand());
 }

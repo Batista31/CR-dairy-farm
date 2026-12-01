@@ -7,7 +7,7 @@ import 'charts_screen.dart';
 import 'history_screen.dart';
 import 'vendor_home_screen.dart';
 
-/// Vendor navigation: Home, History, Charts, Settings (UI-000). Tabs other than Settings are added in later checklist items.
+/// Vendor navigation: Home, History, Charts, Settings (UI-000).
 // @req UI-000
 class VendorShell extends StatelessWidget {
   const VendorShell({super.key});
@@ -21,13 +21,4 @@ class VendorShell extends StatelessWidget {
       ShellTab(labelKey: 'nav.settings', icon: Icons.settings_outlined, selectedIcon: Icons.settings, builder: (_) => const SettingsScreen()),
     ]);
   }
-}
-
-// @req UI-000
-class _Pending extends StatelessWidget {
-  const _Pending(this.labelKey);
-  final String labelKey;
-
-  @override
-  Widget build(BuildContext context) => const Scaffold(body: SizedBox.expand());
 }

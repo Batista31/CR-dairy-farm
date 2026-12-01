@@ -7,7 +7,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 |---|---|---|---|---|
 | GEN-001 | App name | Must | code/app/lib/app.dart<br>code/app/lib/screens/common/login_screen.dart<br>code/app/lib/screens/common/splash_screen.dart<br>code/app/pubspec.yaml<br>code/functions/src/domain/reports.ts<br>code/tool/apply_platform_config.mjs | code/app/test/shell_test.dart<br>code/functions/test/reports.test.ts<br>code/tool/test/platform_config.test.mjs |
 | GEN-002 | Mobile platforms | Must | code/app/pubspec.yaml<br>code/tool/apply_platform_config.mjs | code/tool/test/platform_config.test.mjs |
-| GEN-003 | Backend services | Must | code/app/lib/main.dart<br>code/app/lib/services.dart<br>code/app/pubspec.yaml<br>code/firebase/.firebaserc<br>code/firebase/firebase.json<br>code/functions/package.json<br>code/functions/src/firebase.ts<br>code/functions/src/index.ts<br>code/functions/tsconfig.json | code/tool/test/firebase_config.test.mjs |
+| GEN-003 | Backend services | Must | code/app/lib/main.dart<br>code/app/lib/services.dart<br>code/app/pubspec.yaml<br>code/firebase/.firebaserc<br>code/firebase/firebase.json<br>code/functions/package.json<br>code/functions/src/firebase.ts<br>code/functions/src/index.ts<br>code/functions/tsconfig.json | code/functions/test/load.test.ts<br>code/tool/test/firebase_config.test.mjs |
 | GEN-004 | Roles | Must | code/functions/src/domain/session.ts<br>code/functions/src/guards.ts | code/functions/test-integration/auth_registration.test.ts<br>code/functions/test/session_registration.test.ts |
 | GEN-005 | Unit of measure | Must | code/app/lib/core/liters.dart<br>code/functions/src/domain/liters.ts<br>code/functions/src/domain/reports.ts<br>code/functions/src/domain/totals.ts | code/app/test/core_vectors_test.dart<br>code/contract/vectors/liters.json<br>code/functions/test/time_liters.test.ts<br>code/functions/test/totals.test.ts |
 | GEN-006 | Business time zone | Must | code/app/lib/core/ist.dart<br>code/functions/src/domain/time.ts | code/app/test/core_vectors_test.dart<br>code/contract/vectors/time.json<br>code/functions/test/time_liters.test.ts |
@@ -169,17 +169,17 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | DATA-008 | alerts/{id} | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/notify.ts | code/app/test/repositories_test.dart |
 | DATA-009 | auditLog/{id} | Should | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/audit.ts<br>code/functions/src/domain/types.ts | — |
 | DATA-010 | Local pending store | Must | code/app/lib/data/draft_entry.dart<br>code/app/lib/data/file_pending_store.dart<br>code/app/lib/data/pending_store.dart<br>code/app/lib/main.dart | code/app/test/logging_test.dart<br>code/app/test/offline_sync_test.dart |
-| DATA-011 | Backups | Should | code/firebase/backup-lifecycle.json<br>code/functions/src/domain/retention.ts<br>code/functions/src/handlers/backup.ts | code/functions/test/retention.test.ts |
+| DATA-011 | Backups | Should | code/firebase/backup-lifecycle.json<br>code/functions/src/domain/retention.ts<br>code/functions/src/handlers/backup.ts | code/functions/test/load.test.ts<br>code/functions/test/retention.test.ts |
 | DATA-012 | Retention | Must | code/firebase/backup-lifecycle.json<br>code/functions/src/domain/retention.ts<br>code/functions/src/handlers/backup.ts | code/functions/test/retention.test.ts |
 | DATA-013 | Indexes | Must | code/firebase/firestore.indexes.json | code/tool/test/firebase_config.test.mjs |
 | DATA-014 | schedulerMarkers/{key} | Must | code/functions/src/domain/schedule.ts<br>code/functions/src/handlers/settings.ts<br>code/functions/src/scheduler.ts | code/functions/test-integration/scheduler.test.ts |
 | NFR-001 | Screen load time | Must | code/app/lib/data/repositories.dart<br>code/app/lib/main.dart<br>code/app/lib/screens/admin/admin_home_screen.dart<br>code/app/lib/screens/vendor/vendor_home_screen.dart | code/functions/test-integration/zz_scale.test.ts |
 | NFR-002 | Submission time | Must | code/app/lib/data/submission_service.dart | code/app/test/repositories_test.dart |
 | NFR-003 | Scale | Must | code/functions/src/handlers/totalsJobs.ts<br>code/functions/src/totals.ts | code/functions/test-integration/zz_scale.test.ts |
-| NFR-004 | Low-end devices | Should | code/app/lib/media/photo_stamper.dart | — |
-| NFR-005 | Usability | Should | code/app/lib/screens/vendor/log_delivery_screen.dart | — |
-| NFR-006 | Accessibility | Should | code/app/lib/core/theme.dart<br>code/app/lib/core/widgets.dart | code/app/test/shell_test.dart |
-| NFR-007 | App size | Could | — | — |
+| NFR-004 | Low-end devices | Should | code/app/lib/media/photo_stamper.dart | code/tool/test/budgets.test.mjs |
+| NFR-005 | Usability | Should | code/app/lib/screens/vendor/log_delivery_screen.dart | code/tool/test/budgets.test.mjs |
+| NFR-006 | Accessibility | Should | code/app/lib/core/theme.dart<br>code/app/lib/core/widgets.dart | code/app/test/shell_test.dart<br>code/tool/test/budgets.test.mjs |
+| NFR-007 | App size | Could | code/tool/check_app_size.mjs | code/tool/test/budgets.test.mjs |
 | NFR-008 | Crash reporting | Should | code/app/lib/main.dart | — |
 | NFR-009 | Automated tests | Must | code/firebase/package.json | code/functions/tsconfig.test.json |
 | TRC-001 | Permanent IDs | Must | code/tool/trace_lib.mjs | code/tool/test/b0_1_layout.test.mjs |

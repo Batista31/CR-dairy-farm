@@ -1,5 +1,5 @@
 // Implements: DATA-011, DATA-012
-import { v1 } from '@google-cloud/firestore';
+import firestore from '@google-cloud/firestore'; // a CommonJS package: its parts are read from the default export
 import * as logger from 'firebase-functions/logger';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { backupBucket, backupPrefix } from '../domain/retention.ts';
@@ -13,7 +13,7 @@ import { backupBucket, backupPrefix } from '../domain/retention.ts';
 export const dailyBackup = onSchedule({ schedule: '30 2 * * *', timeZone: 'Asia/Kolkata' }, async () => {
   const project = process.env.GCLOUD_PROJECT;
   if (!project) throw new Error('GCLOUD_PROJECT is not set');
-  const client = new v1.FirestoreAdminClient();
+  const client = new firestore.v1.FirestoreAdminClient();
   const [operation] = await client.exportDocuments({
     name: client.databasePath(project, '(default)'),
     outputUriPrefix: backupPrefix(backupBucket(project, process.env.BACKUP_BUCKET), Date.now()),

@@ -10,8 +10,8 @@ on:
   workflow_dispatch:
 
 env:
-  # @req TRC-006 — set to 'true' in checklist item B12.3 so any Must requirement without code or a test fails CI.
-  STRICT_TRACE: 'false'
+  # @req TRC-006 — every Must requirement must have code and a test (switched on in checklist item B12.3).
+  STRICT_TRACE: 'true'
 
 jobs:
   trace:
