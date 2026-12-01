@@ -69,6 +69,7 @@ export const registerVendor = onCall(async (req) => {
   await auth().setCustomUserClaims(uid, { role: 'vendor', status: 'pending' });
   await alertAdmin({
     type: 'new_signup', vendorId: uid, kind: 'new_signup', route: 'admin/approvals',
+    payload: { name: plan.vendor.name, shop: plan.vendor.shopName },
     params: { name: plan.vendor.name, shop: plan.vendor.shopName },
     data: { vendorId: uid },
   });

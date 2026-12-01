@@ -24,5 +24,14 @@ export const db = () => getFirestore();
 export const auth = () => getAuth();
 // @req GEN-003
 export const messaging = () => getMessaging();
-// @req GEN-003
-export const bucket = () => getStorage().bucket();
+// @req GEN-003, PHO-006
+export function bucket() {
+  let name: string | undefined = process.env.STORAGE_BUCKET;
+  try {
+    name ??= (JSON.parse(process.env.FIREBASE_CONFIG ?? '{}') as { storageBucket?: string }).storageBucket;
+  } catch {
+    // fall through to the default below
+  }
+  name ??= `${process.env.GCLOUD_PROJECT ?? 'demo-crdairy'}.appspot.com`;
+  return getStorage().bucket(name);
+}

@@ -32,3 +32,7 @@ functions/.env.demo-crdairy: AUTH-004
 
 # Sign-up validation vectors shared by the Dart app and the TypeScript functions
 contract/vectors/signup.json: REG-001, REG-006, VMG-002
+contract/vectors/slots.json: LOG-001, PHO-006
+
+app/assets/l10n/en/vendor.json: I18N-001, LOG-003, PHO-004
+app/assets/l10n/te/vendor.json: I18N-001, LOG-003, PHO-004

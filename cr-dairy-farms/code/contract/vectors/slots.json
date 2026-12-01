@@ -1,0 +1,16 @@
+{
+  "freeSlots": [
+    { "used": [], "free": ["morning", "evening", "extra1"] },
+    { "used": ["morning"], "free": ["evening", "extra1"] },
+    { "used": ["morning", "evening"], "free": ["extra1"] },
+    { "used": ["morning", "evening", "extra1"], "free": ["extra2"] },
+    { "used": ["morning", "evening", "extra1", "extra2"], "free": [] },
+    { "used": ["extra1"], "free": ["morning", "evening", "extra2"] },
+    { "used": ["extra2"], "free": ["morning", "evening", "extra1"] },
+    { "used": ["evening", "extra1", "extra2"], "free": ["morning"] }
+  ],
+  "photoPath": [
+    { "vendorId": "uidA", "date": "2026-02-01", "slot": "morning", "revision": 1, "path": "photos/uidA/2026/02/uidA_20260201_morning_r1.jpg" },
+    { "vendorId": "uidA", "date": "2026-12-31", "slot": "extra2", "revision": 3, "path": "photos/uidA/2026/12/uidA_20261231_extra2_r3.jpg" }
+  ]
+}

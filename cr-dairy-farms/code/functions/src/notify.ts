@@ -9,7 +9,8 @@ import type { AlertType, Language } from './domain/types.ts';
 /** Tapping a notification opens this screen (NTF-009); the app maps the `route` to a screen. */
 export interface Delivery {
   kind: MessageKind;
-  params?: Params;
+  /** Values for the message text; a function lets the text be built in the recipient's language (dates, slot names). */
+  params?: Params | ((lang: Language) => Params);
   route: string;
   data?: Record<string, string>;
 }
@@ -24,7 +25,8 @@ export async function pushToUser(uid: string, delivery: Delivery): Promise<void>
     const lang: Language = snap.data()?.language === 'te' ? 'te' : 'en';
     const tokens: string[] = snap.data()?.fcmTokens ?? [];
     if (tokens.length === 0) return;
-    const { title, body } = renderMessage(delivery.kind, lang, delivery.params ?? {});
+    const params = typeof delivery.params === 'function' ? delivery.params(lang) : (delivery.params ?? {});
+    const { title, body } = renderMessage(delivery.kind, lang, params);
     const result = await messaging().sendEachForMulticast({
       tokens,
       notification: { title, body },
@@ -53,6 +55,8 @@ export interface AdminAlert extends Delivery {
   type: AlertType;
   vendorId?: string;
   entryId?: string;
+  /** Raw values stored on the alert so the app can show it in the admin's language. */
+  payload?: Record<string, string | number>;
 }
 
 /** Saves the alert in the admin's alert center (so nothing is lost if push is off) and pushes it (NTF-008, DATA-008). */
@@ -63,7 +67,7 @@ export async function alertAdmin(alert: AdminAlert): Promise<void> {
       type: alert.type,
       vendorId: alert.vendorId ?? null,
       entryId: alert.entryId ?? null,
-      payload: alert.params ?? {},
+      payload: alert.payload ?? {},
       read: false,
       createdAt: FieldValue.serverTimestamp(),
     });

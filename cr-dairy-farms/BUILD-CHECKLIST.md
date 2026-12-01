@@ -18,9 +18,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## Status
 
-- **Last completed:** B3.6 · Admin audit log writer + viewer
+- **Last completed:** B4.8 · Upload: storage path, entry fields, server receive time, clock-mismatch flag
 - **In progress:** none
-- **Next:** B4.1
+- **Next:** B5.1
 
 ## Progress log
 
@@ -33,6 +33,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 | 2026-12-02 | B1.1, B1.2, B1.3, B1.4, B1.5 | Dart models+read repositories, TS types, indexes, Firestore+Storage rules, edit-window logic. Rules tests 15/15 pass on the Firebase emulator (also fixed: photos could be overwritten). Spec v1.1 (CHANGELOG.md). Dart tests written, not run |
 | 2026-12-02 | B2.1, B2.2, B2.3, B2.4, B2.5, B2.6, B2.7, B2.8 | Phone-OTP login state machine, session controller (restore, 60 s re-check), sign-up, pending/rejected/deactivated screens, settings+logout; server: bootstrapSession and registerVendor with notification core. 8 emulator integration tests pass, 30 unit tests pass. Dart screens/tests written, not compiled (no Flutter SDK here) |
 | 2026-12-02 | B3.1, B3.2, B3.3, B3.4, B3.5, B3.6 | reviewVendor + editVendorProfile functions with audit log (14 emulator integration tests pass, 37 unit tests pass); admin screens: approvals, vendors list+filter+search, vendor detail, edit profile, audit log. Dart not compiled |
+| 2026-12-02 | B4.1, B4.2, B4.3, B4.4, B4.5, B4.6, B4.7, B4.8 | createEntry function (entry planner + 23 emulator integration tests incl. Storage, conflicts, late sync, clock mismatch; 52 unit tests). Dart: slot rules, vendor home, 4-step log screen, camera, stamper+compression, GPS, number pad, submission service. Dart not compiled |
 
 ---
 
@@ -81,14 +82,14 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## B4 · Daily delivery logging
 
-- [ ] **B4.1** · Slot model, deterministic entry IDs, one-per-slot rule — LOG-001, LOG-008
-- [ ] **B4.2** · Vendor Home today's slots — UI-010, LOG-002
-- [ ] **B4.3** · Log delivery flow (slot → photo → liters → review → submit) — UI-011, LOG-003, LOG-005, LOG-007
-- [ ] **B4.4** · Liters validation + unusual-quantity warning — LOG-004, LOG-010
-- [ ] **B4.5** · In-app camera only, retake, mandatory photo — PHO-001, PHO-002, PHO-008
-- [ ] **B4.6** · Photo stamp (date, time, slot, name) + compression — PHO-003, PHO-005
-- [ ] **B4.7** · GPS capture, permission handling, 20 s fallback flag — PHO-004
-- [ ] **B4.8** · Upload: storage path, entry fields, server receive time, clock-mismatch flag — PHO-006, LOG-006, PHO-009, NFR-002
+- [x] **B4.1** · Slot model, deterministic entry IDs, one-per-slot rule — LOG-001, LOG-008
+- [x] **B4.2** · Vendor Home today's slots — UI-010, LOG-002
+- [x] **B4.3** · Log delivery flow (slot → photo → liters → review → submit) — UI-011, LOG-003, LOG-005, LOG-007
+- [x] **B4.4** · Liters validation + unusual-quantity warning — LOG-004, LOG-010
+- [x] **B4.5** · In-app camera only, retake, mandatory photo — PHO-001, PHO-002, PHO-008
+- [x] **B4.6** · Photo stamp (date, time, slot, name) + compression — PHO-003, PHO-005
+- [x] **B4.7** · GPS capture, permission handling, 20 s fallback flag — PHO-004
+- [x] **B4.8** · Upload: storage path, entry fields, server receive time, clock-mismatch flag — PHO-006, LOG-006, PHO-009, NFR-002
 
 ## B5 · Offline capture & sync
 

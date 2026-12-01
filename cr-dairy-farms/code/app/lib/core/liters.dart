@@ -17,6 +17,25 @@ class LitersParse {
   double get value => tenths / 10;
 }
 
+/// The on-screen number pad: what the text becomes after one key press. Digits and one decimal point, at most 9999.9 (LOG-004, UI-040).
+// @req LOG-004, UI-040
+class LitersInput {
+  LitersInput._();
+
+  static String press(String current, String key) {
+    if (key == 'back') return current.isEmpty ? current : current.substring(0, current.length - 1);
+    if (key == '.') {
+      if (current.contains('.')) return current;
+      return current.isEmpty ? '0.' : '$current.';
+    }
+    if (!RegExp(r'^\d$').hasMatch(key)) return current;
+    final dot = current.indexOf('.');
+    if (dot >= 0) return current.length - dot - 1 >= 1 ? current : '$current$key';
+    if (current == '0') return key; // no leading zero
+    return current.length >= 4 ? current : '$current$key';
+  }
+}
+
 // @req LOG-004, GEN-005
 class Liters {
   Liters._();

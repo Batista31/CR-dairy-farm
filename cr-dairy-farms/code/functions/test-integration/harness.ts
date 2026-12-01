@@ -4,6 +4,7 @@
 import { getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
+import { getStorage } from 'firebase-admin/storage';
 
 export const PROJECT = 'demo-crdairy';
 export const REGION = 'asia-south1';
@@ -58,6 +59,7 @@ export async function call(fn: string, data: unknown, caller?: Caller): Promise<
 export async function resetEmulators(): Promise<void> {
   await fetch(`http://${process.env.FIRESTORE_EMULATOR_HOST ?? '127.0.0.1:8080'}/emulator/v1/projects/${PROJECT}/databases/(default)/documents`, { method: 'DELETE' });
   await fetch(`http://${AUTH_HOST}/emulator/v1/projects/${PROJECT}/accounts`, { method: 'DELETE' });
+  await getStorage().bucket(`${PROJECT}.appspot.com`).deleteFiles({ prefix: 'photos/', force: true });
 }
 
 export const VALID_SIGNUP = { name: 'Ravi Kumar', shopName: 'Ravi Milk Centre', address: '12 Main Road, Hyderabad', area: 'Kukatpally', language: 'en', consent: true };
@@ -80,3 +82,14 @@ export async function newVendor(uid: string, phone: string, status?: string): Pr
   }
   return v;
 }
+
+/** Puts a small JPEG in the Storage emulator, like the phone does before calling createEntry. */
+export async function uploadPhoto(path: string): Promise<void> {
+  await getStorage().bucket(`${PROJECT}.appspot.com`).file(path).save(Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0]), { contentType: 'image/jpeg' });
+}
+
+export const photoPath = (vendorId: string, date: string, slot: string, revision = 1) =>
+  `photos/${vendorId}/${date.slice(0, 4)}/${date.slice(5, 7)}/${vendorId}_${date.replaceAll('-', '')}_${slot}_r${revision}.jpg`;
+
+/** Today in IST, as the server computes it. */
+export const todayIst = () => new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);

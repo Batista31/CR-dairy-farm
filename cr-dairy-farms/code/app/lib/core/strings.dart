@@ -12,7 +12,7 @@ import 'liters.dart';
 
 /// Translation files live in assets/l10n/<lang>/<part>.json. Every key must exist in both languages (checked in CI).
 // @req I18N-001
-const List<String> kL10nParts = ['common', 'auth', 'admin'];
+const List<String> kL10nParts = ['common', 'auth', 'admin', 'vendor'];
 
 // @req I18N-001, I18N-004
 class AppStrings {
