@@ -1,0 +1,14 @@
+{
+  "cases": [
+    { "input": { "name": "Ravi Kumar", "shopName": "Ravi Milk Centre", "address": "12 Main Road, Hyderabad", "area": "Kukatpally", "language": "en" }, "errors": {} },
+    { "input": { "name": "  Ravi Kumar  ", "shopName": "Ravi Milk Centre", "address": "12 Main Road", "area": "", "language": "te" }, "errors": {} },
+    { "input": { "name": "రవి కుమార్", "shopName": "రవి పాల కేంద్రం", "address": "12, మెయిన్ రోడ్, హైదరాబాద్", "area": "", "language": "te" }, "errors": {} },
+    { "input": { "name": "R", "shopName": "Ravi Milk Centre", "address": "12 Main Road", "area": "", "language": "en" }, "errors": { "name": "length" } },
+    { "input": { "name": "", "shopName": "", "address": "", "area": "", "language": "en" }, "errors": { "name": "required", "shopName": "required", "address": "required" } },
+    { "input": { "name": "Ok Name", "shopName": "S", "address": "1234", "area": "", "language": "en" }, "errors": { "shopName": "length", "address": "length" } },
+    { "input": { "name": "Ok Name", "shopName": "Shop", "address": "Long enough address", "area": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "language": "en" }, "errors": { "area": "length" } },
+    { "input": { "name": "Ok Name", "shopName": "Shop", "address": "Long enough address", "area": "", "language": "fr" }, "errors": { "language": "invalid" } },
+    { "input": { "name": "Ok Name", "shopName": "Shop", "address": "Long enough address", "area": "" }, "errors": { "language": "invalid" } },
+    { "input": { "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "shopName": "Shop", "address": "Long enough address", "area": "", "language": "en" }, "errors": { "name": "length" } }
+  ]
+}

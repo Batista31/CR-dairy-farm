@@ -2,12 +2,15 @@
   "name": "cr-dairy-farms-functions",
   "private": true,
   "type": "module",
-  "engines": { "node": "22" },
+  "engines": {
+    "node": "22"
+  },
   "main": "lib/index.js",
   "scripts": {
     "build": "tsc",
     "test": "node --test \"test/*.test.ts\"",
-    "typecheck": "tsc -p tsconfig.test.json"
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test:integration": "node --test --test-concurrency=1 \"test-integration/*.test.ts\""
   },
   "dependencies": {
     "firebase-admin": "^13.0.0",

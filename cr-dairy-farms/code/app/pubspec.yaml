@@ -31,6 +31,7 @@ dependencies:
   workmanager: ^0.5.2
   shared_preferences: ^2.3.2
   url_launcher: ^6.3.0
+  package_info_plus: ^8.0.2
   # Images, charts, reports
   image: ^4.2.0
   fl_chart: ^0.69.0

@@ -7,6 +7,8 @@
 # Translation files (I18N-001): English and Telugu parts
 app/assets/l10n/en/common.json: I18N-001
 app/assets/l10n/te/common.json: I18N-001
+app/assets/l10n/en/auth.json: I18N-001, AUTH-001, REG-001
+app/assets/l10n/te/auth.json: I18N-001, AUTH-001, REG-001
 
 # Shared test vectors used by both the Dart app and the TypeScript functions
 contract/vectors/time.json: GEN-006, GEN-007, LOG-008
@@ -22,3 +24,9 @@ functions/tsconfig.test.json: NFR-009
 # Firestore indexes (DATA-013) and rules-test package (NFR-009)
 firebase/firestore.indexes.json: DATA-013
 firebase/package.json: NFR-009
+
+# Admin phone for the emulator demo project (AUTH-004); production uses functions/.env.<project-id>
+functions/.env.demo-crdairy: AUTH-004
+
+# Sign-up validation vectors shared by the Dart app and the TypeScript functions
+contract/vectors/signup.json: REG-001, REG-006, VMG-002

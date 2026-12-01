@@ -37,7 +37,7 @@ test('every part exists in both languages with identical keys and placeholders',
 
 // @verifies I18N-001
 test('Telugu texts are really Telugu (except brand name, symbols and acronym-only strings)', () => {
-  const exempt = new Set(['app.name', 'common.noValue']);
+  const exempt = new Set(['app.name', 'common.noValue', 'lang.english']);
   for (const part of parts()) {
     const te = load('te', part);
     for (const [key, text] of Object.entries(te)) {

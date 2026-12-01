@@ -18,9 +18,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## Status
 
-- **Last completed:** B1.5 · Rules test suite (emulator) for all B1.3/B1.4 IDs
+- **Last completed:** B2.8 · Settings screen (language, notification status, version) + logout
 - **In progress:** none
-- **Next:** B2.1
+- **Next:** B3.1
 
 ## Progress log
 
@@ -31,6 +31,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 | 2026-12-02 | B0.2, B0.3 | trace_check (tag scanner, matrix, strict gate), checklist_check, CI workflow, PR template; 20 Node tests pass |
 | 2026-12-02 | B0.4, B0.5, B0.6, B0.7, B0.8 | App scaffold, Firebase/Functions wiring, localization (EN+TE parity check), IST/liters core with shared vectors, theme, shell. Node+TypeScript tests pass (38). Dart tests are written but NOT run: Flutter SDK is not installed on this machine |
 | 2026-12-02 | B1.1, B1.2, B1.3, B1.4, B1.5 | Dart models+read repositories, TS types, indexes, Firestore+Storage rules, edit-window logic. Rules tests 15/15 pass on the Firebase emulator (also fixed: photos could be overwritten). Spec v1.1 (CHANGELOG.md). Dart tests written, not run |
+| 2026-12-02 | B2.1, B2.2, B2.3, B2.4, B2.5, B2.6, B2.7, B2.8 | Phone-OTP login state machine, session controller (restore, 60 s re-check), sign-up, pending/rejected/deactivated screens, settings+logout; server: bootstrapSession and registerVendor with notification core. 8 emulator integration tests pass, 30 unit tests pass. Dart screens/tests written, not compiled (no Flutter SDK here) |
 
 ---
 
@@ -59,14 +60,14 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## B2 · Login & onboarding
 
-- [ ] **B2.1** · Splash + session restore + status re-check on launch/resume — UI-001, AUTH-005, AUTH-008
-- [ ] **B2.2** · First-launch language picker, saved to profile — UI-002, I18N-002
-- [ ] **B2.3** · Phone + OTP login screen, errors, resend countdown — UI-003, AUTH-001, AUTH-002
-- [ ] **B2.4** · Admin bootstrap function (server-configured admin number) — AUTH-004, GEN-004
-- [ ] **B2.5** · Post-login routing by role/status — AUTH-003, REG-008
-- [ ] **B2.6** · Vendor sign-up form + privacy consent + submit as pending — UI-004, REG-001, REG-002, SEC-008
-- [ ] **B2.7** · Pending, Rejected, Deactivated screens — UI-005, UI-006, UI-007, REG-003
-- [ ] **B2.8** · Settings screen (language, notification status, version) + logout — UI-015, SET-004, AUTH-006
+- [x] **B2.1** · Splash + session restore + status re-check on launch/resume — UI-001, AUTH-005, AUTH-008
+- [x] **B2.2** · First-launch language picker, saved to profile — UI-002, I18N-002
+- [x] **B2.3** · Phone + OTP login screen, errors, resend countdown — UI-003, AUTH-001, AUTH-002
+- [x] **B2.4** · Admin bootstrap function (server-configured admin number) — AUTH-004, GEN-004
+- [x] **B2.5** · Post-login routing by role/status — AUTH-003, REG-008
+- [x] **B2.6** · Vendor sign-up form + privacy consent + submit as pending — UI-004, REG-001, REG-002, SEC-008
+- [x] **B2.7** · Pending, Rejected, Deactivated screens — UI-005, UI-006, UI-007, REG-003
+- [x] **B2.8** · Settings screen (language, notification status, version) + logout — UI-015, SET-004, AUTH-006
 
 ## B3 · Admin: approvals & vendor management
 

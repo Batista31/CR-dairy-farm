@@ -1,0 +1,60 @@
+// Implements: AUTH-003, AUTH-007, REG-002, REG-007
+// Calls to the Cloud Functions. Every change to vendors, entries and settings goes through here (see firestore.rules).
+import 'package:cloud_functions/cloud_functions.dart';
+
+// @req AUTH-007
+class ApiException implements Exception {
+  const ApiException(this.code, this.message, [this.details]);
+
+  /// Firebase error code such as `permission-denied`, `already-exists`, `invalid-argument`, `unavailable`.
+  final String code;
+
+  /// Machine-readable reason from the server such as `validation-failed` or `slot-already-logged`.
+  final String message;
+  final Object? details;
+
+  bool get isNetwork => code == 'unavailable' || code == 'deadline-exceeded' || code == 'internal' && message == 'INTERNAL';
+
+  @override
+  String toString() => 'ApiException($code, $message)';
+}
+
+// @req AUTH-003
+class SessionInfo {
+  const SessionInfo({required this.role, this.status, this.claimsChanged = false});
+
+  final String role; // admin | vendor | none
+  final String? status; // vendor status
+  final bool claimsChanged;
+}
+
+// @req AUTH-003, AUTH-007, REG-002, REG-007
+class Api {
+  Api(this._functions);
+
+  factory Api.instance() => Api(FirebaseFunctions.instanceFor(region: 'asia-south1'));
+
+  final FirebaseFunctions _functions;
+
+  /// Calls [name] and returns the result map. Network and server errors become [ApiException].
+  Future<Map<String, dynamic>> call(String name, [Map<String, dynamic> data = const {}]) async {
+    try {
+      final result = await _functions.httpsCallable(name, options: HttpsCallableOptions(timeout: const Duration(seconds: 60))).call<Object?>(data);
+      final value = result.data;
+      return value is Map ? Map<String, dynamic>.from(value) : <String, dynamic>{};
+    } on FirebaseFunctionsException catch (e) {
+      throw ApiException(e.code, e.message ?? '', e.details);
+    }
+  }
+
+  /// Who am I? Creates the profile and sets role/status on the token (AUTH-003, AUTH-007).
+  Future<SessionInfo> bootstrapSession({required String language}) async {
+    final r = await call('bootstrapSession', {'language': language});
+    return SessionInfo(role: r['role'] as String? ?? 'none', status: r['status'] as String?, claimsChanged: r['claimsChanged'] as bool? ?? false);
+  }
+
+  /// Vendor sign-up or resubmission after a rejection (REG-002, REG-007).
+  Future<void> registerVendor({required String name, required String shopName, required String address, required String area, required String language}) async {
+    await call('registerVendor', {'name': name, 'shopName': shopName, 'address': address, 'area': area, 'language': language, 'consent': true});
+  }
+}

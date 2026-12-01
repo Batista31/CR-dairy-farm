@@ -40,3 +40,6 @@ ui-debug.log
 node_modules/
 **/functions/lib/
 npm-debug.log*
+
+# The demo-project values used by emulator tests are not secret and are kept.
+!**/.env.demo-*
