@@ -1,0 +1,5 @@
+# Implements: TRC-008
+# @req TRC-008 — Maps files that cannot carry a comment header (JSON and similar) to the requirement IDs they implement.
+# Format:   <path relative to cr-dairy-farms/code/>: <ID>, <ID>
+# Mapped files need no header and no per-unit tags; they count as implementing the listed IDs.
+# Every path must exist, and every ID must be an active requirement.
