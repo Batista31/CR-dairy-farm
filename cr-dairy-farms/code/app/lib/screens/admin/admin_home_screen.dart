@@ -8,7 +8,10 @@ import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../../services.dart';
 import 'approvals_screen.dart';
+import '../../core/missed_slots.dart';
+import 'alerts_screen.dart';
 import 'audit_screen.dart';
+import 'missed_slots_screen.dart';
 import 'edits_review_screen.dart';
 import 'monthly_table_screen.dart';
 
@@ -84,6 +87,30 @@ class AdminHomeScreen extends StatelessWidget {
                   onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const EditsReviewScreen())),
                 );
               },
+            ),
+            const SizedBox(height: 12),
+            StreamBuilder<List<Entry>>(
+              stream: svc.entries.watchDay(Ist.addDays(today, -1)),
+              builder: (context, snap) {
+                final missed = missedSlots(Ist.addDays(today, -1), vendors, snap.data ?? const <Entry>[]).length;
+                return StatTile(
+                  label: context.tr('missed.title'),
+                  value: '$missed',
+                  sub: context.tr('missed.yesterdayCount'),
+                  badge: snap.hasData ? missed : 0,
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MissedSlotsScreen())),
+                );
+              },
+            ),
+            const SizedBox(height: 12),
+            StreamBuilder<int>(
+              stream: svc.alerts.watchUnreadCount(),
+              builder: (context, snap) => StatTile(
+                label: context.tr('alerts.title'),
+                value: '${snap.data ?? 0}',
+                badge: snap.data ?? 0,
+                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AlertsScreen())),
+              ),
             ),
             const SizedBox(height: 12),
             _link(context, Icons.table_chart_outlined, 'monthly.title', () => const MonthlyTableScreen()),

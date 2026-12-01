@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/strings.dart';
+import 'navigation.dart';
 import 'core/theme.dart';
 import 'screens/common/splash_screen.dart';
 
@@ -19,6 +20,8 @@ class CrDairyApp extends StatelessWidget {
       listenable: localeController,
       builder: (context, _) => MaterialApp(
         title: 'CR Dairy Farms',
+        navigatorKey: navigatorKey,
+        scaffoldMessengerKey: messengerKey,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
         locale: localeController.locale,

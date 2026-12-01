@@ -30,8 +30,8 @@ const TEXT: Record<MessageKind, Record<Language, { title: string; body: string }
     te: { title: 'విక్రేత నమోదును సవరించారు', body: '{name}: {date} {slot} {before} నుండి {after} కి మార్చబడింది.' },
   },
   missed_digest: {
-    en: { title: 'Missed deliveries', body: '{count} not logged today: {list}' },
-    te: { title: 'నమోదు కాని డెలివరీలు', body: 'ఈ రోజు {count} నమోదు కాలేదు: {list}' },
+    en: { title: 'Missed deliveries', body: '{count} not logged on {date}: {list}' },
+    te: { title: 'నమోదు కాని డెలివరీలు', body: '{date} న {count} నమోదు కాలేదు: {list}' },
   },
   sync_conflict: {
     en: { title: 'Upload conflict', body: '{name}: {date} {slot} was already logged, so a second upload was kept aside.' },

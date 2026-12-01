@@ -1,4 +1,4 @@
-// Implements: GEN-003, NFR-008, SEC-007, AUTH-005, AUTH-006, OFF-002, OFF-007, DATA-010
+// Implements: GEN-003, NFR-008, SEC-007, AUTH-005, AUTH-006, OFF-002, OFF-007, DATA-010, NTF-001
 import 'dart:ui';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -15,6 +15,7 @@ import 'core/strings.dart';
 import 'data/background_sync.dart';
 import 'data/file_pending_store.dart';
 import 'firebase_options.dart';
+import 'push/push_service.dart';
 import 'screens/common/root_gate.dart';
 import 'services.dart';
 
@@ -42,6 +43,7 @@ Future<void> main() async {
   svc.session.onResume = () => svc.sync.syncNow(force: true);
   svc.session.start();
   svc.sync.start();
+  PushService(users: svc.users, session: svc.session, pending: svc.pending).start();
   await registerBackgroundSync();
   runApp(const CrDairyApp(home: RootGate()));
 }

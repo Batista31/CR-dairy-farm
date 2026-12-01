@@ -15,7 +15,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | AUTH-001 | Phone OTP sign-in | Must | code/app/assets/l10n/en/auth.json<br>code/app/assets/l10n/te/auth.json<br>code/app/lib/auth/phone_auth.dart<br>code/app/lib/core/validators.dart<br>code/app/lib/screens/common/login_screen.dart<br>code/functions/src/domain/validation.ts<br>code/functions/src/guards.ts | code/app/test/auth_flow_test.dart<br>code/functions/test/session_registration.test.ts |
 | AUTH-002 | OTP errors and resend | Must | code/app/lib/auth/phone_auth.dart<br>code/app/lib/screens/common/login_screen.dart | code/app/test/auth_flow_test.dart |
 | AUTH-003 | Post-login routing | Must | code/app/lib/auth/session_controller.dart<br>code/app/lib/data/api.dart<br>code/app/lib/screens/common/root_gate.dart<br>code/functions/src/domain/session.ts<br>code/functions/src/handlers/auth.ts | code/functions/test-integration/auth_registration.test.ts<br>code/functions/test/session_registration.test.ts |
-| AUTH-004 | Single admin bootstrap | Must | code/firebase/firestore.rules<br>code/functions/.env.demo-crdairy<br>code/functions/src/domain/session.ts<br>code/functions/src/guards.ts<br>code/functions/src/handlers/auth.ts | code/firebase/test/rules.test.ts<br>code/functions/test-integration/auth_registration.test.ts<br>code/functions/test-integration/vendors.test.ts<br>code/functions/test/session_registration.test.ts |
+| AUTH-004 | Single admin bootstrap | Must | code/firebase/firestore.rules<br>code/functions/.env.demo-crdairy<br>code/functions/src/domain/session.ts<br>code/functions/src/guards.ts<br>code/functions/src/handlers/auth.ts | code/firebase/test/rules.test.ts<br>code/functions/test-integration/auth_registration.test.ts<br>code/functions/test-integration/scheduler.test.ts<br>code/functions/test-integration/vendors.test.ts<br>code/functions/test/session_registration.test.ts |
 | AUTH-005 | Persistent session | Must | code/app/lib/auth/session_controller.dart<br>code/app/lib/main.dart<br>code/app/lib/screens/common/root_gate.dart | — |
 | AUTH-006 | Logout | Must | code/app/lib/auth/phone_auth.dart<br>code/app/lib/auth/session_controller.dart<br>code/app/lib/main.dart<br>code/app/lib/screens/common/settings_screen.dart | — |
 | AUTH-007 | Server-side role enforcement | Must | code/app/lib/data/api.dart<br>code/firebase/firestore.rules<br>code/functions/src/domain/session.ts<br>code/functions/src/guards.ts<br>code/functions/src/handlers/auth.ts | code/firebase/test/rules.test.ts<br>code/functions/test-integration/auth_registration.test.ts<br>code/functions/test/session_registration.test.ts |
@@ -32,9 +32,9 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | VMG-002 | Edit vendor profile | Must | code/app/lib/core/validators.dart<br>code/app/lib/data/api.dart<br>code/app/lib/screens/admin/edit_vendor_screen.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart<br>code/functions/src/domain/validation.ts<br>code/functions/src/domain/vendorReview.ts<br>code/functions/src/handlers/vendors.ts | code/app/test/auth_flow_test.dart<br>code/contract/vectors/signup.json<br>code/functions/test-integration/vendors.test.ts<br>code/functions/test/session_registration.test.ts<br>code/functions/test/vendor_review.test.ts |
 | VMG-003 | Deactivate vendor | Must | code/app/lib/data/api.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart<br>code/app/lib/screens/common/status_screens.dart<br>code/functions/src/domain/validation.ts<br>code/functions/src/domain/vendorReview.ts<br>code/functions/src/handlers/vendors.ts | code/functions/test-integration/vendors.test.ts<br>code/functions/test/vendor_review.test.ts |
 | VMG-004 | Reactivate vendor | Must | code/app/lib/data/api.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart<br>code/functions/src/domain/vendorReview.ts<br>code/functions/src/handlers/vendors.ts | code/functions/test-integration/vendors.test.ts<br>code/functions/test/vendor_review.test.ts |
-| VMG-005 | Log on vendor's behalf | Must | code/app/lib/data/api.dart<br>code/app/lib/screens/admin/log_on_behalf_screen.dart<br>code/app/lib/screens/common/capture_photo_screen.dart<br>code/functions/src/domain/entryChanges.ts<br>code/functions/src/handlers/changes.ts | code/functions/test-integration/changes.test.ts<br>code/functions/test/entry_changes.test.ts |
+| VMG-005 | Log on vendor's behalf | Must | code/app/lib/data/api.dart<br>code/app/lib/screens/admin/log_on_behalf_screen.dart<br>code/app/lib/screens/admin/missed_slots_screen.dart<br>code/app/lib/screens/common/capture_photo_screen.dart<br>code/functions/src/domain/entryChanges.ts<br>code/functions/src/handlers/changes.ts | code/functions/test-integration/changes.test.ts<br>code/functions/test/entry_changes.test.ts |
 | VMG-006 | Vendor sees admin entries | Must | code/app/lib/screens/admin/log_on_behalf_screen.dart<br>code/functions/src/domain/entryChanges.ts<br>code/functions/src/handlers/changes.ts | code/functions/test-integration/changes.test.ts<br>code/functions/test/entry_changes.test.ts |
-| VMG-007 | Admin audit log | Should | code/app/lib/core/audit_text.dart<br>code/app/lib/screens/admin/audit_screen.dart<br>code/functions/src/audit.ts<br>code/functions/src/domain/vendorReview.ts<br>code/functions/src/handlers/changes.ts<br>code/functions/src/handlers/vendors.ts | code/app/test/admin_logic_test.dart<br>code/functions/test-integration/changes.test.ts<br>code/functions/test-integration/vendors.test.ts<br>code/functions/test/vendor_review.test.ts |
+| VMG-007 | Admin audit log | Should | code/app/lib/core/audit_text.dart<br>code/app/lib/screens/admin/audit_screen.dart<br>code/functions/src/audit.ts<br>code/functions/src/domain/vendorReview.ts<br>code/functions/src/handlers/changes.ts<br>code/functions/src/handlers/settings.ts<br>code/functions/src/handlers/vendors.ts | code/app/test/admin_logic_test.dart<br>code/functions/test-integration/changes.test.ts<br>code/functions/test-integration/vendors.test.ts<br>code/functions/test/vendor_review.test.ts |
 | LOG-001 | Delivery slots | Must | code/app/lib/core/ist.dart<br>code/app/lib/core/slot_rules.dart<br>code/app/lib/screens/vendor/log_delivery_screen.dart<br>code/functions/src/domain/entries.ts<br>code/functions/src/domain/time.ts<br>code/functions/src/handlers/entries.ts | code/app/test/core_vectors_test.dart<br>code/app/test/logging_test.dart<br>code/contract/vectors/slots.json<br>code/functions/test-integration/entries.test.ts<br>code/functions/test/create_entry.test.ts<br>code/functions/test/time_liters.test.ts |
 | LOG-002 | Today's slots on Vendor Home | Must | code/app/lib/screens/vendor/vendor_home_screen.dart | — |
 | LOG-003 | Log delivery flow | Must | code/app/assets/l10n/en/vendor.json<br>code/app/assets/l10n/te/vendor.json<br>code/app/lib/screens/vendor/log_delivery_screen.dart | — |
@@ -79,7 +79,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | ADB-002 | Per-vendor monthly table | Must | code/app/lib/core/tables.dart<br>code/app/lib/screens/admin/monthly_table_screen.dart | code/app/test/tables_test.dart |
 | ADB-003 | Vendor detail (admin) | Must | code/app/lib/core/tables.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart<br>code/app/lib/screens/common/entry_detail_screen.dart | code/app/test/tables_test.dart |
 | ADB-004 | Daily view | Must | code/app/lib/core/tables.dart<br>code/app/lib/screens/admin/daily_screen.dart | code/app/test/tables_test.dart |
-| ADB-005 | Missed slots list | Must | — | — |
+| ADB-005 | Missed slots list | Must | code/app/lib/core/missed_slots.dart<br>code/app/lib/screens/admin/missed_slots_screen.dart<br>code/functions/src/domain/schedule.ts<br>code/functions/src/scheduler.ts | code/app/test/notifications_test.dart<br>code/contract/vectors/missed.json<br>code/functions/test-integration/scheduler.test.ts<br>code/functions/test/schedule.test.ts |
 | ADB-006 | Flag filter | Should | code/app/lib/core/tables.dart<br>code/app/lib/core/widgets.dart<br>code/app/lib/screens/admin/daily_screen.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart | code/app/test/tables_test.dart |
 | ADB-007 | Money columns only when priced | Should | code/app/lib/screens/admin/monthly_table_screen.dart | — |
 | ADB-008 | Server-maintained totals | Must | code/functions/src/domain/totals.ts<br>code/functions/src/handlers/totalsJobs.ts<br>code/functions/src/totals.ts | code/functions/test-integration/totals.test.ts<br>code/functions/test-integration/zz_scale.test.ts<br>code/functions/test/totals.test.ts |
@@ -89,16 +89,16 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | PRC-004 | End a rate | Could | — | — |
 | PRC-005 | Vendor sees amount | Should | — | — |
 | PRC-006 | No payment features | Must | — | — |
-| NTF-001 | Push channel | Must | code/app/lib/data/repositories.dart<br>code/app/lib/screens/common/settings_screen.dart<br>code/functions/src/notify.ts<br>code/tool/apply_platform_config.mjs | — |
-| NTF-002 | Vendor daily reminders | Must | — | — |
-| NTF-003 | Admin alert: new sign-up | Must | code/functions/src/notify.ts | — |
-| NTF-004 | Admin alert: vendor edit | Must | code/functions/src/handlers/changes.ts | code/functions/test-integration/changes.test.ts |
-| NTF-005 | Admin alert: missed slots digest | Must | — | — |
-| NTF-006 | Admin alert: sync conflict | Should | code/functions/src/handlers/entries.ts | code/functions/test-integration/entries.test.ts |
+| NTF-001 | Push channel | Must | code/app/lib/data/repositories.dart<br>code/app/lib/main.dart<br>code/app/lib/push/push_service.dart<br>code/app/lib/screens/common/settings_screen.dart<br>code/functions/src/notify.ts<br>code/tool/apply_platform_config.mjs | — |
+| NTF-002 | Vendor daily reminders | Must | code/app/lib/push/push_service.dart<br>code/functions/src/domain/schedule.ts<br>code/functions/src/handlers/settings.ts<br>code/functions/src/scheduler.ts | code/app/test/notifications_test.dart<br>code/functions/test-integration/scheduler.test.ts<br>code/functions/test/schedule.test.ts |
+| NTF-003 | Admin alert: new sign-up | Must | code/app/lib/screens/admin/alerts_screen.dart<br>code/functions/src/notify.ts | — |
+| NTF-004 | Admin alert: vendor edit | Must | code/app/lib/screens/admin/alerts_screen.dart<br>code/functions/src/handlers/changes.ts | code/functions/test-integration/changes.test.ts |
+| NTF-005 | Admin alert: missed slots digest | Must | code/app/lib/screens/admin/alerts_screen.dart<br>code/functions/src/domain/schedule.ts<br>code/functions/src/handlers/settings.ts<br>code/functions/src/scheduler.ts | code/contract/vectors/missed.json<br>code/functions/test-integration/scheduler.test.ts<br>code/functions/test/schedule.test.ts |
+| NTF-006 | Admin alert: sync conflict | Should | code/app/lib/screens/admin/alerts_screen.dart<br>code/functions/src/handlers/entries.ts | code/functions/test-integration/entries.test.ts |
 | NTF-007 | Vendor account & entry notifications | Must | code/functions/src/handlers/changes.ts<br>code/functions/src/handlers/vendors.ts | code/functions/test/messages.test.ts |
-| NTF-008 | Admin alert center | Must | code/functions/src/notify.ts | — |
-| NTF-009 | Deep links | Should | code/functions/src/notify.ts | — |
-| NTF-010 | Language of notifications | Must | code/functions/src/domain/messages.ts<br>code/functions/src/notify.ts | code/functions/test/messages.test.ts |
+| NTF-008 | Admin alert center | Must | code/app/lib/screens/admin/alerts_screen.dart<br>code/functions/src/notify.ts | — |
+| NTF-009 | Deep links | Should | code/app/lib/core/deep_link.dart<br>code/app/lib/navigation.dart<br>code/app/lib/push/open_link.dart<br>code/app/lib/push/push_service.dart<br>code/app/lib/screens/admin/alerts_screen.dart<br>code/functions/src/notify.ts | code/app/test/notifications_test.dart |
+| NTF-010 | Language of notifications | Must | code/app/lib/push/push_service.dart<br>code/functions/src/domain/messages.ts<br>code/functions/src/notify.ts | code/functions/test/messages.test.ts |
 | RPT-001 | Monthly summary report | Must | — | — |
 | RPT-002 | Vendor detail report | Must | — | — |
 | RPT-003 | Formats | Must | — | — |
@@ -111,11 +111,11 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | CHT-004 | Admin: vendor comparison | Should | — | — |
 | CHT-005 | Admin: single vendor daily chart | Could | — | — |
 | CHT-006 | Liters only | Must | — | — |
-| SET-001 | Reminder and cutoff times (admin) | Must | code/functions/src/domain/time.ts | — |
-| SET-002 | Reminder on/off (admin) | Should | — | — |
-| SET-003 | Settings take effect | Must | — | — |
+| SET-001 | Reminder and cutoff times (admin) | Must | code/app/lib/core/missed_slots.dart<br>code/app/lib/data/api.dart<br>code/app/lib/screens/admin/admin_settings_section.dart<br>code/functions/src/domain/settings.ts<br>code/functions/src/domain/time.ts<br>code/functions/src/handlers/settings.ts | code/app/test/notifications_test.dart<br>code/functions/test-integration/scheduler.test.ts<br>code/functions/test/schedule.test.ts |
+| SET-002 | Reminder on/off (admin) | Should | code/app/lib/data/api.dart<br>code/app/lib/screens/admin/admin_settings_section.dart<br>code/functions/src/domain/settings.ts<br>code/functions/src/handlers/settings.ts | code/functions/test-integration/scheduler.test.ts<br>code/functions/test/schedule.test.ts |
+| SET-003 | Settings take effect | Must | code/functions/src/domain/schedule.ts<br>code/functions/src/handlers/settings.ts<br>code/functions/src/scheduler.ts | code/functions/test-integration/scheduler.test.ts<br>code/functions/test/schedule.test.ts |
 | SET-004 | Common user settings | Must | code/app/lib/screens/common/settings_screen.dart | — |
-| SET-005 | Settings audit | Should | — | — |
+| SET-005 | Settings audit | Should | code/app/lib/screens/admin/admin_settings_section.dart<br>code/functions/src/handlers/settings.ts | code/functions/test-integration/scheduler.test.ts |
 | I18N-001 | Two languages | Must | code/app/assets/l10n/en/admin.json<br>code/app/assets/l10n/en/auth.json<br>code/app/assets/l10n/en/common.json<br>code/app/assets/l10n/en/vendor.json<br>code/app/assets/l10n/te/admin.json<br>code/app/assets/l10n/te/auth.json<br>code/app/assets/l10n/te/common.json<br>code/app/assets/l10n/te/vendor.json<br>code/app/lib/app.dart<br>code/app/lib/core/strings.dart | code/app/test/shell_test.dart<br>code/tool/test/l10n.test.mjs |
 | I18N-002 | Choosing language | Must | code/app/lib/app.dart<br>code/app/lib/auth/session_controller.dart<br>code/app/lib/core/strings.dart<br>code/app/lib/data/repositories.dart<br>code/app/lib/screens/common/language_picker_screen.dart<br>code/app/lib/screens/common/root_gate.dart<br>code/app/lib/screens/common/settings_screen.dart | — |
 | I18N-003 | Server messages localized | Must | code/functions/src/domain/messages.ts<br>code/functions/src/notify.ts | code/functions/test/messages.test.ts |
@@ -142,10 +142,10 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | UI-023 | Approvals | Must | code/app/lib/screens/admin/approvals_screen.dart | — |
 | UI-024 | Edits to review | Must | code/app/lib/screens/admin/edits_review_screen.dart | — |
 | UI-025 | Daily view | Must | code/app/lib/screens/admin/daily_screen.dart | — |
-| UI-026 | Missed slots | Must | — | — |
-| UI-027 | Alerts | Must | — | — |
+| UI-026 | Missed slots | Must | code/app/lib/screens/admin/missed_slots_screen.dart | — |
+| UI-027 | Alerts | Must | code/app/lib/core/deep_link.dart<br>code/app/lib/push/open_link.dart<br>code/app/lib/screens/admin/alerts_screen.dart | — |
 | UI-028 | Reports | Must | — | — |
-| UI-029 | Admin settings | Must | — | — |
+| UI-029 | Admin settings | Must | code/app/lib/screens/admin/admin_settings_section.dart | — |
 | UI-030 | Log on behalf | Must | code/app/lib/screens/admin/log_on_behalf_screen.dart | — |
 | UI-031 | Audit log | Should | code/app/lib/screens/admin/audit_screen.dart | — |
 | UI-032 | Entry detail (admin) | Must | code/app/lib/screens/common/entry_detail_screen.dart | — |
@@ -165,14 +165,14 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | DATA-004 | entries/{id}/revisions/{n} | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/handlers/entries.ts<br>code/functions/src/store/mappers.ts | — |
 | DATA-005 | totals | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/totals.ts<br>code/functions/src/domain/types.ts<br>code/functions/src/handlers/totalsJobs.ts<br>code/functions/src/totals.ts | code/app/test/models_test.dart<br>code/functions/test-integration/totals.test.ts<br>code/functions/test/totals.test.ts |
 | DATA-006 | rates/{vendorId}/history/{id} | Should | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/store/mappers.ts | — |
-| DATA-007 | settings/app | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/store/mappers.ts | code/app/test/models_test.dart |
+| DATA-007 | settings/app | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/settings.ts<br>code/functions/src/domain/types.ts<br>code/functions/src/store/mappers.ts | code/app/test/models_test.dart |
 | DATA-008 | alerts/{id} | Must | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/domain/types.ts<br>code/functions/src/notify.ts | — |
 | DATA-009 | auditLog/{id} | Should | code/app/lib/data/models.dart<br>code/app/lib/data/repositories.dart<br>code/functions/src/audit.ts<br>code/functions/src/domain/types.ts | — |
 | DATA-010 | Local pending store | Must | code/app/lib/data/draft_entry.dart<br>code/app/lib/data/file_pending_store.dart<br>code/app/lib/data/pending_store.dart<br>code/app/lib/main.dart | code/app/test/logging_test.dart<br>code/app/test/offline_sync_test.dart |
 | DATA-011 | Backups | Should | — | — |
 | DATA-012 | Retention | Must | — | — |
 | DATA-013 | Indexes | Must | code/firebase/firestore.indexes.json | code/tool/test/firebase_config.test.mjs |
-| DATA-014 | schedulerMarkers/{key} | Must | — | — |
+| DATA-014 | schedulerMarkers/{key} | Must | code/functions/src/domain/schedule.ts<br>code/functions/src/handlers/settings.ts<br>code/functions/src/scheduler.ts | code/functions/test-integration/scheduler.test.ts |
 | NFR-001 | Screen load time | Must | — | code/functions/test-integration/zz_scale.test.ts |
 | NFR-002 | Submission time | Must | code/app/lib/data/submission_service.dart | — |
 | NFR-003 | Scale | Must | — | code/functions/test-integration/zz_scale.test.ts |

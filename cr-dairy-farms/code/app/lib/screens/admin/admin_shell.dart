@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/app_shell.dart';
 import '../common/settings_screen.dart';
 import 'admin_home_screen.dart';
+import 'admin_settings_section.dart';
 import 'daily_screen.dart';
 import 'vendors_screen.dart';
 
@@ -19,7 +20,7 @@ class AdminShell extends StatelessWidget {
       ShellTab(labelKey: 'nav.vendors', icon: Icons.store_outlined, selectedIcon: Icons.store, builder: (_) => const VendorsScreen()),
       ShellTab(labelKey: 'nav.daily', icon: Icons.today_outlined, selectedIcon: Icons.today, builder: (_) => const DailyScreen()),
       ShellTab(labelKey: 'nav.reports', icon: Icons.description_outlined, selectedIcon: Icons.description, builder: (_) => const _Pending('nav.reports')),
-      ShellTab(labelKey: 'nav.settings', icon: Icons.settings_outlined, selectedIcon: Icons.settings, builder: (_) => const SettingsScreen()),
+      ShellTab(labelKey: 'nav.settings', icon: Icons.settings_outlined, selectedIcon: Icons.settings, builder: (_) => const SettingsScreen(extra: [AdminSettingsSection()])),
     ]);
   }
 }

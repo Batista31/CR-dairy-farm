@@ -17,10 +17,14 @@ import '../common/capture_photo_screen.dart';
 /// 5 characters, and an optional photo taken with the camera. The entry is marked "Entered by admin" (VMG-005, VMG-006).
 // @req UI-030, VMG-005, VMG-006, PHO-002
 class LogOnBehalfScreen extends StatefulWidget {
-  const LogOnBehalfScreen({super.key, this.vendor});
+  const LogOnBehalfScreen({super.key, this.vendor, this.initialDate, this.initialSlot});
 
   /// Pre-selected vendor (from the vendor's page); otherwise the admin picks one.
   final Vendor? vendor;
+
+  /// Pre-filled when opened from the missed-deliveries list.
+  final String? initialDate;
+  final Slot? initialSlot;
 
   @override
   State<LogOnBehalfScreen> createState() => _LogOnBehalfScreenState();
@@ -43,6 +47,8 @@ class _LogOnBehalfScreenState extends State<LogOnBehalfScreen> {
   void initState() {
     super.initState();
     _vendor = widget.vendor;
+    _date = widget.initialDate ?? _date;
+    _slot = widget.initialSlot;
     _loadFree();
   }
 
@@ -66,6 +72,7 @@ class _LogOnBehalfScreenState extends State<LogOnBehalfScreen> {
     setState(() {
       _free = SlotRules.freeSlots(used);
       if (_slot != null && !_free.contains(_slot)) _slot = null;
+      _slot ??= _free.isEmpty ? null : (widget.initialSlot != null && _free.contains(widget.initialSlot) ? widget.initialSlot : null);
     });
   }
 

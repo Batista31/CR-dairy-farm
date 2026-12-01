@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "name": "nobody logged anything",
+      "date": "2026-12-10",
+      "vendors": [{ "uid": "a", "approvedAt": "2026-01-01T00:00:00Z" }, { "uid": "b", "approvedAt": "2026-01-01T00:00:00Z" }],
+      "entries": [],
+      "missed": ["a|morning", "a|evening", "b|morning", "b|evening"]
+    },
+    {
+      "name": "one slot logged, extras do not count",
+      "date": "2026-12-10",
+      "vendors": [{ "uid": "a", "approvedAt": "2026-01-01T00:00:00Z" }],
+      "entries": [
+        { "vendorId": "a", "slot": "morning", "status": "active", "date": "2026-12-10" },
+        { "vendorId": "a", "slot": "extra1", "status": "active", "date": "2026-12-10" }
+      ],
+      "missed": ["a|evening"]
+    },
+    {
+      "name": "a voided entry is still missed; another day's entry does not help",
+      "date": "2026-12-10",
+      "vendors": [{ "uid": "a", "approvedAt": "2026-01-01T00:00:00Z" }],
+      "entries": [
+        { "vendorId": "a", "slot": "morning", "status": "voided", "date": "2026-12-10" },
+        { "vendorId": "a", "slot": "evening", "status": "active", "date": "2026-12-09" }
+      ],
+      "missed": ["a|morning", "a|evening"]
+    },
+    {
+      "name": "a vendor approved after that day is not expected",
+      "date": "2026-12-10",
+      "vendors": [{ "uid": "late", "approvedAt": "2026-12-11T03:00:00Z" }, { "uid": "same-day", "approvedAt": "2026-12-10T03:00:00Z" }],
+      "entries": [],
+      "missed": ["same-day|morning", "same-day|evening"]
+    },
+    {
+      "name": "everything logged",
+      "date": "2026-12-10",
+      "vendors": [{ "uid": "a", "approvedAt": null }],
+      "entries": [
+        { "vendorId": "a", "slot": "morning", "status": "active", "date": "2026-12-10" },
+        { "vendorId": "a", "slot": "evening", "status": "active", "date": "2026-12-10" }
+      ],
+      "missed": []
+    }
+  ]
+}

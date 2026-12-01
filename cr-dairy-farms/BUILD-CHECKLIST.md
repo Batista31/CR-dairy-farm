@@ -18,9 +18,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## Status
 
-- **Last completed:** B7.6 · Log on vendor's behalf + "Entered by admin" label
+- **Last completed:** B8.8 · Admin alert center + deep links
 - **In progress:** none
-- **Next:** B8.1
+- **Next:** B9.1
 
 ## Progress log
 
@@ -37,6 +37,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 | 2026-12-02 | B5.1, B5.2, B5.3, B5.4, B5.5 | FilePendingStore (atomic JSON + photos), SyncService (1/2/5/15/30 min backoff, connectivity/resume/timer/WorkManager triggers, oldest first, conflicts parked), conflict screen, banners, discard on logout. Server side already covered by createEntry integration tests (late_sync, conflict). Dart not compiled |
 | 2026-12-02 | B6.1, B6.2, B6.3, B6.4, B6.5, B6.6, B6.7, B6.8, B6.9 | Totals trigger + nightly recompute + admin repair callable (29 emulator integration tests incl. 200 vendors x 4 deliveries: full recompute 7 s, dashboard reads 24-46 ms). Dart dashboards, tables logic, private photo viewer. Dart not compiled |
 | 2026-12-02 | B7.1, B7.2, B7.3, B7.4, B7.5, B7.6 | editEntry, voidEntry, markEditReviewed, adminCreateEntry (37 emulator integration tests, 73 unit tests); also fixed: impossible dates like 30 Feb were accepted. Dart: edit screen with retake photo, revision history with old/new photos, edits-to-review, log-for-vendor. Dart not compiled |
+| 2026-12-02 | B8.1, B8.2, B8.3, B8.4, B8.5, B8.6, B8.7, B8.8 | updateSettings (audited), scheduler with markers (44 emulator integration tests, 82 unit tests), push service (token on login, removed on logout, foreground banner, tap to open), missed-slots list, alert center with localized text. Dart not compiled; actual FCM delivery to a phone is untested |
 
 ---
 
@@ -125,14 +126,14 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## B8 · Settings & notifications
 
-- [ ] **B8.1** · Admin settings: times, reminder switch, audit — UI-029, DATA-007, SET-001, SET-002, SET-005
-- [ ] **B8.2** · Scheduler (every 15 min) applying settings, once-per-day markers — SET-003, DATA-014
-- [ ] **B8.3** · FCM token registration + localized messages — NTF-001, NTF-010, I18N-003
-- [ ] **B8.4** · Vendor Morning/Evening reminders — NTF-002
-- [ ] **B8.5** · Admin alerts: sign-up, vendor edit, sync conflict — NTF-003, NTF-004, NTF-006
-- [ ] **B8.6** · Missed-slot detection, list and daily digest — ADB-005, UI-026, NTF-005
-- [ ] **B8.7** · Vendor account/entry notifications — NTF-007
-- [ ] **B8.8** · Admin alert center + deep links — UI-027, NTF-008, NTF-009
+- [x] **B8.1** · Admin settings: times, reminder switch, audit — UI-029, DATA-007, SET-001, SET-002, SET-005
+- [x] **B8.2** · Scheduler (every 15 min) applying settings, once-per-day markers — SET-003, DATA-014
+- [x] **B8.3** · FCM token registration + localized messages — NTF-001, NTF-010, I18N-003
+- [x] **B8.4** · Vendor Morning/Evening reminders — NTF-002
+- [x] **B8.5** · Admin alerts: sign-up, vendor edit, sync conflict — NTF-003, NTF-004, NTF-006
+- [x] **B8.6** · Missed-slot detection, list and daily digest — ADB-005, UI-026, NTF-005
+- [x] **B8.7** · Vendor account/entry notifications — NTF-007
+- [x] **B8.8** · Admin alert center + deep links — UI-027, NTF-008, NTF-009
 
 ## B9 · Pricing placeholder
 

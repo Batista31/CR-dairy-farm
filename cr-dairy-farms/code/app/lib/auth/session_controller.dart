@@ -31,6 +31,9 @@ class SessionController extends ChangeNotifier with WidgetsBindingObserver {
   final VendorRepository _vendors;
   final UserRepository _users;
 
+  /// Runs just before logging out, while still signed in (removes this phone's push token).
+  Future<void> Function()? beforeSignOut;
+
   /// Called every time the app returns to the foreground (the offline sync uses it).
   VoidCallback? onResume;
 
@@ -197,6 +200,9 @@ class SessionController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Logs out. Cached Firestore data is cleared on the next start, before anything reads it (AUTH-006).
   Future<void> signOut() async {
+    try {
+      await beforeSignOut?.call();
+    } catch (_) {}
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(clearCacheFlag, true);

@@ -36,3 +36,4 @@ contract/vectors/slots.json: LOG-001, PHO-006
 
 app/assets/l10n/en/vendor.json: I18N-001, LOG-003, PHO-004
 app/assets/l10n/te/vendor.json: I18N-001, LOG-003, PHO-004
+contract/vectors/missed.json: ADB-005, NTF-005
