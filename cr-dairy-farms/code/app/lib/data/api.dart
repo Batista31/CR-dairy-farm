@@ -1,4 +1,4 @@
-// Implements: SET-001, SET-002, EDT-001, EDT-003, EDT-006, LOG-009, VMG-005, LOG-006, LOG-008, AUTH-003, AUTH-007, REG-002, REG-005, REG-006, REG-007, VMG-002, VMG-003, VMG-004
+// Implements: PRC-001, PRC-004, SET-001, SET-002, EDT-001, EDT-003, EDT-006, LOG-009, VMG-005, LOG-006, LOG-008, AUTH-003, AUTH-007, REG-002, REG-005, REG-006, REG-007, VMG-002, VMG-003, VMG-004
 // Calls to the Cloud Functions. Every change to vendors, entries and settings goes through here (see firestore.rules).
 import 'package:cloud_functions/cloud_functions.dart';
 
@@ -114,6 +114,16 @@ class Api {
   /// Admin: reminder times, missed cutoff and the reminders switch (SET-001, SET-002).
   Future<void> updateSettings({required String morningReminder, required String eveningReminder, required String missedCutoff, required bool remindersEnabled}) async {
     await call('updateSettings', {'morningReminder': morningReminder, 'eveningReminder': eveningReminder, 'missedCutoff': missedCutoff, 'remindersEnabled': remindersEnabled});
+  }
+
+  /// Admin: price per liter for a vendor from a date, default today (PRC-001).
+  Future<void> setRate({required String vendorId, required double ratePerLiter, String? effectiveFrom}) async {
+    await call('setRate', {'vendorId': vendorId, 'ratePerLiter': ratePerLiter, if (effectiveFrom != null) 'effectiveFrom': effectiveFrom});
+  }
+
+  /// Admin: stop pricing from a date; later entries show liters only (PRC-004).
+  Future<void> endRate({required String vendorId, required String from}) async {
+    await call('endRate', {'vendorId': vendorId, 'from': from});
   }
 
   /// Admin: approve | reject (reason required) | deactivate (reason optional) | reactivate (REG-005, REG-006, VMG-003, VMG-004).

@@ -10,6 +10,7 @@ import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../../services.dart';
 import '../common/entry_detail_screen.dart';
+import 'amount_line.dart';
 
 /// UI-012: any month since the vendor joined, day by day, with the month total at the top (VDB-002).
 // @req UI-012, VDB-002, VDB-003
@@ -46,7 +47,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
               final rows = buildDayRows(_month, snap.data!, today: Ist.today());
               final total = Liters.sum(snap.data!.where((e) => e.counts).map((e) => e.liters));
               return ListView(children: [
-                Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 8), child: StatTile(label: '${context.tr('home.monthTotal')} · ${context.strings.month(_month)}', value: context.strings.liters(total))),
+                Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 0), child: StatTile(label: '${context.tr('home.monthTotal')} · ${context.strings.month(_month)}', value: context.strings.liters(total))),
+                StreamBuilder<MonthlyTotals>(stream: svc.totals.watchVendorMonth(_uid, _month), builder: (context, snap) => AmountLine(totals: snap.data, vendorId: _uid)),
+                const SizedBox(height: 8),
                 for (final row in rows) _day(context, row),
               ]);
             },

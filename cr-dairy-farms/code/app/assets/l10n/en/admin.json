@@ -99,5 +99,19 @@
   "alert.missed_digest.title": "Missed deliveries",
   "alert.missed_digest.body": "{count} not logged on {date} ({vendors} vendors).",
   "alert.sync_conflict.title": "Upload conflict",
-  "alert.sync_conflict.body": "{name}: {date} {slot} was already logged, so a second upload was kept aside."
+  "alert.sync_conflict.body": "{name}: {date} {slot} was already logged, so a second upload was kept aside.",
+  "money.amount": "Amount this month: {amount}",
+  "rate.perLiter": "{rate} per liter",
+  "rate.title": "Price per liter",
+  "rate.none": "No price set, so only liters are shown.",
+  "rate.from": "From {date}",
+  "rate.until": "until {date}",
+  "rate.set": "Set price",
+  "rate.end": "Stop pricing",
+  "rate.fieldLabel": "Price per liter (₹)",
+  "rate.invalid": "Enter a price above 0 with at most 2 decimals",
+  "rate.startDate": "Starts on",
+  "rate.saved": "Price saved",
+  "rate.ended": "Pricing stopped",
+  "rate.endTitle": "Stop pricing from which date?"
 }

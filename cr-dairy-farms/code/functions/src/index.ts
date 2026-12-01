@@ -8,3 +8,4 @@ export { createEntry } from './handlers/entries.ts';
 export { nightlyRecompute, onEntryWritten, recomputeTotals } from './handlers/totalsJobs.ts';
 export { adminCreateEntry, editEntry, markEditReviewed, voidEntry } from './handlers/changes.ts';
 export { runSchedulerNow, scheduledReminders, updateSettings } from './handlers/settings.ts';
+export { endRate, setRate } from './handlers/rates.ts';

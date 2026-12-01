@@ -12,6 +12,7 @@ import '../../data/draft_entry.dart';
 import '../../data/models.dart';
 import '../../services.dart';
 import '../common/entry_detail_screen.dart';
+import 'amount_line.dart';
 import 'attention_screen.dart';
 import 'log_delivery_screen.dart';
 
@@ -91,11 +92,14 @@ class _VendorHomeScreenState extends State<VendorHomeScreen> {
             final liters = snap.data?.liters ?? 0;
             final days = snap.data?.daysLogged ?? 0;
             final pendingText = pendingLiters > 0 ? context.tr('home.pendingLiters', {'liters': context.strings.liters(pendingLiters)}) : null;
-            return StatTile(
-              label: '${context.tr('home.monthTotal')} · ${context.strings.month(month)}',
-              value: context.strings.liters(liters),
-              sub: [context.tr('home.daysLogged', {'days': days}), if (pendingText != null) pendingText].join('  ·  '),
-            );
+            return Column(children: [
+              StatTile(
+                label: '${context.tr('home.monthTotal')} · ${context.strings.month(month)}',
+                value: context.strings.liters(liters),
+                sub: [context.tr('home.daysLogged', {'days': days}), if (pendingText != null) pendingText].join('  ·  '),
+              ),
+              AmountLine(totals: snap.data, vendorId: _uid),
+            ]);
           },
         ),
       ),

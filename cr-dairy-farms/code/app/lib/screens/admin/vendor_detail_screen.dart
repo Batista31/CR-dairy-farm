@@ -13,7 +13,9 @@ import '../common/entry_detail_screen.dart';
 import 'audit_screen.dart';
 import 'daily_screen.dart';
 import 'edit_vendor_screen.dart';
+import '../../core/money.dart';
 import 'log_on_behalf_screen.dart';
+import 'rate_section.dart';
 
 /// UI-022: profile, status and its history (including earlier rejection reasons, REG-007), a day-by-day grid of the vendor's liters
 /// for any month (ADB-003, ADB-006) and the admin's actions on one vendor.
@@ -79,6 +81,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
         Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: BigButton(label: context.tr('vendor.reactivate'), icon: Icons.restart_alt, onPressed: () => _reactivate(context, v))),
       if (v.status == 'active' || v.status == 'deactivated')
         Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: BigButton(label: context.tr('behalf.title'), icon: Icons.add_task, outlined: true, onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => LogOnBehalfScreen(vendor: v))))),
+      RateSection(vendor: v),
       ..._monthGrid(context, v),
       SectionTitle(context.tr('vendor.history')),
       Card(
@@ -123,7 +126,20 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
           final rows = buildDayRows(_month, entries, today: Ist.today()).where((r) => !r.isEmpty || _flag == null).toList();
           final total = Liters.sum(entries.where((e) => e.counts).map((e) => e.liters));
           return Column(children: [
-            Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: StatTile(label: '${context.tr('home.monthTotal')} · ${context.strings.month(_month)}', value: context.strings.liters(total))),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: StreamBuilder<MonthlyTotals>(
+                stream: svc.totals.watchVendorMonth(v.uid, _month),
+                builder: (context, totalsSnap) {
+                  final t = totalsSnap.data;
+                  final money = <String>[
+                    if (t != null && t.showAmount) Money.format(t.amount!),
+                    if (t != null && t.partlyPriced) context.tr('monthly.rateMissing'),
+                  ];
+                  return StatTile(label: '${context.tr('home.monthTotal')} · ${context.strings.month(_month)}', value: context.strings.liters(total), sub: money.isEmpty ? null : money.join('  ·  '));
+                },
+              ),
+            ),
             const SizedBox(height: 8),
             Card(
               child: Column(children: [

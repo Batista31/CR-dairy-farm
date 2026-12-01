@@ -99,5 +99,19 @@
   "alert.missed_digest.title": "నమోదు కాని డెలివరీలు",
   "alert.missed_digest.body": "{date} న {count} నమోదు కాలేదు ({vendors} విక్రేతలు).",
   "alert.sync_conflict.title": "అప్‌లోడ్ వివాదం",
-  "alert.sync_conflict.body": "{name}: {date} {slot} ఇప్పటికే నమోదైంది, కాబట్టి రెండవ అప్‌లోడ్ పక్కన ఉంచబడింది."
+  "alert.sync_conflict.body": "{name}: {date} {slot} ఇప్పటికే నమోదైంది, కాబట్టి రెండవ అప్‌లోడ్ పక్కన ఉంచబడింది.",
+  "money.amount": "ఈ నెల మొత్తం: {amount}",
+  "rate.perLiter": "లీటరుకు {rate}",
+  "rate.title": "లీటరు ధర",
+  "rate.none": "ధర నిర్ణయించలేదు, కాబట్టి లీటర్లు మాత్రమే చూపబడతాయి.",
+  "rate.from": "{date} నుండి",
+  "rate.until": "{date} వరకు",
+  "rate.set": "ధర నిర్ణయించండి",
+  "rate.end": "ధర వేయడం ఆపండి",
+  "rate.fieldLabel": "లీటరు ధర (₹)",
+  "rate.invalid": "0 కంటే ఎక్కువ, గరిష్టంగా 2 దశాంశాలతో ధర నమోదు చేయండి",
+  "rate.startDate": "ప్రారంభ తేదీ",
+  "rate.saved": "ధర సేవ్ అయింది",
+  "rate.ended": "ధర వేయడం ఆగింది",
+  "rate.endTitle": "ఏ తేదీ నుండి ధర ఆపాలి?"
 }

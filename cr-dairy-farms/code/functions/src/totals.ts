@@ -68,3 +68,11 @@ export async function recomputeAll(months?: string[]): Promise<number> {
   }
   return count;
 }
+
+/** After a rate change: recalculates the vendor's months from the month the change starts in up to the current month (PRC-002, PRC-003). */
+// @req PRC-002, PRC-003, ADB-008
+export async function recomputeVendorMonthsFrom(vendorId: string, fromMonth: string, nowMs = Date.now()): Promise<number> {
+  const months = previousMonths(monthKey(nowMs), 36).reverse().filter((m) => m >= fromMonth);
+  for (const month of months) await recomputeVendorMonth(vendorId, month);
+  return months.length;
+}

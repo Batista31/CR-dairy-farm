@@ -18,9 +18,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## Status
 
-- **Last completed:** B8.8 · Admin alert center + deep links
+- **Last completed:** B9.3 · Guard: no payment features
 - **In progress:** none
-- **Next:** B9.1
+- **Next:** B10.1
 
 ## Progress log
 
@@ -38,6 +38,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 | 2026-12-02 | B6.1, B6.2, B6.3, B6.4, B6.5, B6.6, B6.7, B6.8, B6.9 | Totals trigger + nightly recompute + admin repair callable (29 emulator integration tests incl. 200 vendors x 4 deliveries: full recompute 7 s, dashboard reads 24-46 ms). Dart dashboards, tables logic, private photo viewer. Dart not compiled |
 | 2026-12-02 | B7.1, B7.2, B7.3, B7.4, B7.5, B7.6 | editEntry, voidEntry, markEditReviewed, adminCreateEntry (37 emulator integration tests, 73 unit tests); also fixed: impossible dates like 30 Feb were accepted. Dart: edit screen with retake photo, revision history with old/new photos, edits-to-review, log-for-vendor. Dart not compiled |
 | 2026-12-02 | B8.1, B8.2, B8.3, B8.4, B8.5, B8.6, B8.7, B8.8 | updateSettings (audited), scheduler with markers (44 emulator integration tests, 82 unit tests), push service (token on login, removed on logout, foreground banner, tap to open), missed-slots list, alert center with localized text. Dart not compiled; actual FCM delivery to a phone is untested |
+| 2026-12-02 | B9.1, B9.2, B9.3 | setRate/endRate with non-overlapping history, month recompute, audit (49 emulator integration tests, 88 unit tests); Dart: rate section, vendor amount line, Indian rupee format; guard test that no payment/invoice/dues code exists. Dart not compiled |
 
 ---
 
@@ -137,9 +138,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## B9 · Pricing placeholder
 
-- [ ] **B9.1** · Rate history model, set rate, end rate — DATA-006, PRC-001, PRC-002, PRC-004
-- [ ] **B9.2** · Show-money rule + vendor and admin amount display — PRC-003, PRC-005, VDB-004, ADB-007
-- [ ] **B9.3** · Guard: no payment features — PRC-006
+- [x] **B9.1** · Rate history model, set rate, end rate — DATA-006, PRC-001, PRC-002, PRC-004
+- [x] **B9.2** · Show-money rule + vendor and admin amount display — PRC-003, PRC-005, VDB-004, ADB-007
+- [x] **B9.3** · Guard: no payment features — PRC-006
 
 ## B10 · Reports & export
 
