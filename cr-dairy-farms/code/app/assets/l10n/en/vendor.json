@@ -86,5 +86,10 @@
   "revision.by.admin": "By the admin",
   "revision.action.create": "Created",
   "revision.action.edit": "Edited",
-  "revision.action.void": "Cancelled"
+  "revision.action.void": "Cancelled",
+  "charts.daily": "Liters per day",
+  "charts.trend": "Last 6 months",
+  "charts.farmDaily": "Farm total per day",
+  "charts.vendors": "Liters per vendor this month",
+  "charts.empty": "No deliveries to show yet"
 }

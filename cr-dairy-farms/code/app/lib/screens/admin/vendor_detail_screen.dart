@@ -9,6 +9,8 @@ import '../../core/tables.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../../services.dart';
+import '../../core/chart_data.dart';
+import '../../core/charts.dart';
 import '../common/entry_detail_screen.dart';
 import 'audit_screen.dart';
 import 'daily_screen.dart';
@@ -141,6 +143,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
               ),
             ),
             const SizedBox(height: 8),
+            LitersBarChart(bars: dailyBars(_month, entries, today: Ist.today()), height: 180, labelEvery: 5),
             Card(
               child: Column(children: [
                 _gridHeader(context),

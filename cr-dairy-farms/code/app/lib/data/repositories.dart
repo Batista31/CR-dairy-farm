@@ -110,6 +110,10 @@ class TotalsRepository {
   Stream<MonthlyTotals> watchVendorMonth(String vendorId, String month) =>
       _db.collection(Paths.monthlyTotals).doc('${vendorId}_$month').snapshots().map((s) => s.exists ? MonthlyTotals.fromMap(s.data()!) : MonthlyTotals.empty(vendorId, month));
 
+  /// All months of one vendor (the 6-month trend chart, CHT-002).
+  Stream<List<MonthlyTotals>> watchVendorMonths(String vendorId) =>
+      _db.collection(Paths.monthlyTotals).where('vendorId', isEqualTo: vendorId).snapshots().map((q) => q.docs.map((d) => MonthlyTotals.fromMap(d.data())).toList());
+
   /// Every vendor's totals for a month, highest first (ADB-002, CHT-004).
   Stream<List<MonthlyTotals>> watchAllVendorsMonth(String month) => _db
       .collection(Paths.monthlyTotals)

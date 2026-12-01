@@ -105,12 +105,12 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | RPT-004 | Report header and rules | Must | code/functions/src/domain/reports.ts<br>code/functions/src/handlers/reports.ts<br>code/functions/src/reports/pdf.ts<br>code/functions/src/reports/xlsx.ts | code/functions/test-integration/reports.test.ts<br>code/functions/test/reports.test.ts |
 | RPT-005 | Share/save | Must | code/app/lib/data/api.dart<br>code/app/lib/screens/admin/reports_screen.dart<br>code/functions/src/domain/reports.ts<br>code/functions/src/handlers/reports.ts | code/functions/test-integration/reports.test.ts<br>code/functions/test/reports.test.ts |
 | RPT-006 | Report language | Should | code/app/lib/data/api.dart<br>code/app/lib/screens/admin/reports_screen.dart<br>code/functions/src/domain/reports.ts<br>code/functions/src/handlers/reports.ts<br>code/functions/src/reports/pdf.ts<br>code/functions/src/reports/xlsx.ts | code/functions/test-integration/reports.test.ts<br>code/functions/test/reports.test.ts |
-| CHT-001 | Vendor: daily chart | Should | code/app/lib/core/tables.dart | — |
-| CHT-002 | Vendor: 6-month trend | Could | — | — |
-| CHT-003 | Admin: daily farm total | Should | code/app/lib/core/tables.dart | — |
-| CHT-004 | Admin: vendor comparison | Should | — | — |
-| CHT-005 | Admin: single vendor daily chart | Could | — | — |
-| CHT-006 | Liters only | Must | — | — |
+| CHT-001 | Vendor: daily chart | Should | code/app/lib/core/chart_data.dart<br>code/app/lib/core/charts.dart<br>code/app/lib/core/tables.dart<br>code/app/lib/screens/vendor/charts_screen.dart | code/app/test/chart_data_test.dart |
+| CHT-002 | Vendor: 6-month trend | Could | code/app/lib/core/chart_data.dart<br>code/app/lib/core/charts.dart<br>code/app/lib/screens/vendor/charts_screen.dart | code/app/test/chart_data_test.dart |
+| CHT-003 | Admin: daily farm total | Should | code/app/lib/core/chart_data.dart<br>code/app/lib/core/charts.dart<br>code/app/lib/core/tables.dart<br>code/app/lib/screens/admin/farm_charts.dart | code/app/test/chart_data_test.dart |
+| CHT-004 | Admin: vendor comparison | Should | code/app/lib/core/chart_data.dart<br>code/app/lib/core/charts.dart<br>code/app/lib/screens/admin/farm_charts.dart | code/app/test/chart_data_test.dart |
+| CHT-005 | Admin: single vendor daily chart | Could | code/app/lib/core/chart_data.dart<br>code/app/lib/core/charts.dart<br>code/app/lib/screens/admin/farm_charts.dart | code/app/test/chart_data_test.dart |
+| CHT-006 | Liters only | Must | code/app/lib/core/chart_data.dart<br>code/app/lib/core/charts.dart<br>code/app/lib/screens/admin/farm_charts.dart<br>code/app/lib/screens/vendor/charts_screen.dart | code/app/test/chart_data_test.dart<br>code/tool/test/charts_liters_only.test.mjs |
 | SET-001 | Reminder and cutoff times (admin) | Must | code/app/lib/core/missed_slots.dart<br>code/app/lib/data/api.dart<br>code/app/lib/screens/admin/admin_settings_section.dart<br>code/functions/src/domain/settings.ts<br>code/functions/src/domain/time.ts<br>code/functions/src/handlers/settings.ts | code/app/test/notifications_test.dart<br>code/functions/test-integration/scheduler.test.ts<br>code/functions/test/schedule.test.ts |
 | SET-002 | Reminder on/off (admin) | Should | code/app/lib/data/api.dart<br>code/app/lib/screens/admin/admin_settings_section.dart<br>code/functions/src/domain/settings.ts<br>code/functions/src/handlers/settings.ts | code/functions/test-integration/scheduler.test.ts<br>code/functions/test/schedule.test.ts |
 | SET-003 | Settings take effect | Must | code/functions/src/domain/schedule.ts<br>code/functions/src/handlers/settings.ts<br>code/functions/src/scheduler.ts | code/functions/test-integration/scheduler.test.ts<br>code/functions/test/schedule.test.ts |
@@ -133,10 +133,10 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | UI-011 | Log delivery | Must | code/app/lib/media/camera_capture.dart<br>code/app/lib/screens/vendor/log_delivery_screen.dart | — |
 | UI-012 | History | Must | code/app/lib/screens/vendor/history_screen.dart | — |
 | UI-013 | Entry detail | Must | code/app/lib/screens/common/entry_detail_screen.dart | — |
-| UI-014 | Vendor charts | Should | — | — |
+| UI-014 | Vendor charts | Should | code/app/lib/screens/vendor/charts_screen.dart | code/tool/test/charts_liters_only.test.mjs |
 | UI-015 | Settings | Must | code/app/lib/screens/common/settings_screen.dart | — |
 | UI-016 | Sync conflict | Must | code/app/lib/screens/vendor/attention_screen.dart | — |
-| UI-020 | Admin Home | Must | code/app/lib/screens/admin/admin_home_screen.dart | — |
+| UI-020 | Admin Home | Must | code/app/lib/screens/admin/admin_home_screen.dart<br>code/app/lib/screens/admin/farm_charts.dart | — |
 | UI-021 | Vendors | Must | code/app/lib/screens/admin/vendors_screen.dart | — |
 | UI-022 | Vendor detail | Must | code/app/lib/screens/admin/edit_vendor_screen.dart<br>code/app/lib/screens/admin/vendor_detail_screen.dart | — |
 | UI-023 | Approvals | Must | code/app/lib/screens/admin/approvals_screen.dart | — |
@@ -149,7 +149,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | UI-030 | Log on behalf | Must | code/app/lib/screens/admin/log_on_behalf_screen.dart | — |
 | UI-031 | Audit log | Should | code/app/lib/screens/admin/audit_screen.dart | — |
 | UI-032 | Entry detail (admin) | Must | code/app/lib/screens/common/entry_detail_screen.dart | — |
-| UI-040 | Field-friendly design | Must | code/app/lib/core/errors.dart<br>code/app/lib/core/liters.dart<br>code/app/lib/core/theme.dart<br>code/app/lib/core/widgets.dart<br>code/app/lib/screens/common/edit_entry_screen.dart<br>code/app/lib/screens/vendor/liters_keypad.dart | code/app/test/shell_test.dart |
+| UI-040 | Field-friendly design | Must | code/app/lib/core/charts.dart<br>code/app/lib/core/errors.dart<br>code/app/lib/core/liters.dart<br>code/app/lib/core/theme.dart<br>code/app/lib/core/widgets.dart<br>code/app/lib/screens/common/edit_entry_screen.dart<br>code/app/lib/screens/vendor/liters_keypad.dart | code/app/test/shell_test.dart |
 | SEC-001 | Data isolation | Must | code/firebase/firestore.rules<br>code/firebase/storage.rules | code/firebase/test/rules.test.ts |
 | SEC-002 | Only active vendors write | Must | code/firebase/firestore.rules<br>code/firebase/storage.rules<br>code/functions/src/guards.ts<br>code/functions/src/handlers/entries.ts | code/firebase/test/rules.test.ts<br>code/functions/test-integration/entries.test.ts |
 | SEC-003 | Server-side edit window | Must | code/functions/src/domain/editWindow.ts<br>code/functions/src/handlers/changes.ts | code/functions/test-integration/changes.test.ts<br>code/functions/test/edit_window.test.ts |

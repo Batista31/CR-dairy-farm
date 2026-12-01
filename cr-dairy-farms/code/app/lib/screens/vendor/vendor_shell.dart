@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/app_shell.dart';
 import '../common/settings_screen.dart';
+import 'charts_screen.dart';
 import 'history_screen.dart';
 import 'vendor_home_screen.dart';
 
@@ -16,7 +17,7 @@ class VendorShell extends StatelessWidget {
     return AppShell(tabs: [
       ShellTab(labelKey: 'nav.home', icon: Icons.home_outlined, selectedIcon: Icons.home, builder: (_) => const VendorHomeScreen()),
       ShellTab(labelKey: 'nav.history', icon: Icons.calendar_month_outlined, selectedIcon: Icons.calendar_month, builder: (_) => const HistoryScreen()),
-      ShellTab(labelKey: 'nav.charts', icon: Icons.bar_chart_outlined, selectedIcon: Icons.bar_chart, builder: (_) => const _Pending('nav.charts')),
+      ShellTab(labelKey: 'nav.charts', icon: Icons.bar_chart_outlined, selectedIcon: Icons.bar_chart, builder: (_) => const ChartsScreen()),
       ShellTab(labelKey: 'nav.settings', icon: Icons.settings_outlined, selectedIcon: Icons.settings, builder: (_) => const SettingsScreen()),
     ]);
   }

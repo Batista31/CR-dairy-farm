@@ -13,6 +13,7 @@ import 'alerts_screen.dart';
 import 'audit_screen.dart';
 import 'missed_slots_screen.dart';
 import 'edits_review_screen.dart';
+import 'farm_charts.dart';
 import 'monthly_table_screen.dart';
 
 /// UI-020 / ADB-001: today's farm total, month to date, active vendors, how many of today's Morning and Evening deliveries are
@@ -114,6 +115,7 @@ class AdminHomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             _link(context, Icons.table_chart_outlined, 'monthly.title', () => const MonthlyTableScreen()),
+            FarmCharts(vendors: vendors),
             _link(context, Icons.history, 'admin.home.audit', () => const AuditScreen()),
           ]);
         },

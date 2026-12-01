@@ -86,5 +86,10 @@
   "revision.by.admin": "అడ్మిన్ ద్వారా",
   "revision.action.create": "సృష్టించబడింది",
   "revision.action.edit": "సవరించబడింది",
-  "revision.action.void": "రద్దు చేయబడింది"
+  "revision.action.void": "రద్దు చేయబడింది",
+  "charts.daily": "రోజుకు లీటర్లు",
+  "charts.trend": "గత 6 నెలలు",
+  "charts.farmDaily": "రోజుకు ఫారం మొత్తం",
+  "charts.vendors": "ఈ నెల విక్రేతకు లీటర్లు",
+  "charts.empty": "చూపించడానికి ఇంకా డెలివరీలు లేవు"
 }
