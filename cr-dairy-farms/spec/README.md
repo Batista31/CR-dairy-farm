@@ -1,6 +1,6 @@
 # CR Dairy Farms — Requirements Specification
 
-**Version:** 1.0 · **Date:** 2026-12-01 · **Status:** APPROVED (2026-12-01). Build order: [../BUILD-CHECKLIST.md](../BUILD-CHECKLIST.md)
+**Version:** 1.1 · **Date:** 2026-12-02 · **Status:** v1.0 APPROVED 2026-12-01; v1.1 adds implementation detail only, see [CHANGELOG.md](CHANGELOG.md). Build order: [../BUILD-CHECKLIST.md](../BUILD-CHECKLIST.md)
 
 ## 1. Purpose
 
@@ -17,6 +17,7 @@ CR Dairy Farms supplies milk to several client vendors every day. This app lets:
 | [00-decisions-and-assumptions.md](00-decisions-and-assumptions.md) | Decisions taken with the owner (D-xx) and assumptions awaiting confirmation (A-xx) |
 | [01-glossary.md](01-glossary.md) | Terms used in this spec |
 | [requirements/](requirements/) | One file per requirement family (below) |
+| [CHANGELOG.md](CHANGELOG.md) | Every change to the spec after approval |
 | [retired-ids.md](retired-ids.md) | Registry of retired requirement IDs (TRC-001) |
 | [traceability-matrix.md](traceability-matrix.md) | Every requirement ID → code → tests (code/tests columns filled in phase 2) |
 

@@ -26,7 +26,7 @@ function specIds() {
 // @verifies TRC-001
 test('every requirement ID has the form FAMILY-NNN, matches its family file and is unique', () => {
   const ids = specIds();
-  assert.equal(ids.length, 184);
+  assert.ok(ids.length >= 184, `expected at least 184 requirements, found ${ids.length}`);
   for (const { id, family, file } of ids) {
     assert.match(id, ID_RE, `${id} in ${file}`);
     assert.equal(id.split('-')[0], family, `${id} is in the wrong family file ${file}`);

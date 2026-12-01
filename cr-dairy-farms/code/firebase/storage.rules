@@ -1,0 +1,43 @@
+// Implements: SEC-001, SEC-002, SEC-006, PHO-005, PHO-006
+// Delivery photos live at photos/{vendorId}/{yyyy}/{MM}/{entryId}_r{revision}.jpg.
+// They are read through authenticated requests only (no public download links are ever created, SEC-006), written once
+// and never replaced or deleted, so the original evidence of every revision stays available (PHO-006, EDT-004).
+rules_version = '2';
+
+service firebase.storage {
+  // @req SEC-001, SEC-006
+  match /b/{bucket}/o {
+
+    function roleOf() {
+      return request.auth != null && 'role' in request.auth.token ? request.auth.token.role : '';
+    }
+
+    function isAdmin() {
+      return roleOf() == 'admin';
+    }
+
+    function isActiveVendorFor(vendorId) {
+      return roleOf() == 'vendor'
+        && request.auth.uid == vendorId
+        && 'status' in request.auth.token
+        && request.auth.token.status == 'active';
+    }
+
+    // @req SEC-001, SEC-002, SEC-006, PHO-005, PHO-006
+    match /photos/{vendorId}/{year}/{month}/{file} {
+      allow read: if isAdmin() || (roleOf() == 'vendor' && request.auth.uid == vendorId);
+      // Create only (never update or delete): JPEG, under 1 MB (target is 500 KB), named <entryId>_r<revision>.jpg.
+      allow create: if resource == null
+        && (isAdmin() || isActiveVendorFor(vendorId))
+        && request.resource.size < 1024 * 1024
+        && request.resource.contentType == 'image/jpeg'
+        && file.matches('[A-Za-z0-9]+_[0-9]{8}_(morning|evening|extra1|extra2)_r[0-9]+[.]jpg');
+      allow update, delete: if false;
+    }
+
+    // @req SEC-001
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

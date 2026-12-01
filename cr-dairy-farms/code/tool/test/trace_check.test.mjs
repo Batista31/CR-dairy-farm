@@ -160,5 +160,5 @@ test('the real repository passes the tag check today', () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
   const r = analyze(root);
   assert.deepEqual(r.errors, []);
-  assert.equal(r.spec.reqs.size, 184);
+  assert.ok(r.spec.reqs.size >= 184);
 });

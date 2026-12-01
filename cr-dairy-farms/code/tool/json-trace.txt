@@ -18,3 +18,7 @@ firebase/.firebaserc: GEN-003
 functions/package.json: GEN-003
 functions/tsconfig.json: GEN-003
 functions/tsconfig.test.json: NFR-009
+
+# Firestore indexes (DATA-013) and rules-test package (NFR-009)
+firebase/firestore.indexes.json: DATA-013
+firebase/package.json: NFR-009

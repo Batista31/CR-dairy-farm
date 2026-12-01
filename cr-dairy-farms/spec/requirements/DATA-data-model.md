@@ -11,7 +11,7 @@ All timestamps are Firestore server timestamps unless stated. Dates as `yyyy-MM-
 - **Priority:** Must · **Source:** REG-001…REG-007, VMG-002…VMG-004
 
 ### DATA-003 · entries/{vendorId_yyyyMMdd_slot}
-- **Requirement:** The system SHALL store per entry: `vendorId`, `date`, `month` (yyyy-MM), `slot` (morning|evening|extra1|extra2), `liters`, `photoPath` (nullable for admin entries), `capturedAt` (device), `receivedAt` (server), `gps` {lat, lng, accuracy} or null, `enteredBy` (vendor|admin), `note`, `status` (active|voided), `voidReason`, `flags[]`, `editFlagOpen` (bool), `revision` (int).
+- **Requirement:** The system SHALL store per entry: `vendorId`, `date`, `month` (yyyy-MM), `slot` (morning|evening|extra1|extra2), `liters`, `photoPath` (nullable for admin entries), `capturedAt` (device), `receivedAt` (server), `gps` {lat, lng, accuracy} or null, `enteredBy` (vendor|admin), `note`, `status` (active|voided), `voidReason`, `flags[]`, `editFlagOpen` (bool), `editReviewedAt`, `lastEditedAt`, `voidedAt`, `revision` (int), `clientRequestId` (the phone's unique id for the submission, so a repeated upload of the same entry is recognised as the same entry and not as a conflict).
 - **Priority:** Must · **Source:** LOG-006, LOG-008
 
 ### DATA-004 · entries/{id}/revisions/{n}
@@ -19,7 +19,7 @@ All timestamps are Firestore server timestamps unless stated. Dates as `yyyy-MM-
 - **Priority:** Must · **Source:** EDT-004
 
 ### DATA-005 · totals
-- **Requirement:** The system SHALL maintain server-side aggregates `dailyTotals/{vendorId_date}` and `monthlyTotals/{vendorId_month}` (liters, entryCount, daysLogged, lastEntryAt, openFlags) and farm-wide `farmDaily/{date}`, `farmMonthly/{month}`.
+- **Requirement:** The system SHALL maintain server-side aggregates `dailyTotals/{vendorId_date}` and `monthlyTotals/{vendorId_month}` (liters, entryCount, daysLogged, lastEntryAt, openFlags; monthly also `amount`, `pricedEntries`, `unpricedEntries`, see PRC-003) and farm-wide `farmDaily/{date}` (date, month, liters, entryCount, vendorsLogged), `farmMonthly/{month}` (month, liters, entryCount).
 - **Priority:** Must · **Source:** ADB-008
 
 ### DATA-006 · rates/{vendorId}/history/{id}
@@ -35,7 +35,7 @@ All timestamps are Firestore server timestamps unless stated. Dates as `yyyy-MM-
 - **Priority:** Must · **Source:** NTF-008
 
 ### DATA-009 · auditLog/{id}
-- **Requirement:** The system SHALL store admin audit records: `action`, `targetType`, `targetId`, `before`, `after`, `at`.
+- **Requirement:** The system SHALL store admin audit records: `action`, `targetType`, `targetId`, `vendorId` (nullable, for filtering by vendor), `before`, `after`, `at`.
 - **Priority:** Should · **Source:** VMG-007
 
 ### DATA-010 · Local pending store
@@ -53,3 +53,11 @@ All timestamps are Firestore server timestamps unless stated. Dates as `yyyy-MM-
 ### DATA-013 · Indexes
 - **Requirement:** Firestore composite indexes SHALL exist for: entries by vendorId+month, entries by date, entries by flag+editFlagOpen, vendors by status.
 - **Priority:** Must · **Source:** NFR-001
+
+### DATA-014 · schedulerMarkers/{key}
+- **Requirement:** The system SHALL record a marker document for every reminder or digest the scheduler sends (for example `2026-12-02_morning_reminder`, `2026-12-02_missed_digest`) so that each is sent at most once per day even though the scheduler runs every 15 minutes.
+- **Acceptance criteria:**
+  1. A second scheduler run for the same day and kind sends nothing.
+  2. Markers are written only by Cloud Functions and are not readable by clients.
+- **Priority:** Must · **Source:** NTF-002, NTF-005, SET-003
+

@@ -11,7 +11,7 @@
 - **Requirement:** An active vendor SHALL get a reminder at the morning reminder time if Morning is not logged, and at the evening reminder time if Evening is not logged.
 - **Acceptance criteria:**
   1. Times from SET-001 (defaults 09:00 and 20:00 IST).
-  2. No reminder if the slot is logged or pending sync is reported by the device.
+  2. No reminder if the slot is already logged. (A phone cannot be asked whether it has an unsent entry; a reminder may therefore still arrive for an entry that is pending sync, and the app suppresses it locally when it holds a pending entry for that slot.)
   3. No reminders when the global reminder switch is off (SET-002), or for non-active vendors.
 - **Priority:** Must · **Source:** D-13, D-16, A-08
 

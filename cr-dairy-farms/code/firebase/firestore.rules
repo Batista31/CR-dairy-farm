@@ -1,0 +1,118 @@
+// Implements: SEC-001, SEC-002, SEC-004, SEC-005, AUTH-004, AUTH-007, VDB-005
+// Clients only READ business data. Every change to vendors, entries, revisions, totals, rates, settings, alerts and the audit
+// log is made by Cloud Functions (which check role, status, edit window and server time), so a phone can never set
+// `role`, `status`, `enteredBy`, `flags`, totals or revision numbers (SEC-004).
+rules_version = '2';
+
+service cloud.firestore {
+  // @req SEC-001, SEC-004
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function roleOf() {
+      return signedIn() && 'role' in request.auth.token ? request.auth.token.role : '';
+    }
+
+    function isAdmin() {
+      return roleOf() == 'admin';
+    }
+
+    function isVendor() {
+      return roleOf() == 'vendor';
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // @req SEC-001, SEC-004, AUTH-004, AUTH-007
+    match /users/{uid} {
+      allow read: if isAdmin() || isSelf(uid);
+      // Only the language and the push tokens can be changed from the phone; `role` can never be written (AUTH-004).
+      allow update: if isSelf(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['language', 'fcmTokens'])
+        && request.resource.data.language in ['en', 'te']
+        && request.resource.data.fcmTokens is list
+        && request.resource.data.fcmTokens.size() <= 10;
+      allow create, delete: if false;
+    }
+
+    // @req SEC-001, SEC-002, SEC-004
+    match /vendors/{uid} {
+      allow read: if isAdmin() || isSelf(uid);
+      allow write: if false;
+    }
+
+    // @req SEC-001, SEC-002, SEC-004, SEC-005, VDB-005
+    match /entries/{entryId} {
+      allow read: if isAdmin() || (isVendor() && resource.data.vendorId == request.auth.uid);
+      allow write: if false;
+
+      // @req SEC-001, SEC-005
+      match /revisions/{n} {
+        allow read: if isAdmin() || (isVendor() && get(/databases/$(database)/documents/entries/$(entryId)).data.vendorId == request.auth.uid);
+        allow write: if false;
+      }
+    }
+
+    // @req SEC-001, VDB-005
+    match /dailyTotals/{id} {
+      allow read: if isAdmin() || (isVendor() && resource.data.vendorId == request.auth.uid);
+      allow write: if false;
+    }
+
+    // @req SEC-001, VDB-005
+    match /monthlyTotals/{id} {
+      allow read: if isAdmin() || (isVendor() && resource.data.vendorId == request.auth.uid);
+      allow write: if false;
+    }
+
+    // @req SEC-001
+    match /farmDaily/{date} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // @req SEC-001
+    match /farmMonthly/{month} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // @req SEC-001, VDB-005
+    match /rates/{vendorId}/history/{rateId} {
+      allow read: if isAdmin() || (isVendor() && isSelf(vendorId));
+      allow write: if false;
+    }
+
+    // @req SEC-001
+    match /settings/{doc} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // @req SEC-001, SEC-004
+    match /alerts/{alertId} {
+      allow read: if isAdmin();
+      // The admin may only mark an alert read or unread.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+        && request.resource.data.read is bool;
+      allow create, delete: if false;
+    }
+
+    // @req SEC-001, SEC-005
+    match /auditLog/{recordId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // @req SEC-001
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -18,9 +18,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## Status
 
-- **Last completed:** B0.8 · Theme, field-friendly components, font scaling, navigation shells (vendor - **Last completed:** B0.3 · CI workflow (trace_check, Flutter tests, Functions tests, rules tests) + PR template requiring spec IDs admin)
+- **Last completed:** B1.5 · Rules test suite (emulator) for all B1.3/B1.4 IDs
 - **In progress:** none
-- **Next:** B1.1
+- **Next:** B2.1
 
 ## Progress log
 
@@ -30,6 +30,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 | 2026-12-01 | B0.1 | code/ layout, .gitignore, trace-allowlist.txt, spec/retired-ids.md; 5 Node tests pass. Flutter SDK and Firebase CLI not installed yet (needed from B0.4) |
 | 2026-12-02 | B0.2, B0.3 | trace_check (tag scanner, matrix, strict gate), checklist_check, CI workflow, PR template; 20 Node tests pass |
 | 2026-12-02 | B0.4, B0.5, B0.6, B0.7, B0.8 | App scaffold, Firebase/Functions wiring, localization (EN+TE parity check), IST/liters core with shared vectors, theme, shell. Node+TypeScript tests pass (38). Dart tests are written but NOT run: Flutter SDK is not installed on this machine |
+| 2026-12-02 | B1.1, B1.2, B1.3, B1.4, B1.5 | Dart models+read repositories, TS types, indexes, Firestore+Storage rules, edit-window logic. Rules tests 15/15 pass on the Firebase emulator (also fixed: photos could be overwritten). Spec v1.1 (CHANGELOG.md). Dart tests written, not run |
 
 ---
 
@@ -50,11 +51,11 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## B1 · Data model & security rules
 
-- [ ] **B1.1** · Models & repositories: users, vendors, entries, revisions, alerts, audit log — DATA-001, DATA-002, DATA-003, DATA-004, DATA-008, DATA-009
-- [ ] **B1.2** · Firestore indexes — DATA-013
-- [ ] **B1.3** · Firestore + Storage rules: isolation, active-only writes, protected fields, immutable audit, private photos — SEC-001, SEC-002, SEC-004, SEC-005, SEC-006, AUTH-007, VDB-005
-- [ ] **B1.4** · Server-side edit window & date/slot immutability (rules/functions) — SEC-003
-- [ ] **B1.5** · Rules test suite (emulator) for all B1.3/B1.4 IDs — (tests for SEC-001…SEC-006, AUTH-007)
+- [x] **B1.1** · Models & repositories: users, vendors, entries, revisions, alerts, audit log — DATA-001, DATA-002, DATA-003, DATA-004, DATA-008, DATA-009
+- [x] **B1.2** · Firestore indexes — DATA-013
+- [x] **B1.3** · Firestore + Storage rules: isolation, active-only writes, protected fields, immutable audit, private photos — SEC-001, SEC-002, SEC-004, SEC-005, SEC-006, AUTH-007, VDB-005
+- [x] **B1.4** · Server-side edit window & date/slot immutability (rules/functions) — SEC-003
+- [x] **B1.5** · Rules test suite (emulator) for all B1.3/B1.4 IDs — (tests for SEC-001…SEC-006, AUTH-007)
 
 ## B2 · Login & onboarding
 
@@ -119,7 +120,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 ## B8 · Settings & notifications
 
 - [ ] **B8.1** · Admin settings: times, reminder switch, audit — UI-029, DATA-007, SET-001, SET-002, SET-005
-- [ ] **B8.2** · Scheduler (every 15 min) applying settings — SET-003
+- [ ] **B8.2** · Scheduler (every 15 min) applying settings, once-per-day markers — SET-003, DATA-014
 - [ ] **B8.3** · FCM token registration + localized messages — NTF-001, NTF-010, I18N-003
 - [ ] **B8.4** · Vendor Morning/Evening reminders — NTF-002
 - [ ] **B8.5** · Admin alerts: sign-up, vendor edit, sync conflict — NTF-003, NTF-004, NTF-006
