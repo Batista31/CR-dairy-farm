@@ -1,0 +1,33 @@
+{
+  "parse": [
+    { "input": "12", "ok": true, "tenths": 120 },
+    { "input": "12.5", "ok": true, "tenths": 125 },
+    { "input": " 12,5 ", "ok": true, "tenths": 125 },
+    { "input": "0.1", "ok": true, "tenths": 1 },
+    { "input": ".5", "ok": true, "tenths": 5 },
+    { "input": "12.", "ok": true, "tenths": 120 },
+    { "input": "9999.9", "ok": true, "tenths": 99999 },
+    { "input": "", "ok": false, "error": "required" },
+    { "input": "   ", "ok": false, "error": "required" },
+    { "input": "abc", "ok": false, "error": "format" },
+    { "input": "-1", "ok": false, "error": "format" },
+    { "input": "12.25", "ok": false, "error": "format" },
+    { "input": "1.2.3", "ok": false, "error": "format" },
+    { "input": ".", "ok": false, "error": "format" },
+    { "input": "0", "ok": false, "error": "range" },
+    { "input": "0.0", "ok": false, "error": "range" },
+    { "input": "10000", "ok": false, "error": "range" },
+    { "input": "99999", "ok": false, "error": "range" }
+  ],
+  "format": [
+    { "value": 12, "text": "12.0 L" },
+    { "value": 12.5, "text": "12.5 L" },
+    { "value": 0.1, "text": "0.1 L" },
+    { "value": 1234.56, "text": "1234.6 L" }
+  ],
+  "sum": [
+    { "values": [0.1, 0.2], "total": 0.3 },
+    { "values": [10.1, 20.2, 30.3], "total": 60.6 },
+    { "values": [], "total": 0 }
+  ]
+}

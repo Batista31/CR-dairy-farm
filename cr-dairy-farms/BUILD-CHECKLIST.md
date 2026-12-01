@@ -18,9 +18,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## Status
 
-- **Last completed:** B0.3 · CI workflow (trace_check, Flutter tests, Functions tests, rules tests) + PR template requiring spec IDs
+- **Last completed:** B0.8 · Theme, field-friendly components, font scaling, navigation shells (vendor - **Last completed:** B0.3 · CI workflow (trace_check, Flutter tests, Functions tests, rules tests) + PR template requiring spec IDs admin)
 - **In progress:** none
-- **Next:** B0.4
+- **Next:** B1.1
 
 ## Progress log
 
@@ -29,6 +29,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 | 2026-12-01 | S0.1 | Spec v1.0 approved and pushed to `main` |
 | 2026-12-01 | B0.1 | code/ layout, .gitignore, trace-allowlist.txt, spec/retired-ids.md; 5 Node tests pass. Flutter SDK and Firebase CLI not installed yet (needed from B0.4) |
 | 2026-12-02 | B0.2, B0.3 | trace_check (tag scanner, matrix, strict gate), checklist_check, CI workflow, PR template; 20 Node tests pass |
+| 2026-12-02 | B0.4, B0.5, B0.6, B0.7, B0.8 | App scaffold, Firebase/Functions wiring, localization (EN+TE parity check), IST/liters core with shared vectors, theme, shell. Node+TypeScript tests pass (38). Dart tests are written but NOT run: Flutter SDK is not installed on this machine |
 
 ---
 
@@ -41,11 +42,11 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 - [x] **B0.1** · Repo layout (`code/app`, `code/firebase`, `code/functions`, `code/tool`), `.gitignore`, generated-file allowlist — TRC-001, TRC-008
 - [x] **B0.2** · `tool/trace_check`: tag scanner, unknown/retired ID check, matrix generator, Must-coverage gate — TRC-002, TRC-003, TRC-004, TRC-005, TRC-006
 - [x] **B0.3** · CI workflow (trace_check, Flutter tests, Functions tests, rules tests) + PR template requiring spec IDs — TRC-007, NFR-009
-- [ ] **B0.4** · Flutter app scaffold: name "CR Dairy Farms", Android API 24+, iOS 14+ — GEN-001, GEN-002
-- [ ] **B0.5** · Firebase wiring: Auth, Firestore, Storage, Functions, FCM, Crashlytics, App Check, no cleartext — GEN-003, NFR-008, SEC-007, SEC-009
-- [ ] **B0.6** · Localization framework EN + TE, missing-key check, number/date formats, raw user text — I18N-001, I18N-004, I18N-005
-- [ ] **B0.7** · Core utilities: IST clock, business date, month, liters formatting — GEN-005, GEN-006, GEN-007
-- [ ] **B0.8** · Theme, field-friendly components, font scaling, navigation shells (vendor & admin) — UI-000, UI-040, NFR-006
+- [x] **B0.4** · Flutter app scaffold: name "CR Dairy Farms", Android API 24+, iOS 14+ — GEN-001, GEN-002
+- [x] **B0.5** · Firebase wiring: Auth, Firestore, Storage, Functions, FCM, Crashlytics, App Check, no cleartext — GEN-003, NFR-008, SEC-007, SEC-009
+- [x] **B0.6** · Localization framework EN + TE, missing-key check, number/date formats, raw user text — I18N-001, I18N-004, I18N-005
+- [x] **B0.7** · Core utilities: IST clock, business date, month, liters formatting — GEN-005, GEN-006, GEN-007
+- [x] **B0.8** · Theme, field-friendly components, font scaling, navigation shells (vendor & admin) — UI-000, UI-040, NFR-006
 
 ## B1 · Data model & security rules
 

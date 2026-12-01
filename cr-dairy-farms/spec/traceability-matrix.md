@@ -5,13 +5,13 @@ A **Must** row with an empty Code or Tests cell blocks release.
 
 | ID | Title | Priority | Code | Tests |
 |---|---|---|---|---|
-| GEN-001 | App name | Must | — | — |
-| GEN-002 | Mobile platforms | Must | — | — |
-| GEN-003 | Backend services | Must | — | — |
+| GEN-001 | App name | Must | code/app/lib/app.dart<br>code/app/lib/screens/common/splash_screen.dart<br>code/app/pubspec.yaml<br>code/tool/apply_platform_config.mjs | code/app/test/shell_test.dart<br>code/tool/test/platform_config.test.mjs |
+| GEN-002 | Mobile platforms | Must | code/app/pubspec.yaml<br>code/tool/apply_platform_config.mjs | code/tool/test/platform_config.test.mjs |
+| GEN-003 | Backend services | Must | code/app/lib/main.dart<br>code/app/pubspec.yaml<br>code/firebase/.firebaserc<br>code/firebase/firebase.json<br>code/functions/package.json<br>code/functions/src/firebase.ts<br>code/functions/src/index.ts<br>code/functions/tsconfig.json | — |
 | GEN-004 | Roles | Must | — | — |
-| GEN-005 | Unit of measure | Must | — | — |
-| GEN-006 | Business time zone | Must | — | — |
-| GEN-007 | Month definition | Must | — | — |
+| GEN-005 | Unit of measure | Must | code/app/lib/core/liters.dart<br>code/functions/src/domain/liters.ts | code/app/test/core_vectors_test.dart<br>code/contract/vectors/liters.json<br>code/functions/test/time_liters.test.ts |
+| GEN-006 | Business time zone | Must | code/app/lib/core/ist.dart<br>code/functions/src/domain/time.ts | code/app/test/core_vectors_test.dart<br>code/contract/vectors/time.json<br>code/functions/test/time_liters.test.ts |
+| GEN-007 | Month definition | Must | code/app/lib/core/ist.dart<br>code/functions/src/domain/time.ts | code/app/test/core_vectors_test.dart<br>code/contract/vectors/time.json<br>code/functions/test/time_liters.test.ts |
 | AUTH-001 | Phone OTP sign-in | Must | — | — |
 | AUTH-002 | OTP errors and resend | Must | — | — |
 | AUTH-003 | Post-login routing | Must | — | — |
@@ -35,20 +35,20 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | VMG-005 | Log on vendor's behalf | Must | — | — |
 | VMG-006 | Vendor sees admin entries | Must | — | — |
 | VMG-007 | Admin audit log | Should | — | — |
-| LOG-001 | Delivery slots | Must | — | — |
+| LOG-001 | Delivery slots | Must | code/app/lib/core/ist.dart<br>code/functions/src/domain/time.ts | code/app/test/core_vectors_test.dart<br>code/functions/test/time_liters.test.ts |
 | LOG-002 | Today's slots on Vendor Home | Must | — | — |
 | LOG-003 | Log delivery flow | Must | — | — |
-| LOG-004 | Liters validation | Must | — | — |
+| LOG-004 | Liters validation | Must | code/app/lib/core/liters.dart<br>code/functions/src/domain/liters.ts | code/app/test/core_vectors_test.dart<br>code/contract/vectors/liters.json<br>code/functions/test/time_liters.test.ts |
 | LOG-005 | Today only (vendor) | Must | — | — |
 | LOG-006 | Entry contents | Must | — | — |
 | LOG-007 | Submit confirmation | Must | — | — |
-| LOG-008 | Slot uniqueness enforced by server | Must | — | — |
+| LOG-008 | Slot uniqueness enforced by server | Must | code/app/lib/core/ist.dart<br>code/functions/src/domain/time.ts | code/app/test/core_vectors_test.dart<br>code/contract/vectors/time.json<br>code/functions/test/time_liters.test.ts |
 | LOG-009 | No delete; admin void | Must | — | — |
 | LOG-010 | Unusual quantity warning | Could | — | — |
 | PHO-001 | Photo mandatory for vendor entries | Must | — | — |
-| PHO-002 | Camera only | Must | — | — |
+| PHO-002 | Camera only | Must | code/tool/apply_platform_config.mjs | code/tool/test/platform_config.test.mjs |
 | PHO-003 | Date/time stamp on photo | Must | — | — |
-| PHO-004 | GPS location | Must | — | — |
+| PHO-004 | GPS location | Must | code/tool/apply_platform_config.mjs | code/tool/test/platform_config.test.mjs |
 | PHO-005 | Photo compression | Must | — | — |
 | PHO-006 | Photo storage and access | Must | — | — |
 | PHO-007 | Photo viewer | Must | — | — |
@@ -69,9 +69,9 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | OFF-004 | Sync conflict | Must | — | — |
 | OFF-005 | Late sync flag | Must | — | — |
 | OFF-006 | Unsynced data protection | Must | — | — |
-| OFF-007 | Offline viewing | Should | — | — |
+| OFF-007 | Offline viewing | Should | code/app/lib/core/app_shell.dart<br>code/app/lib/core/widgets.dart | — |
 | VDB-001 | Vendor Home summary | Must | — | — |
-| VDB-002 | Monthly history | Must | — | — |
+| VDB-002 | Monthly history | Must | code/app/lib/core/widgets.dart | — |
 | VDB-003 | Entry detail (vendor) | Must | — | — |
 | VDB-004 | Amount (when priced) | Should | — | — |
 | VDB-005 | Own data only | Must | — | — |
@@ -80,7 +80,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | ADB-003 | Vendor detail (admin) | Must | — | — |
 | ADB-004 | Daily view | Must | — | — |
 | ADB-005 | Missed slots list | Must | — | — |
-| ADB-006 | Flag filter | Should | — | — |
+| ADB-006 | Flag filter | Should | code/app/lib/core/widgets.dart | — |
 | ADB-007 | Money columns only when priced | Should | — | — |
 | ADB-008 | Server-maintained totals | Must | — | — |
 | PRC-001 | Set rate per vendor | Should | — | — |
@@ -89,7 +89,7 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | PRC-004 | End a rate | Could | — | — |
 | PRC-005 | Vendor sees amount | Should | — | — |
 | PRC-006 | No payment features | Must | — | — |
-| NTF-001 | Push channel | Must | — | — |
+| NTF-001 | Push channel | Must | code/tool/apply_platform_config.mjs | — |
 | NTF-002 | Vendor daily reminders | Must | — | — |
 | NTF-003 | Admin alert: new sign-up | Must | — | — |
 | NTF-004 | Admin alert: vendor edit | Must | — | — |
@@ -111,18 +111,18 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | CHT-004 | Admin: vendor comparison | Should | — | — |
 | CHT-005 | Admin: single vendor daily chart | Could | — | — |
 | CHT-006 | Liters only | Must | — | — |
-| SET-001 | Reminder and cutoff times (admin) | Must | — | — |
+| SET-001 | Reminder and cutoff times (admin) | Must | code/functions/src/domain/time.ts | — |
 | SET-002 | Reminder on/off (admin) | Should | — | — |
 | SET-003 | Settings take effect | Must | — | — |
 | SET-004 | Common user settings | Must | — | — |
 | SET-005 | Settings audit | Should | — | — |
-| I18N-001 | Two languages | Must | — | — |
-| I18N-002 | Choosing language | Must | — | — |
+| I18N-001 | Two languages | Must | code/app/assets/l10n/en/common.json<br>code/app/assets/l10n/te/common.json<br>code/app/lib/app.dart<br>code/app/lib/core/strings.dart | code/app/test/shell_test.dart<br>code/tool/test/l10n.test.mjs |
+| I18N-002 | Choosing language | Must | code/app/lib/app.dart<br>code/app/lib/core/strings.dart | — |
 | I18N-003 | Server messages localized | Must | — | — |
-| I18N-004 | Numbers and dates | Must | — | — |
-| I18N-005 | User text not translated | Must | — | — |
-| UI-000 | Navigation structure | Must | — | — |
-| UI-001 | Splash | Must | — | — |
+| I18N-004 | Numbers and dates | Must | code/app/lib/core/strings.dart | code/app/test/shell_test.dart<br>code/tool/test/l10n.test.mjs |
+| I18N-005 | User text not translated | Must | code/app/lib/core/strings.dart | code/tool/test/l10n.test.mjs |
+| UI-000 | Navigation structure | Must | code/app/lib/core/app_shell.dart | code/app/test/shell_test.dart |
+| UI-001 | Splash | Must | code/app/lib/screens/common/splash_screen.dart | code/app/test/shell_test.dart |
 | UI-002 | Language picker | Must | — | — |
 | UI-003 | Login (phone + OTP) | Must | — | — |
 | UI-004 | Sign-up form | Must | — | — |
@@ -149,16 +149,16 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | UI-030 | Log on behalf | Must | — | — |
 | UI-031 | Audit log | Should | — | — |
 | UI-032 | Entry detail (admin) | Must | — | — |
-| UI-040 | Field-friendly design | Must | — | — |
+| UI-040 | Field-friendly design | Must | code/app/lib/core/theme.dart<br>code/app/lib/core/widgets.dart | code/app/test/shell_test.dart |
 | SEC-001 | Data isolation | Must | — | — |
 | SEC-002 | Only active vendors write | Must | — | — |
 | SEC-003 | Server-side edit window | Must | — | — |
 | SEC-004 | Protected fields | Must | — | — |
 | SEC-005 | Immutable audit data | Must | — | — |
 | SEC-006 | Private photos | Must | — | — |
-| SEC-007 | App Check | Should | — | — |
+| SEC-007 | App Check | Should | code/app/lib/main.dart | — |
 | SEC-008 | Privacy notice and consent | Must | — | — |
-| SEC-009 | Transport security | Must | — | — |
+| SEC-009 | Transport security | Must | code/tool/apply_platform_config.mjs | code/tool/test/platform_config.test.mjs |
 | DATA-001 | users/{uid} | Must | — | — |
 | DATA-002 | vendors/{uid} | Must | — | — |
 | DATA-003 | entries/{vendorId_yyyyMMdd_slot} | Must | — | — |
@@ -177,10 +177,10 @@ A **Must** row with an empty Code or Tests cell blocks release.
 | NFR-003 | Scale | Must | — | — |
 | NFR-004 | Low-end devices | Should | — | — |
 | NFR-005 | Usability | Should | — | — |
-| NFR-006 | Accessibility | Should | — | — |
+| NFR-006 | Accessibility | Should | code/app/lib/core/theme.dart<br>code/app/lib/core/widgets.dart | code/app/test/shell_test.dart |
 | NFR-007 | App size | Could | — | — |
-| NFR-008 | Crash reporting | Should | — | — |
-| NFR-009 | Automated tests | Must | — | — |
+| NFR-008 | Crash reporting | Should | code/app/lib/main.dart | — |
+| NFR-009 | Automated tests | Must | — | code/functions/tsconfig.test.json |
 | TRC-001 | Permanent IDs | Must | code/tool/trace_lib.mjs | code/tool/test/b0_1_layout.test.mjs |
 | TRC-002 | File header | Must | code/tool/trace_lib.mjs | code/tool/test/trace_check.test.mjs |
 | TRC-003 | Unit tags | Must | code/tool/trace_lib.mjs | code/tool/test/trace_check.test.mjs |

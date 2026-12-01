@@ -3,3 +3,18 @@
 # Format:   <path relative to cr-dairy-farms/code/>: <ID>, <ID>
 # Mapped files need no header and no per-unit tags; they count as implementing the listed IDs.
 # Every path must exist, and every ID must be an active requirement.
+
+# Translation files (I18N-001): English and Telugu parts
+app/assets/l10n/en/common.json: I18N-001
+app/assets/l10n/te/common.json: I18N-001
+
+# Shared test vectors used by both the Dart app and the TypeScript functions
+contract/vectors/time.json: GEN-006, GEN-007, LOG-008
+contract/vectors/liters.json: GEN-005, LOG-004
+
+# Firebase and Functions project configuration (GEN-003)
+firebase/firebase.json: GEN-003
+firebase/.firebaserc: GEN-003
+functions/package.json: GEN-003
+functions/tsconfig.json: GEN-003
+functions/tsconfig.test.json: NFR-009

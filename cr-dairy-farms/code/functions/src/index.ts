@@ -1,0 +1,3 @@
+// Implements: GEN-003
+// Entry point: every Cloud Function is exported from here (added block by block, see BUILD-CHECKLIST.md).
+import './firebase.ts';

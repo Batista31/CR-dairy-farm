@@ -122,7 +122,7 @@ export function walk(dir, base = dir, out = []) {
 
 // @req TRC-005
 export function isTestFile(rel) {
-  return /(\.test\.|\.spec\.|_test\.dart$)/.test(path.basename(rel));
+  return /(\.test\.|\.spec\.|_test\.dart$)/.test(path.basename(rel)) || rel.startsWith('contract/vectors/');
 }
 
 // @req TRC-003
