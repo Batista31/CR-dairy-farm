@@ -19,8 +19,8 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 ## Status
 
 - **Last completed:** S0.1 · Push approved spec to GitHub
-- **In progress:** none
-- **Next:** B0.1
+- **In progress:** B0.1 · Repo layout, .gitignore, generated-file allowlist
+- **Next:** B0.2
 
 ## Progress log
 
