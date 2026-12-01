@@ -10,7 +10,7 @@ import { entryFromDoc, rateFromDoc } from './store/mappers.ts';
 const at = (ms: number | null) => (ms === null ? null : Timestamp.fromMillis(ms));
 
 /** Recalculates one vendor's month from its entries and rates, then the farm totals for the days and month it touches. */
-// @req ADB-008, DATA-005, PRC-002, PRC-003
+// @req ADB-008, DATA-005, PRC-002, PRC-003, NFR-003
 export async function recomputeVendorMonth(vendorId: string, month: string): Promise<void> {
   const [entriesSnap, ratesSnap, dailySnap] = await Promise.all([
     db().collection('entries').where('vendorId', '==', vendorId).where('month', '==', month).get(),
@@ -54,7 +54,7 @@ export async function recomputeFarmMonth(month: string): Promise<void> {
 }
 
 /** Recalculates every vendor for the given months (default: this month and last month). Used nightly and by the admin's repair button. */
-// @req ADB-008
+// @req ADB-008, NFR-003
 export async function recomputeAll(months?: string[]): Promise<number> {
   const list = months ?? previousMonths(monthKey(Date.now()), 2);
   const vendors = await db().collection('vendors').get();

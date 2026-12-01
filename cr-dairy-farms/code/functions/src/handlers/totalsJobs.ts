@@ -6,7 +6,7 @@ import { requireAdmin } from '../guards.ts';
 import { recomputeAll, recomputeVendorMonth } from '../totals.ts';
 
 /** Within seconds of any change to an entry (new, edited, voided) the totals are recalculated (ADB-008, within 10 s). */
-// @req ADB-008, DATA-005
+// @req ADB-008, DATA-005, NFR-003
 export const onEntryWritten = onDocumentWritten('entries/{entryId}', async (event) => {
   const data = event.data?.after.data() ?? event.data?.before.data();
   if (!data || typeof data.vendorId !== 'string' || typeof data.month !== 'string') return;

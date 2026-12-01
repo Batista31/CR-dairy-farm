@@ -10,3 +10,4 @@ export { adminCreateEntry, editEntry, markEditReviewed, voidEntry } from './hand
 export { runSchedulerNow, scheduledReminders, updateSettings } from './handlers/settings.ts';
 export { endRate, setRate } from './handlers/rates.ts';
 export { generateReport } from './handlers/reports.ts';
+export { dailyBackup } from './handlers/backup.ts';

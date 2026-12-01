@@ -20,7 +20,7 @@ import 'screens/common/root_gate.dart';
 import 'services.dart';
 
 /// Starts Firebase, App Check (SEC-007) and crash reporting without personal data (NFR-008), then restores the session (AUTH-005).
-// @req GEN-003, NFR-008, SEC-007, AUTH-005, OFF-002, OFF-007, DATA-010
+// @req GEN-003, NFR-001, NFR-008, SEC-007, AUTH-005, OFF-002, OFF-007, DATA-010
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

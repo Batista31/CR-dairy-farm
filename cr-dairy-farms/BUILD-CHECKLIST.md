@@ -18,9 +18,9 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## Status
 
-- **Last completed:** B11.3 · Liters-only guard for all charts
+- **Last completed:** B12.1 · Daily Firestore backup (30 days), retention policy
 - **In progress:** none
-- **Next:** B12.1
+- **Next:** B12.2
 
 ## Progress log
 
@@ -41,6 +41,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 | 2026-12-02 | B9.1, B9.2, B9.3 | setRate/endRate with non-overlapping history, month recompute, audit (49 emulator integration tests, 88 unit tests); Dart: rate section, vendor amount line, Indian rupee format; guard test that no payment/invoice/dues code exists. Dart not compiled |
 | 2026-12-02 | B10.1, B10.2, B10.3 | generateReport function: Excel with real numeric cells, A4 PDF with repeating header and page numbers, Noto Sans + Noto Sans Telugu embedded (visually checked: conjuncts and the rupee sign render). 53 emulator integration tests, 102 unit tests. Dart reports screen with share sheet not compiled |
 | 2026-12-02 | B11.1, B11.2, B11.3 | Pure chart data (tested), fl_chart bar charts with tap tooltip, horizontal vendor bars; guard test that charts never use money. Dart not compiled |
+| 2026-12-02 | B12.1 | dailyBackup function + backup-lifecycle.json + retention tests (106 unit tests). Added widget/session/repository tests for the screens (fake Firestore harness) so the strict gate has no Must gaps. All Dart tests are written but NOT run: no Flutter SDK here |
 
 ---
 
@@ -158,6 +159,6 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## B12 · Operations & release
 
-- [ ] **B12.1** · Daily Firestore backup (30 days), retention policy — DATA-011, DATA-012
+- [x] **B12.1** · Daily Firestore backup (30 days), retention policy — DATA-011, DATA-012
 - [ ] **B12.2** · Low-end device, first-time-user and app-size checks — NFR-004, NFR-005, NFR-007
 - [ ] **B12.3** · Release builds (Android + iOS), full trace_check with zero Must gaps, matrix final — GEN-002, TRC-006

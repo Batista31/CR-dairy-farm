@@ -25,12 +25,31 @@ import 'liters_keypad.dart';
 // @req LOG-003
 enum _Step { slot, photo, liters, review }
 
+/// Builds the camera step; tests replace the real camera with a stand-in (PHO-002).
+// @req PHO-002
+typedef CameraBuilder = Widget Function(ValueChanged<String> onCaptured);
+
+/// Stamps and compresses a photo; tests replace it so no image decoding is needed (PHO-003, PHO-005).
+// @req PHO-003
+typedef StampFunction = Future<StampedPhoto> Function({
+  required String sourcePath,
+  required String outputPath,
+  required DateTime capturedAt,
+  required String slotLabel,
+  required String vendorName,
+});
+
 /// UI-011: choose the delivery -> photograph the milk -> enter liters -> check and submit (LOG-003). Today only (LOG-005).
 // @req UI-011, LOG-001, LOG-003, LOG-004, LOG-005, LOG-007, LOG-010, PHO-001, PHO-002, PHO-003, PHO-004, PHO-005, PHO-008, OFF-001
 class LogDeliveryScreen extends StatefulWidget {
-  const LogDeliveryScreen({super.key, this.initialSlot});
+  const LogDeliveryScreen({super.key, this.initialSlot, this.cameraBuilder, this.stamp, this.photoDirectory});
 
   final Slot? initialSlot;
+
+  /// Test hooks: a stand-in camera, a stand-in stamper and the folder for photos. The app leaves them null.
+  final CameraBuilder? cameraBuilder;
+  final StampFunction? stamp;
+  final String? photoDirectory;
 
   @override
   State<LogDeliveryScreen> createState() => _LogDeliveryScreenState();
@@ -129,9 +148,9 @@ class _LogDeliveryScreenState extends State<LogDeliveryScreen> {
     if (stale) _startGps();
     final gps = await _gpsFuture;
     try {
-      final dir = Directory('${(await getApplicationDocumentsDirectory()).path}/pending_photos');
+      final dir = Directory('${widget.photoDirectory ?? (await getApplicationDocumentsDirectory()).path}/pending_photos');
       await dir.create(recursive: true);
-      final stamped = await PhotoStamper.stamp(
+      final stamped = await (widget.stamp ?? PhotoStamper.stamp)(
         sourcePath: path,
         outputPath: '${dir.path}/$_requestId.jpg',
         capturedAt: capturedAt,
@@ -312,14 +331,14 @@ class _LogDeliveryScreenState extends State<LogDeliveryScreen> {
     if (_rawPath == null) {
       return Column(children: [
         Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text(context.tr('log.photoHint'))),
-        Expanded(child: CameraCaptureView(onCaptured: _onCaptured)),
+        Expanded(child: widget.cameraBuilder?.call(_onCaptured) ?? CameraCaptureView(onCaptured: _onCaptured)),
       ]);
     }
     return Column(children: [
       Expanded(
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: _stamped == null ? const Center(child: CircularProgressIndicator()) : ClipRRect(borderRadius: BorderRadius.circular(8), child: Image.file(File(_stamped!.path), fit: BoxFit.contain)),
+          child: _stamped == null ? const Center(child: CircularProgressIndicator()) : ClipRRect(borderRadius: BorderRadius.circular(8), child: Image.file(File(_stamped!.path), fit: BoxFit.contain, errorBuilder: (_, __, ___) => const Icon(Icons.image, size: 48))),
         ),
       ),
       Padding(
@@ -391,7 +410,7 @@ class _LogDeliveryScreenState extends State<LogDeliveryScreen> {
     return Column(children: [
       Expanded(
         child: ListView(children: [
-          if (_stamped != null) SizedBox(height: 220, child: Padding(padding: const EdgeInsets.all(12), child: Image.file(File(_stamped!.path), fit: BoxFit.contain))),
+          if (_stamped != null) SizedBox(height: 220, child: Padding(padding: const EdgeInsets.all(12), child: Image.file(File(_stamped!.path), fit: BoxFit.contain, errorBuilder: (_, __, ___) => const Icon(Icons.image, size: 48)))),
           row('log.review.slot', context.tr('slot.${_slot!.name}')),
           row('log.review.liters', parsed.ok ? Liters.format(parsed.value) : '—'),
           row('log.review.date', context.strings.date(Ist.dateKey(_capturedAt ?? Ist.now()))),

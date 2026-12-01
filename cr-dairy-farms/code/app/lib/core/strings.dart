@@ -141,6 +141,13 @@ class LocaleController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Forgets the chosen language (tests start from a fresh install).
+  @visibleForTesting
+  void resetForTest() {
+    _locale = null;
+    onChanged = null;
+  }
+
   /// Applies a language that came from the server profile without writing it back.
   void adopt(String? code) {
     if (code != 'en' && code != 'te') return;

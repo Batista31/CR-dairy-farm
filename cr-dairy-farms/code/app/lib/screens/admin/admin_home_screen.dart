@@ -18,7 +18,7 @@ import 'monthly_table_screen.dart';
 
 /// UI-020 / ADB-001: today's farm total, month to date, active vendors, how many of today's Morning and Evening deliveries are
 /// logged out of those expected (2 per active vendor), and badges that open the lists needing attention.
-// @req UI-020, ADB-001, REG-004
+// @req UI-020, ADB-001, REG-004, NFR-001
 class AdminHomeScreen extends StatelessWidget {
   const AdminHomeScreen({super.key});
 

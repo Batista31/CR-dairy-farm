@@ -102,7 +102,7 @@ class EntryRepository {
       .map((q) => q.docs.map((d) => Revision.fromMap(d.data())).toList());
 }
 
-// @req DATA-005
+// @req DATA-005, NFR-001
 class TotalsRepository {
   TotalsRepository(this._db);
   final FirebaseFirestore _db;

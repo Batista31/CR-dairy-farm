@@ -58,7 +58,7 @@ Uint8List _encodeJpeg(_EncodeArgs a) {
 }
 
 /// Shrinks a camera photo to 1600 px on its longest edge, burns the date/time/slot/vendor stamp into the pixels, and saves a JPEG.
-// @req PHO-003, PHO-005
+// @req PHO-003, PHO-005, NFR-004
 class PhotoStamper {
   PhotoStamper._();
 

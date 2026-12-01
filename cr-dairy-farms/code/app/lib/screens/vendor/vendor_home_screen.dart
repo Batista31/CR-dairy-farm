@@ -18,7 +18,7 @@ import 'log_delivery_screen.dart';
 
 /// UI-010: this month's total, today's slots and the "Log delivery" button. Morning and Evening always show; Extra 1 and 2
 /// appear once used (LOG-002).
-// @req UI-010, LOG-002, VDB-001
+// @req UI-010, LOG-002, VDB-001, NFR-001
 class VendorHomeScreen extends StatefulWidget {
   const VendorHomeScreen({super.key});
 
