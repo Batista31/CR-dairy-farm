@@ -1,0 +1,42 @@
+# Implements: TRC-008
+# @req TRC-008 — keep build outputs, dependencies, secrets and machine-local files out of the repository.
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Flutter / Dart (code/app)
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+coverage/
+*.log
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+**/android/app/upload-keystore.jks
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+
+# Firebase secrets and local state
+**/google-services.json
+**/GoogleService-Info.plist
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+*.local
+.env
+.env.*
+
+# Node / Cloud Functions (code/functions, code/tool)
+node_modules/
+**/functions/lib/
+npm-debug.log*

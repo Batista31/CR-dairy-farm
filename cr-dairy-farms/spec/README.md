@@ -17,6 +17,7 @@ CR Dairy Farms supplies milk to several client vendors every day. This app lets:
 | [00-decisions-and-assumptions.md](00-decisions-and-assumptions.md) | Decisions taken with the owner (D-xx) and assumptions awaiting confirmation (A-xx) |
 | [01-glossary.md](01-glossary.md) | Terms used in this spec |
 | [requirements/](requirements/) | One file per requirement family (below) |
+| [retired-ids.md](retired-ids.md) | Registry of retired requirement IDs (TRC-001) |
 | [traceability-matrix.md](traceability-matrix.md) | Every requirement ID → code → tests (code/tests columns filled in phase 2) |
 
 ## 3. Requirement families
