@@ -1,0 +1,55 @@
+# DATA — Data Model & Retention
+
+All timestamps are Firestore server timestamps unless stated. Dates as `yyyy-MM-dd` in IST.
+
+### DATA-001 · users/{uid}
+- **Requirement:** The system SHALL store per user: `role` (admin|vendor), `phone`, `language` (en|te), `fcmTokens[]`, `createdAt`.
+- **Priority:** Must · **Source:** AUTH-003, I18N-002, NTF-001
+
+### DATA-002 · vendors/{uid}
+- **Requirement:** The system SHALL store per vendor: `name`, `shopName`, `address`, `area`, `phone`, `status` (pending|active|rejected|deactivated), `statusReason`, `statusHistory[]` (status, reason, at), `consentAt`, `createdAt`, `approvedAt`.
+- **Priority:** Must · **Source:** REG-001…REG-007, VMG-002…VMG-004
+
+### DATA-003 · entries/{vendorId_yyyyMMdd_slot}
+- **Requirement:** The system SHALL store per entry: `vendorId`, `date`, `month` (yyyy-MM), `slot` (morning|evening|extra1|extra2), `liters`, `photoPath` (nullable for admin entries), `capturedAt` (device), `receivedAt` (server), `gps` {lat, lng, accuracy} or null, `enteredBy` (vendor|admin), `note`, `status` (active|voided), `voidReason`, `flags[]`, `editFlagOpen` (bool), `revision` (int).
+- **Priority:** Must · **Source:** LOG-006, LOG-008
+
+### DATA-004 · entries/{id}/revisions/{n}
+- **Requirement:** The system SHALL store immutable revisions: `n`, `action` (create|edit|void), `before`, `after`, `byRole`, `byUid`, `reason`, `photoPath`, `at`.
+- **Priority:** Must · **Source:** EDT-004
+
+### DATA-005 · totals
+- **Requirement:** The system SHALL maintain server-side aggregates `dailyTotals/{vendorId_date}` and `monthlyTotals/{vendorId_month}` (liters, entryCount, daysLogged, lastEntryAt, openFlags) and farm-wide `farmDaily/{date}`, `farmMonthly/{month}`.
+- **Priority:** Must · **Source:** ADB-008
+
+### DATA-006 · rates/{vendorId}/history/{id}
+- **Requirement:** The system SHALL store rate history: `ratePerLiter`, `effectiveFrom`, `effectiveTo` (nullable), `setAt`.
+- **Priority:** Should · **Source:** PRC-001, PRC-002, PRC-004
+
+### DATA-007 · settings/app
+- **Requirement:** The system SHALL store a single settings document: `morningReminder`, `eveningReminder`, `missedCutoff` (HH:mm), `remindersEnabled`.
+- **Priority:** Must · **Source:** SET-001, SET-002
+
+### DATA-008 · alerts/{id}
+- **Requirement:** The system SHALL store admin alerts: `type`, `vendorId`, `entryId`, `payload`, `read`, `createdAt`.
+- **Priority:** Must · **Source:** NTF-008
+
+### DATA-009 · auditLog/{id}
+- **Requirement:** The system SHALL store admin audit records: `action`, `targetType`, `targetId`, `before`, `after`, `at`.
+- **Priority:** Should · **Source:** VMG-007
+
+### DATA-010 · Local pending store
+- **Requirement:** The app SHALL keep pending (unsynced) entries and photos in an on-device store that survives app restarts.
+- **Priority:** Must · **Source:** OFF-001
+
+### DATA-011 · Backups
+- **Requirement:** A scheduled job SHALL export Firestore daily to a backup bucket, keeping 30 days of exports.
+- **Priority:** Should · **Source:** data safety
+
+### DATA-012 · Retention
+- **Requirement:** All records and photos SHALL be kept indefinitely in this release.
+- **Priority:** Must · **Source:** A-12
+
+### DATA-013 · Indexes
+- **Requirement:** Firestore composite indexes SHALL exist for: entries by vendorId+month, entries by date, entries by flag+editFlagOpen, vendors by status.
+- **Priority:** Must · **Source:** NFR-001
