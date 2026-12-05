@@ -32,7 +32,7 @@ void main() {
     await tester.pump();
     expect(localeController.hasChosen, isFalse);
     await tester.tap(find.textContaining('Continue'));
-    await tester.pumpAndSettle();
+    await tester.settle();
     expect(localeController.locale.languageCode, 'te');
     expect((await SharedPreferences.getInstance()).getString('language'), 'te');
   });
@@ -62,7 +62,7 @@ void main() {
       await tester.pump();
       expect(sendButton().onPressed, isNotNull);
       await tester.tap(find.text('Send OTP'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(h.gateway.sentTo, ['+919876543210']);
       expect(find.text('Code sent to +91 9876543210'), findsOneWidget);
     });
@@ -73,12 +73,12 @@ void main() {
       await tester.enterText(find.byType(TextField), '9876543210');
       await tester.pump();
       await tester.tap(find.text('Send OTP'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.textContaining('Resend in'), findsOneWidget);
       expect(tester.widget<OutlinedButton>(find.widgetWithText(OutlinedButton, 'Resend in 30 s')).onPressed, isNull);
       h.gateway.failConfirm = const PhoneAuthFailure(PhoneAuthFailureKind.wrongCode);
       await tester.enterText(find.byType(TextField), '123456');
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(h.gateway.codes, ['123456']);
       expect(find.text('Incorrect code, try again'), findsOneWidget);
       expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, isEmpty);
@@ -91,7 +91,7 @@ void main() {
       await tester.pump();
       h.gateway.failSend = const PhoneAuthFailure(PhoneAuthFailureKind.tooManyRequests);
       await tester.tap(find.text('Send OTP'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Too many attempts, try later'), findsOneWidget);
     });
   });
@@ -106,7 +106,7 @@ void main() {
       expect(phone.enabled, isFalse);
       await tester.ensureVisible(find.text('Submit for approval'));
       await tester.tap(find.text('Submit for approval'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('This field is required'), findsNWidgets(3));
       expect(find.text('Please tick the box to continue'), findsOneWidget);
       expect(h.api.called('registerVendor'), isEmpty);
@@ -120,7 +120,7 @@ void main() {
       await tester.enterText(find.widgetWithText(TextField, 'Address'), '1234');
       await tester.ensureVisible(find.text('Submit for approval'));
       await tester.tap(find.text('Submit for approval'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Enter 2 to 60 characters'), findsOneWidget);
       expect(find.text('Enter 2 to 80 characters'), findsOneWidget);
       expect(find.text('Enter 5 to 200 characters'), findsOneWidget);
@@ -138,7 +138,7 @@ void main() {
       await tester.pump();
       await tester.ensureVisible(find.text('Submit for approval'));
       await tester.tap(find.text('Submit for approval'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       final sent = h.api.called('registerVendor').single;
       expect(sent['name'], 'Ravi Kumar');
       expect(sent['shopName'], 'Ravi Milk Centre');
@@ -160,7 +160,7 @@ void main() {
       expect(find.textContaining('Log delivery'), findsNothing);
       await tester.tap(find.text('Refresh'));
       await tester.pump();
-      expect(h.api.called('bootstrapSession').length, 0, reason: 'refresh needs a signed-in Firebase user, which this fake session does not have');
+      expect(h.api.called('bootstrapSession').length, 1, reason: 'Refresh asks the server for the current status');
     });
 
     // @verifies UI-006, REG-006
@@ -177,7 +177,7 @@ void main() {
       h.signInAs(phase: SessionPhase.rejected, vendor: vendorOf('v1', status: 'rejected', reason: 'Address unclear'));
       await pumpApp(tester, const RejectedScreen(), h);
       await tester.tap(find.text('Edit and resubmit'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Create your account'), findsOneWidget);
       expect(tester.widget<TextField>(find.widgetWithText(TextField, 'Your full name')).controller!.text, 'Ravi Kumar');
       expect(find.text('Submit again'), findsOneWidget);
@@ -201,7 +201,7 @@ void main() {
       expect(find.text('Settings'), findsOneWidget);
       expect(find.text('Log out'), findsWidgets);
       await tester.tap(find.text('తెలుగు'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('సెట్టింగ్‌లు'), findsOneWidget);
       expect(find.text('లాగ్ అవుట్'), findsWidgets);
       expect(localeController.locale.languageCode, 'te');
@@ -223,11 +223,11 @@ void main() {
       await pumpApp(tester, const SettingsScreen(), h);
       await tester.ensureVisible(find.widgetWithText(OutlinedButton, 'Log out'));
       await tester.tap(find.widgetWithText(OutlinedButton, 'Log out'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Log out of CR Dairy Farms?'), findsOneWidget);
       expect(h.auth.signOuts, 0);
       await tester.tap(find.widgetWithText(FilledButton, 'Log out'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(h.auth.signOuts, 1);
       expect((await SharedPreferences.getInstance()).getBool(SessionController.clearCacheFlag), isTrue, reason: 'cached data is wiped on the next start');
     });
@@ -241,15 +241,15 @@ void main() {
       await pumpApp(tester, const SettingsScreen(), h);
       await tester.ensureVisible(find.widgetWithText(OutlinedButton, 'Log out'));
       await tester.tap(find.widgetWithText(OutlinedButton, 'Log out'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('2 entries are not uploaded yet. They will be lost if you log out.'), findsOneWidget);
       await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect((await h.pending.all()).length, 3, reason: 'Cancel keeps everything');
       await tester.tap(find.widgetWithText(OutlinedButton, 'Log out'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       await tester.tap(find.widgetWithText(FilledButton, 'Log out'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect((await h.pending.all()).map((d) => d.vendorId), ['v2'], reason: 'only this vendor\'s waiting deliveries are discarded');
     });
   });

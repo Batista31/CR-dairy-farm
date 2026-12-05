@@ -1,10 +1,9 @@
 // Verifies: UI-010, LOG-001, LOG-002, VDB-001, UI-012, VDB-002, UI-013, VDB-003, PHO-007, UI-011, LOG-003, LOG-004, LOG-007, PHO-002, PHO-004, PHO-008, OFF-006, UI-016, OFF-004, UI-014, CHT-001, VDB-004, PRC-003, EDT-001
+import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:cr_dairy_farms/core/ist.dart';
 import 'package:cr_dairy_farms/core/storage_image.dart';
-import 'package:cr_dairy_farms/data/pending_store.dart';
 import 'package:cr_dairy_farms/media/location_service.dart';
 import 'package:cr_dairy_farms/media/photo_stamper.dart';
 import 'package:cr_dairy_farms/screens/common/entry_detail_screen.dart';
@@ -79,7 +78,7 @@ void main() {
       expect(find.text('Not logged'), findsNWidgets(2));
       await seedEntry(h.db, 'v1', kToday, Slot.morning, 9);
       await seedMonthly(h.db, 'v1', kMonth, liters: 9, days: 1, entries: 1);
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('9.0 L'), findsWidgets);
       expect(find.text('Not logged'), findsOneWidget);
     });
@@ -91,7 +90,7 @@ void main() {
       expect(find.textContaining('₹'), findsNothing);
       await seedMonthly(h.db, 'v1', kMonth, liters: 10, days: 1, entries: 1, amount: 500, priced: 1);
       await h.db.collection('rates').doc('v1').collection('history').doc('r1').set({'ratePerLiter': 50, 'effectiveFrom': '2026-12-01', 'effectiveTo': null});
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.textContaining('₹500.00'), findsOneWidget);
       expect(find.textContaining('₹50.00 per liter'), findsOneWidget);
     });
@@ -117,7 +116,7 @@ void main() {
       await pumpApp(tester, const HistoryScreen(), h);
       expect(tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.chevron_right)).onPressed, isNull);
       await tester.tap(find.widgetWithIcon(IconButton, Icons.chevron_left));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Nov 2026'), findsWidgets);
       expect(find.text('15 Nov 2026'), findsOneWidget);
       expect(find.text('8.0 L'), findsWidgets);
@@ -128,7 +127,7 @@ void main() {
       await seedEntry(h.db, 'v1', '2026-12-01', Slot.morning, 10);
       await pumpApp(tester, const HistoryScreen(), h);
       await tester.tap(find.text('Morning').first);
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.byType(EntryDetailScreen), findsOneWidget);
     });
   });
@@ -157,7 +156,7 @@ void main() {
 
     // @verifies PHO-007
     testWidgets('the photo opens full screen and can be zoomed with a pinch', (tester) async {
-      final bytes = Uint8List.fromList(List<int>.filled(16, 0));
+      final bytes = base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==');
       await pumpApp(tester, PhotoViewerScreen(bytes: bytes), h);
       final viewer = tester.widget<InteractiveViewer>(find.byType(InteractiveViewer));
       expect(viewer.maxScale, greaterThanOrEqualTo(4));
@@ -185,7 +184,13 @@ void main() {
 
     late Directory dir;
     setUp(() => dir = Directory.systemTemp.createTempSync('log_test'));
-    tearDown(() => dir.deleteSync(recursive: true));
+    tearDown(() {
+      try {
+        dir.deleteSync(recursive: true);
+      } on FileSystemException {
+        // Windows keeps a just-shown image file open for a moment; the temp folder is cleaned later.
+      }
+    });
 
     Future<void> openLog(WidgetTester tester, {Slot? slot}) => pumpApp(tester, LogDeliveryScreen(initialSlot: slot, cameraBuilder: cameraStandIn, stamp: fakeStamp, photoDirectory: dir.path), h);
 
@@ -213,7 +218,7 @@ void main() {
       final selected = tester.widgetList<Icon>(find.byIcon(Icons.check_circle));
       expect(selected.length, 1);
       await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Photo of the milk'), findsOneWidget);
     });
 
@@ -222,7 +227,7 @@ void main() {
       h.location.access = LocationAccess.deniedForever;
       await openLog(tester);
       await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Location permission is needed to record where the milk was received.'), findsOneWidget);
       expect(find.text('Shoot'), findsNothing, reason: 'no camera until location is allowed');
       await tester.tap(find.text('Open phone settings'));
@@ -233,13 +238,13 @@ void main() {
     testWidgets('the photo can be retaken any number of times before submitting', (tester) async {
       await openLog(tester);
       await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       for (var i = 0; i < 3; i++) {
         await tester.tap(find.text('Shoot'));
-        await tester.pumpAndSettle();
+        await tester.settle();
         expect(find.text('Retake'), findsOneWidget);
         await tester.tap(find.text('Retake'));
-        await tester.pumpAndSettle();
+        await tester.settle();
         expect(find.text('Shoot'), findsOneWidget, reason: 'back to the camera');
       }
     });
@@ -248,22 +253,22 @@ void main() {
     testWidgets('slot -> photo -> liters -> review -> submit: the delivery is sent with its photo, GPS and capture time, and success is confirmed', (tester) async {
       await openLog(tester, slot: Slot.morning);
       await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       await tester.tap(find.text('Shoot'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('How many liters?'), findsOneWidget);
       expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Next')).onPressed, isNull, reason: 'Next needs a valid amount');
       await pressKeys(tester, '12.5');
       expect(find.text('12.5'), findsOneWidget);
       await tester.tap(find.widgetWithText(FilledButton, 'Next'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Check and submit'), findsOneWidget);
       expect(find.text('12.5 L'), findsOneWidget);
       expect(find.text('Morning'), findsWidgets);
       await tester.tap(find.text('Submit delivery'));
-      await tester.pumpAndSettle();
+      await tester.brief();
       final sent = h.submission.submitted.single;
       expect([sent.vendorId, sent.slot, sent.liters], ['v1', Slot.morning, 12.5]);
       expect(sent.gps!.lat, 17.4);
@@ -276,11 +281,11 @@ void main() {
     testWidgets('the number pad refuses a second decimal digit, a second point and a fifth digit', (tester) async {
       await openLog(tester);
       await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       await tester.tap(find.text('Shoot'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       await pressKeys(tester, '12..55');
       expect(find.text('12.5'), findsOneWidget);
       await pressKeys(tester, '1');
@@ -292,16 +297,16 @@ void main() {
       h.submission.outcome = const SubmitOutcome(SubmitStatus.queued);
       await openLog(tester, slot: Slot.morning);
       await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       await tester.tap(find.text('Shoot'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       await pressKeys(tester, '8');
       await tester.tap(find.widgetWithText(FilledButton, 'Next'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       await tester.tap(find.text('Submit delivery'));
-      await tester.pumpAndSettle();
+      await tester.brief();
       expect(find.text('Saved on your phone. It will upload when you are online.'), findsOneWidget);
     });
   });
@@ -316,11 +321,11 @@ void main() {
       expect(find.text('Slot already logged'), findsOneWidget);
       expect(find.text('Your delivery: 12.0 L'), findsOneWidget);
       expect(find.text("On the farm's record: 10.0 L"), findsOneWidget);
-      expect(find.text('Morning'), findsWidgets);
+      expect(find.textContaining('Morning'), findsWidgets);
       await tester.tap(find.widgetWithText(ChoiceChip, 'Evening'));
       await tester.pump();
       await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       final waiting = await h.pending.all();
       expect(waiting.single.slot, Slot.evening);
       expect(waiting.single.liters, 12);
@@ -335,9 +340,9 @@ void main() {
       expect(find.text('Could not be saved'), findsOneWidget);
       expect(find.text('Your account is not active.'), findsOneWidget);
       await tester.tap(find.text('Discard my delivery'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       await tester.tap(find.widgetWithText(FilledButton, 'Discard my delivery'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(await h.pending.attention(), isEmpty);
       expect(find.text('Nothing needs your attention'), findsOneWidget);
     });

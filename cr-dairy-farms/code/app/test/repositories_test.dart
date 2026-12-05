@@ -1,8 +1,6 @@
 // Verifies: DATA-001, DATA-004, DATA-008, NTF-001, I18N-002, NTF-008, DATA-002, DATA-003, DATA-005, EDT-007, NFR-002, OFF-002
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cr_dairy_farms/core/ist.dart';
-import 'package:cr_dairy_farms/data/models.dart';
-import 'package:cr_dairy_farms/data/repositories.dart';
 import 'package:cr_dairy_farms/data/submission_service.dart';
 import 'package:cr_dairy_farms/media/photo_stamper.dart';
 import 'package:flutter_test/flutter_test.dart';

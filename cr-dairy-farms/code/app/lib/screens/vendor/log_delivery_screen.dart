@@ -137,7 +137,7 @@ class _LogDeliveryScreenState extends State<LogDeliveryScreen> {
   }
 
   Future<void> _onCaptured(String path) async {
-    final capturedAt = DateTime.now().toUtc();
+    final capturedAt = Ist.now();
     setState(() {
       _rawPath = path;
       _capturedAt = capturedAt;

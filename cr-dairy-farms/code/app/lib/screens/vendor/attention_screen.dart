@@ -28,7 +28,9 @@ class _AttentionScreenState extends State<AttentionScreen> {
 
   Future<List<AttentionItem>> _load() async => (await svc.pending.attention()).where((a) => a.draft.vendorId == svc.session.uid).toList();
 
-  void _reload() => setState(() => _items = _load());
+  void _reload() => setState(() {
+        _items = _load();
+      });
 
   @override
   Widget build(BuildContext context) {

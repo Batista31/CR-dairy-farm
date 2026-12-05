@@ -29,6 +29,8 @@ class _ReportsScreenState extends State<ReportsScreen> {
   late String _month = Ist.monthKey(Ist.now());
   Vendor? _vendor;
   bool _busy = false;
+  // Read once: a new future on every rebuild would empty the list while the chosen vendor is still selected.
+  late final Future<List<Vendor>> _vendors = svc.vendors.watchAll().first;
 
   Future<void> _create() async {
     if (_type == 'vendor' && _vendor == null) return;
@@ -63,7 +65,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
         MonthSwitcher(month: _month, onChanged: (m) => setState(() => _month = m)),
         if (_type == 'vendor')
           FutureBuilder<List<Vendor>>(
-            future: svc.vendors.watchAll().first,
+            future: _vendors,
             builder: (context, snap) {
               final vendors = (snap.data ?? const <Vendor>[]).where((v) => v.status == 'active' || v.status == 'deactivated').toList()..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
               return Padding(

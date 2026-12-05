@@ -18,5 +18,9 @@ What has been **run** in the build environment: the Node tools and guards, the T
 (15 tests on the Firebase emulator) and the real Cloud Functions against the Auth, Firestore, Storage and Functions emulators
 (53 tests, including 200 vendors x 4 deliveries and the PDF/Excel reports).
 
-What has **not** been run: the Flutter app. The Flutter SDK was not installed there, so the Dart code and its widget tests have never
-been compiled. Expect to fix small compile errors on the first `flutter test`. See [code/app/README.md](code/app/README.md).
+The Flutter app has also been run: `flutter analyze` reports no errors and all 175 widget and unit tests pass (Flutter 3.50 stable).
+Running them also found and fixed four real defects (an overflowing vendor list row, a setState that returned a Future on the
+attention screen, a reports screen that lost its vendor list after a choice, and capture times that ignored the app clock).
+
+What has **not** been run: the app on a real phone or emulator (camera, GPS, push notifications, offline sync on a device), the
+release workflow, and the manual checks in [docs/RELEASE-CHECKS.md](docs/RELEASE-CHECKS.md). See [code/app/README.md](code/app/README.md).

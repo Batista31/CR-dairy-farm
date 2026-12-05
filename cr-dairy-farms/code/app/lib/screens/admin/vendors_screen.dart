@@ -72,13 +72,15 @@ class _VendorsScreenState extends State<VendorsScreen> {
                       final liters = totals[v.uid]?.liters ?? 0;
                       return ListTile(
                         title: Text(v.name, style: const TextStyle(fontWeight: FontWeight.w600)),
-                        subtitle: Text('${v.shopName}\n${v.phone}'),
-                        isThreeLine: true,
-                        trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                          StatusChip(v.status),
-                          Text(context.strings.liters(liters), style: const TextStyle(fontWeight: FontWeight.w700)),
-                          Text(context.tr('vendors.thisMonth'), style: Theme.of(context).textTheme.bodySmall),
+                        subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text('${v.shopName}\n${v.phone}'),
+                          Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                            Text(context.strings.liters(liters), style: const TextStyle(fontWeight: FontWeight.w700)),
+                            Text(context.tr('vendors.thisMonth'), style: Theme.of(context).textTheme.bodySmall),
+                          ]),
                         ]),
+                        isThreeLine: true,
+                        trailing: StatusChip(v.status),
                         onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => VendorDetailScreen(vendorId: v.uid))),
                       );
                     },

@@ -48,11 +48,11 @@ List<ChartBar> vendorComparison(Iterable<MonthRow> rows) {
 double niceMax(double maxLiters) {
   if (maxLiters <= 0) return 10;
   var step = 1.0;
-  while (step * 10 < maxLiters) {
+  while (step * 10 <= maxLiters) {
     step *= 10;
   }
   for (final m in const [1, 2, 5, 10]) {
-    if (m * step >= maxLiters * 1.05) return m * step;
+    if (m * step > maxLiters) return m * step;
   }
   return 10 * step;
 }

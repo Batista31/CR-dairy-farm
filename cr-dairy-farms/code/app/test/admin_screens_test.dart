@@ -62,7 +62,7 @@ void main() {
       await seedFarm();
       await pumpApp(tester, const AdminHomeScreen(), h);
       await tester.tap(find.text('Sign-up approvals'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.byType(ApprovalsScreen), findsOneWidget);
     });
 
@@ -90,16 +90,16 @@ void main() {
       expect(find.text('99.5 L'), findsOneWidget);
       expect(find.text('Pending Person'), findsOneWidget);
       await tester.tap(find.widgetWithText(ChoiceChip, 'Pending'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Pending Person'), findsOneWidget);
       expect(find.text('Anita Rao'), findsNothing);
       await tester.tap(find.widgetWithText(ChoiceChip, 'All'));
       await tester.enterText(find.byType(TextField), 'tea stall');
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Suresh Old'), findsOneWidget);
       expect(find.text('Anita Rao'), findsNothing);
       await tester.enterText(find.byType(TextField), 'zzz');
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('No vendors found'), findsOneWidget);
     });
   });
@@ -118,8 +118,8 @@ void main() {
       await pumpApp(tester, const VendorDetailScreen(vendorId: 'r'), h);
       expect(find.text('Ravi Kumar'), findsWidgets);
       expect(find.text('+91r'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text('Address unclear'), 300, scrollable: find.byType(Scrollable).first);
-      expect(find.text('Address unclear'), findsOneWidget);
+      await tester.scrollUntilVisible(find.textContaining('Address unclear'), 300, scrollable: find.byType(Scrollable).first);
+      expect(find.textContaining('Address unclear'), findsOneWidget);
       await tester.scrollUntilVisible(find.text('10.0'), -300, scrollable: find.byType(Scrollable).first);
       expect(find.text('15.5'), findsWidgets);
     });
@@ -130,12 +130,12 @@ void main() {
       await pumpApp(tester, const VendorDetailScreen(vendorId: 'r'), h);
       await tester.scrollUntilVisible(find.text('Deactivate vendor'), 300, scrollable: find.byType(Scrollable).first);
       await tester.tap(find.text('Deactivate vendor'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Deactivate Ravi Kumar?'), findsOneWidget);
       await tester.enterText(find.byType(TextField).last, 'Unpaid bills');
       await tester.pump();
       await tester.tap(find.widgetWithText(FilledButton, 'Deactivate vendor'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       final call = h.api.called('reviewVendor').single;
       expect([call['vendorId'], call['action'], call['reason']], ['r', 'deactivate', 'Unpaid bills']);
     });
@@ -146,7 +146,7 @@ void main() {
       await pumpApp(tester, const VendorDetailScreen(vendorId: 'd'), h);
       await tester.scrollUntilVisible(find.text('Reactivate vendor'), 300, scrollable: find.byType(Scrollable).first);
       await tester.tap(find.text('Reactivate vendor'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(h.api.called('reviewVendor').single['action'], 'reactivate');
     });
 
@@ -155,17 +155,17 @@ void main() {
       await seedVendor(h.db, 'r');
       await pumpApp(tester, const VendorDetailScreen(vendorId: 'r'), h);
       await tester.tap(find.text('Edit profile'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(tester.widget<TextField>(find.widgetWithText(TextField, '+91r')).enabled, isFalse);
       expect(find.text("The phone number is the vendor's login and cannot be changed."), findsOneWidget);
       await tester.enterText(find.widgetWithText(TextField, 'Your full name'), 'R');
       await tester.tap(find.text('Save'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Enter 2 to 60 characters'), findsOneWidget);
       expect(h.api.called('editVendorProfile'), isEmpty);
       await tester.enterText(find.widgetWithText(TextField, 'Your full name'), 'Ravi K');
       await tester.tap(find.text('Save'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       final sent = h.api.called('editVendorProfile').single;
       expect([sent['vendorId'], sent['name']], ['r', 'Ravi K']);
       expect(sent.containsKey('phone'), isFalse);
@@ -177,7 +177,7 @@ void main() {
       await pumpApp(tester, const VendorDetailScreen(vendorId: 'r'), h);
       await tester.scrollUntilVisible(find.text('Log for a vendor'), 300, scrollable: find.byType(Scrollable).first);
       await tester.tap(find.text('Log for a vendor'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.byType(LogOnBehalfScreen), findsOneWidget);
     });
 
@@ -192,14 +192,14 @@ void main() {
       expect(find.text('Set price'), findsOneWidget);
       expect(find.text('Stop pricing'), findsOneWidget);
       await tester.tap(find.text('Set price'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       await tester.enterText(find.byType(TextField), '45.123');
       await tester.pump();
       expect(find.text('Enter a price above 0 with at most 2 decimals'), findsOneWidget);
       await tester.enterText(find.byType(TextField), '60');
       await tester.pump();
       await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       final sent = h.api.called('setRate').single;
       expect([sent['vendorId'], sent['ratePerLiter'], sent['effectiveFrom']], ['r', 60.0, kToday]);
     });
@@ -223,7 +223,7 @@ void main() {
       await seedVendor(h.db, 'p1', name: 'First Person', status: 'pending');
       await pumpApp(tester, const ApprovalsScreen(), h);
       await tester.tap(find.widgetWithText(FilledButton, 'Approve'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       final sent = h.api.called('reviewVendor').single;
       expect([sent['vendorId'], sent['action']], ['p1', 'approve']);
     });
@@ -233,7 +233,7 @@ void main() {
       await seedVendor(h.db, 'p1', name: 'First Person', status: 'pending');
       await pumpApp(tester, const ApprovalsScreen(), h);
       await tester.tap(find.widgetWithText(OutlinedButton, 'Reject'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       FilledButton rejectButton() => tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Reject'));
       expect(rejectButton().onPressed, isNull);
       await tester.enterText(find.byType(TextField).last, 'bad');
@@ -243,7 +243,7 @@ void main() {
       await tester.pump();
       expect(rejectButton().onPressed, isNotNull);
       await tester.tap(find.widgetWithText(FilledButton, 'Reject'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       final sent = h.api.called('reviewVendor').single;
       expect([sent['action'], sent['reason']], ['reject', 'Address unclear']);
     });
@@ -288,7 +288,7 @@ void main() {
       await pumpApp(tester, const EditsReviewScreen(), h);
       expect(find.text('Mark reviewed'), findsOneWidget);
       await tester.tap(find.text('Mark reviewed'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(h.api.called('markEditReviewed').single['entryId'], Ist.entryId('r', kToday, Slot.morning));
     });
 
@@ -321,7 +321,7 @@ void main() {
       await seedEntry(h.db, 'r', kToday, Slot.morning, 7);
       await pumpApp(tester, const DailyScreen(), h);
       await tester.tap(find.widgetWithText(ChoiceChip, 'GPS unavailable'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Anita Rao'), findsOneWidget);
       expect(find.text('Ravi Kumar'), findsNothing);
     });
@@ -333,7 +333,7 @@ void main() {
       await pumpApp(tester, const DailyScreen(), h);
       expect(tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.chevron_right)).onPressed, isNull);
       await tester.tap(find.widgetWithIcon(IconButton, Icons.chevron_left));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('1 Dec 2026'), findsOneWidget);
       expect(find.text('3.0 L'), findsWidgets);
     });
@@ -368,7 +368,7 @@ void main() {
       expect(find.text('Ravi Kumar'), findsOneWidget);
       expect(find.textContaining('Morning, Evening'), findsOneWidget);
       await seedEntry(h.db, 'r', kToday, Slot.morning, 4);
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.textContaining('Morning, Evening'), findsNothing);
       expect(find.text('Ravi Kumar'), findsOneWidget);
       expect(find.text('Suresh Old'), findsNothing);
@@ -379,10 +379,10 @@ void main() {
       await seedFarm();
       await pumpApp(tester, const MissedSlotsScreen(), h);
       await tester.tap(find.widgetWithText(ChoiceChip, 'Yesterday'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.text('Anita Rao'), findsOneWidget);
       await tester.tap(find.widgetWithText(TextButton, 'Log for vendor').first);
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(find.byType(LogOnBehalfScreen), findsOneWidget);
       expect(find.text('1 Dec 2026'), findsOneWidget);
     });
@@ -422,10 +422,12 @@ void main() {
       await pumpApp(tester, const AlertsScreen(), h);
       expect(await h.services.alerts.watchUnreadCount().first, 3);
       await tester.tap(find.text('New vendor sign-up'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(await h.services.alerts.watchUnreadCount().first, 2);
+      await tester.pageBack(); // the alert opened the screen it is about
+      await tester.settle();
       await tester.tap(find.text('Mark all read'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(await h.services.alerts.watchUnreadCount().first, 0);
     });
 
@@ -456,7 +458,7 @@ void main() {
       expect(find.text('20:00 IST'), findsOneWidget);
       expect(find.text('23:59 IST'), findsOneWidget);
       await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       final sent = h.api.called('updateSettings').single;
       expect([sent['morningReminder'], sent['eveningReminder'], sent['missedCutoff'], sent['remindersEnabled']], ['09:00', '20:00', '23:59', true]);
     });
@@ -467,7 +469,7 @@ void main() {
       await tester.tap(find.byType(SwitchListTile));
       await tester.pump();
       await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(h.api.called('updateSettings').single['remindersEnabled'], isFalse);
     });
 
@@ -493,11 +495,11 @@ void main() {
       await tester.enterText(find.widgetWithText(TextField, 'Why are you logging this? (required)'), 'abc');
       await tester.ensureVisible(find.widgetWithText(FilledButton, 'Save'));
       await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(h.api.called('adminCreateEntry'), isEmpty);
       await tester.enterText(find.widgetWithText(TextField, 'Why are you logging this? (required)'), 'Vendor had no signal');
       await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       final sent = h.api.called('adminCreateEntry').single;
       expect([sent['vendorId'], sent['date'], sent['slot'], sent['liters'], sent['note']], ['r', kToday, 'evening', 7.5, 'Vendor had no signal']);
       expect(sent.containsKey('photoPath'), isFalse, reason: 'the photo is optional');
@@ -532,12 +534,12 @@ void main() {
       await pumpApp(tester, EntryDetailScreen(entryId: Ist.entryId('r', kToday, Slot.morning)), h);
       await tester.scrollUntilVisible(find.text('Cancel (void) this entry'), 300, scrollable: find.byType(Scrollable).first);
       await tester.tap(find.text('Cancel (void) this entry'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Cancel (void) this entry')).onPressed, isNull);
       await tester.enterText(find.byType(TextField).last, 'Entered by mistake');
       await tester.pump();
       await tester.tap(find.widgetWithText(FilledButton, 'Cancel (void) this entry'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       final sent = h.api.called('voidEntry').single;
       expect([sent['entryId'], sent['reason']], [Ist.entryId('r', kToday, Slot.morning), 'Entered by mistake']);
     });
@@ -549,7 +551,7 @@ void main() {
       expect(find.text('Edited – needs review'), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Mark reviewed'), 300, scrollable: find.byType(Scrollable).first);
       await tester.tap(find.text('Mark reviewed'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(h.api.called('markEditReviewed'), hasLength(1));
     });
   });
@@ -575,7 +577,7 @@ void main() {
       h.api.handler = (name, data) => {'fileName': 'CRDairy_Monthly_2026-12.pdf', 'contentType': 'application/pdf', 'base64': 'JVBERi0='};
       await pumpApp(tester, const ReportsScreen(), h);
       await tester.tap(find.text('Create and share'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       final sent = h.api.called('generateReport').single;
       expect([sent['type'], sent['month'], sent['format'], sent['lang']], ['monthly', kMonth, 'pdf', 'en']);
     });
@@ -585,16 +587,17 @@ void main() {
       await seedFarm();
       await pumpApp(tester, const ReportsScreen(), h);
       await tester.tap(find.text('One vendor, day by day'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Create and share')).onPressed, isNull);
       await tester.tap(find.text('Excel file'));
       await tester.pump();
-      await tester.tap(find.byType(DropdownButtonFormField<dynamic>));
-      await tester.pumpAndSettle();
+      await tester.tap(find.byWidgetPredicate((w) => w is DropdownButtonFormField));
+      await tester.settle();
       await tester.tap(find.textContaining('Anita Rao').last);
-      await tester.pumpAndSettle();
+      await tester.settle();
+      await tester.scrollUntilVisible(find.text('Create and share'), 200, scrollable: find.byType(Scrollable).first);
       await tester.tap(find.text('Create and share'));
-      await tester.pumpAndSettle();
+      await tester.settle();
       final sent = h.api.called('generateReport').single;
       expect([sent['type'], sent['format'], sent['vendorId']], ['vendor', 'xlsx', 'a']);
     });

@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 
 import '../../core/errors.dart';
-import '../../core/ist.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';

@@ -22,6 +22,7 @@ import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -214,13 +215,22 @@ void freshInstall({String? language}) {
 void resetClock() => Ist.clock = () => DateTime.now().toUtc();
 
 /// Shows [screen] in the real app shell (theme, English/Telugu strings) using [h] as the app's services.
-Future<void> pumpApp(WidgetTester tester, Widget screen, Harness h, {String language = 'en'}) async {
+Future<void> pumpApp(WidgetTester tester, Widget screen, Harness h, {String? language}) async {
   svc = h.services;
-  SharedPreferences.setMockInitialValues({'language': language});
+  // A tall phone screen so whole lists are built (lazy lists only build what fits).
+  tester.view.physicalSize = const Size(800, 1800);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  SharedPreferences.setMockInitialValues(language == null ? {} : {'language': language});
   localeController.resetForTest();
   await localeController.restore();
+  // Asset reads are real I/O: do them outside the test's fake clock so the app's strings are ready when it first builds.
+  await tester.runAsync(() async {
+    await AppStrings.load(const Locale('en'));
+    await AppStrings.load(const Locale('te'));
+  });
   await tester.pumpWidget(CrDairyApp(home: screen));
-  await tester.pumpAndSettle();
+  await tester.settle();
   addTearDown(() async => tester.pumpWidget(const SizedBox.shrink()));
 }
 
@@ -290,3 +300,40 @@ DraftEntry draftOf({String id = 'req-test-000001', String vendor = 'v1', Slot sl
       gps: null,
       revision: 1,
     );
+
+extension RealSettle on WidgetTester {
+  /// pumpAndSettle that also lets real I/O (asset reads, in-memory Firestore streams) finish between frames.
+  Future<void> settle() async {
+    for (var i = 0; i < 3; i++) {
+      await runAsync(() => Future<void>.delayed(const Duration(milliseconds: 15)));
+      try {
+        await pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 2));
+      } catch (_) {
+        // Something keeps animating (a spinner or a camera preview): the screen is as settled as it will get.
+      }
+    }
+  }
+
+  /// Lets pending real I/O finish and shows the first frames only, so a short-lived message (a snack bar) is still on screen.
+  Future<void> brief() async {
+    await runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+    await pump();
+    await pump(const Duration(milliseconds: 400));
+  }
+
+  /// pumpWidget for tests that build the app without the harness: reads the translation files first (real I/O).
+  Future<void> pumpFresh(Widget widget) async {
+    await runAsync(() async {
+      await AppStrings.load(const Locale('en'));
+      await AppStrings.load(const Locale('te'));
+    });
+    await pumpWidget(widget);
+  }
+}
+
+/// The connectivity plugin has no phone under test: answer "on Wi-Fi" and accept stream subscriptions.
+void mockConnectivity() {
+  final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(const MethodChannel('dev.fluttercommunity.plus/connectivity'), (call) async => call.method == 'check' ? <String>['wifi'] : null);
+  messenger.setMockMethodCallHandler(const MethodChannel('dev.fluttercommunity.plus/connectivity_status'), (call) async => null);
+}

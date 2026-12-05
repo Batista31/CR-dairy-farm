@@ -138,7 +138,7 @@ class LoginController extends ChangeNotifier {
   int resendSecondsLeft() {
     final at = resendAvailableAt;
     if (at == null) return 0;
-    final left = at.difference(_now()).inSeconds + 1;
+    final left = (at.difference(_now()).inMilliseconds / 1000).ceil();
     return left > 0 ? (left > resendDelay.inSeconds ? resendDelay.inSeconds : left) : 0;
   }
 

@@ -1,4 +1,5 @@
 // Implements: PHO-002, PHO-003, PHO-004, PHO-005, PHO-008, EDT-001, VMG-005
+import '../../core/ist.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -63,7 +64,7 @@ class _CapturePhotoScreenState extends State<CapturePhotoScreen> {
   }
 
   Future<void> _onCaptured(String path) async {
-    final capturedAt = DateTime.now().toUtc();
+    final capturedAt = Ist.now();
     setState(() {
       _hasRaw = true;
       _processing = true;
