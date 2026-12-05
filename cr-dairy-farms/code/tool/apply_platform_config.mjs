@@ -79,6 +79,20 @@ export function patchInfoPlist(xml) {
   return out;
 }
 
+// The release lint check crashes on JDK 17 in a camera plugin; it is not needed to build the APK (GEN-002).
+// @req GEN-002
+export function patchRootGradle(text) {
+  if (text.includes('lintVital')) return text;
+  return `${text.replace(/\s*$/, '')}
+
+subprojects {
+    tasks.configureEach {
+        if (name.startsWith("lintVital")) enabled = false
+    }
+}
+`;
+}
+
 // @req GEN-002
 export function patchPodfile(text) {
   return text.replace(/^#?\s*platform :ios, '[\d.]+'/m, "platform :ios, '14.0'");
@@ -105,6 +119,7 @@ export function applyAll(appDir) {
   edit('android/app/src/main/AndroidManifest.xml', patchAndroidManifest);
   edit('android/app/build.gradle.kts', patchGradle, true);
   edit('android/app/build.gradle', patchGradle, true);
+  edit('android/build.gradle.kts', patchRootGradle, true);
   edit('ios/Runner/Info.plist', patchInfoPlist);
   edit('ios/Podfile', patchPodfile, true);
   edit('ios/Runner.xcodeproj/project.pbxproj', patchPbxproj, true);

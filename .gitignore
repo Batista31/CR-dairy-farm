@@ -52,3 +52,4 @@ cr-dairy-farms/code/app/.gitignore
 cr-dairy-farms/code/app/.idea/
 cr-dairy-farms/code/app/*.iml
 cr-dairy-farms/code/app/.flutter-plugins-dependencies
+*.apk
