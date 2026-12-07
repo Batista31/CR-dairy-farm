@@ -132,7 +132,15 @@ void launchApp() => runApp(const CrDairyApp(home: RootGate()));
 // @req GEN-003, NFR-001, NFR-008, SEC-007, AUTH-005, OFF-002, OFF-007, DATA-010, NTF-001
 Future<void> startServices(void Function(String step) progress) async {
   await runBootStep('Connecting', () async {
-    if (Firebase.apps.isEmpty) await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    if (Firebase.apps.isEmpty) {
+      try {
+        await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+      } catch (e) {
+        // A single plugin (for example crash reports) failing to report in must not stop the app: use the app Firebase already created.
+        Firebase.app();
+        debugPrint('Firebase started with a plugin warning: $e');
+      }
+    }
   }, essential: true, onProgress: progress);
   await runBootStep('Securing', () => FirebaseAppCheck.instance.activate(
         androidProvider: kReleaseMode ? AndroidProvider.playIntegrity : AndroidProvider.debug,

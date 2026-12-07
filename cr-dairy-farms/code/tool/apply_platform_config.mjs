@@ -55,6 +55,12 @@ export function patchGradle(text) {
   let out = text;
   if (!/Implements:/.test(out.split('\n').slice(0, 10).join('\n'))) out = `// Implements: GEN-002\n${out}`;
   out = out.replace(/minSdk\s*=\s*flutter\.minSdkVersion/, 'minSdk = 24').replace(/minSdkVersion\s+flutter\.minSdkVersion/, 'minSdkVersion 24');
+  // Code shrinking removes Firebase's component registrars (release start-up then fails with "FirebaseCrashlytics component is not present").
+  if (!/isMinifyEnabled/.test(out)) {
+    out = out.replace(/(release\s*\{)/, '$1
+            isMinifyEnabled = false
+            isShrinkResources = false');
+  }
   return out;
 }
 
