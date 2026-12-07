@@ -11,8 +11,11 @@ enum PhoneAuthFailureKind { wrongCode, expired, tooManyRequests, invalidPhone, n
 
 // @req AUTH-002
 class PhoneAuthFailure implements Exception {
-  const PhoneAuthFailure(this.kind);
+  const PhoneAuthFailure(this.kind, [this.detail]);
   final PhoneAuthFailureKind kind;
+
+  /// Technical code and message from Firebase, shown small under an unexpected error so it can be reported.
+  final String? detail;
 
   @override
   String toString() => 'PhoneAuthFailure($kind)';
@@ -55,7 +58,7 @@ class FirebasePhoneAuthGateway implements PhoneAuthGateway {
       case 'network-request-failed':
         return const PhoneAuthFailure(PhoneAuthFailureKind.network);
       default:
-        return const PhoneAuthFailure(PhoneAuthFailureKind.other);
+        return PhoneAuthFailure(PhoneAuthFailureKind.other, '${e.code}: ${e.message}');
     }
   }
 
@@ -121,6 +124,9 @@ class LoginController extends ChangeNotifier {
   /// Translation key of the error to show, or null.
   String? errorKey;
 
+  /// Firebase's own code and message for an unexpected failure (shown small for reporting).
+  String? errorDetail;
+
   /// Incremented whenever the code field must be emptied (wrong code).
   int clearCodeTick = 0;
 
@@ -148,6 +154,7 @@ class LoginController extends ChangeNotifier {
     if (!(canSend || canResend)) return;
     step = LoginStep.sending;
     errorKey = null;
+    errorDetail = null;
     notifyListeners();
     await _gateway.sendCode(
       phoneE164: phoneE164,
@@ -160,6 +167,7 @@ class LoginController extends ChangeNotifier {
       onFailed: (failure) {
         step = verificationId == null ? LoginStep.phone : LoginStep.code;
         errorKey = _errorFor(failure.kind);
+        errorDetail = failure.detail;
         notifyListeners();
       },
       onAutoVerified: () {
