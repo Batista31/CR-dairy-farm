@@ -18,7 +18,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 
 ## Status
 
-- **Last completed:** B13.1 · Backup admin sign-in by e-mail and password
+- **Last completed:** B13.2 · Start-up screen, new logo and release-build fix
 - **In progress:** none
 - **Next:** none (all items done)
 
@@ -44,6 +44,7 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 | 2026-12-02 | B12.1 | dailyBackup function + backup-lifecycle.json + retention tests (106 unit tests). Added widget/session/repository tests for the screens (fake Firestore harness) so the strict gate has no Must gaps. All Dart tests are written but NOT run: no Flutter SDK here |
 | 2026-12-02 | B12.2, B12.3 | Size checker with tests (found and fixed an argument bug), budget guards, RELEASE-CHECKS.md (manual phone checks listed, NOT run), release workflow (Android APK per CPU with 40 MB check, iOS no-codesign; never run), CI strict gate on. Final regression: tools 45, functions 107, rules 15, integration 53, strict gate 0 gaps. Flutter app never compiled |
 | 2026-12-08 | B13.1 | Spec v1.2 (AUTH-009): the configured admin e-mail, verified and signed in with a password, is admin like the admin phone. Server guards, bootstrap and tests (unit 109, emulator 5 new); app form, strings in English and Telugu, tests. First Flutter run done earlier: 181 tests pass |
+| 2026-12-08 | B13.2 | The app draws a start-up screen at once (logo, current step, error text and Retry) and starts Firebase and services behind it with time limits. New drawn logo and launcher icon. Release build no longer shrinks code, which had removed Firebase's crash-report component and stopped start-up. Tests 184, trace check clean. |
 
 ---
 
@@ -168,4 +169,5 @@ Work strictly **top to bottom**. Each session continues from where the last one 
 ## B13 · Changes after the first release
 
 - [x] **B13.1** · Backup admin sign-in by e-mail and password (spec v1.2) — AUTH-009, AUTH-004
+- [x] **B13.2** · Start-up screen, new logo and release-build fix — UI-001, GEN-003, GEN-002, NFR-008
 
