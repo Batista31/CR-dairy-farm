@@ -1,4 +1,4 @@
-// Implements: AUTH-003, AUTH-004, AUTH-007, GEN-004, REG-001, REG-002, REG-007, REG-008
+// Implements: AUTH-003, AUTH-004, AUTH-009, AUTH-007, GEN-004, REG-001, REG-002, REG-007, REG-008
 // Who a signed-in phone number is: the one admin, a vendor with a status, or nobody yet.
 import type { Language, StatusChange, VendorRecord, VendorStatus } from './types.ts';
 import type { ProfileInput } from './validation.ts';
@@ -9,14 +9,27 @@ export type SessionInfo = { role: 'admin' } | { role: 'vendor'; status: VendorSt
 export type Claims = { role: 'admin' } | { role: 'vendor'; status: VendorStatus };
 
 /**
- * Exactly one phone number is the admin: the one configured on the server (AUTH-004, GEN-004).
- * Everyone else is a vendor if a vendor record exists for their account, otherwise they still have to sign up.
+ * The admin is the configured phone number, or the configured e-mail address when it is verified and signed in with a password
+ * (AUTH-004, AUTH-009, GEN-004). Everyone else is a vendor if a vendor record exists for their account, otherwise they still have to sign up.
  */
 // @req AUTH-003, AUTH-004, GEN-004
-export function resolveSession(phone: string | null, adminPhone: string, vendor: Pick<VendorRecord, 'status'> | null): SessionInfo {
+export function resolveSession(phone: string | null, adminPhone: string, vendor: Pick<VendorRecord, 'status'> | null, adminByEmail = false): SessionInfo {
+  if (adminByEmail) return { role: 'admin' };
   if (phone !== null && adminPhone !== '' && phone === adminPhone) return { role: 'admin' };
   if (vendor) return { role: 'vendor', status: vendor.status };
   return { role: 'none' };
+}
+
+/**
+ * True only for the configured admin e-mail address, verified by the server's own sign-in records and used with a password.
+ * An unverified address could be registered by anyone, so the verified flag is required (AUTH-009).
+ */
+// @req AUTH-009
+export function isAdminEmail(token: { email?: unknown; email_verified?: unknown; firebase?: { sign_in_provider?: unknown } } | undefined, adminEmail: string): boolean {
+  const configured = adminEmail.trim().toLowerCase();
+  if (configured === '' || !token) return false;
+  const email = typeof token.email === 'string' ? token.email.trim().toLowerCase() : '';
+  return email === configured && token.email_verified === true && token.firebase?.sign_in_provider === 'password';
 }
 
 // @req AUTH-007

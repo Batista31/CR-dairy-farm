@@ -1,10 +1,11 @@
-// Implements: GEN-003, OFF-002, OFF-006
+// Implements: GEN-003, OFF-002, OFF-006, AUTH-009
 // The app's shared services: Firebase access, repositories and the signed-in session, created once at start-up.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
+import 'auth/email_auth.dart';
 import 'auth/phone_auth.dart';
 import 'auth/session_controller.dart';
 import 'data/api.dart';
@@ -40,7 +41,8 @@ class Services {
     required this.submission,
     required this.sync,
     required this.location,
-  });
+    EmailAuthGateway? emailAuth,
+  }) : emailAuth = emailAuth ?? FirebaseEmailAuthGateway(auth);
 
   /// [pending] is the on-phone queue (a [FilePendingStore] in the app, so it survives restarts).
   factory Services.live({required PendingStore pending}) {
@@ -87,6 +89,7 @@ class Services {
   final AlertRepository alerts;
   final AuditRepository audit;
   final PhoneAuthGateway phone;
+  final EmailAuthGateway emailAuth;
   final SessionController session;
   final PendingStore pending;
   final SubmissionService submission;

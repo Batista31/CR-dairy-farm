@@ -1,10 +1,11 @@
-// Implements: UI-003, AUTH-001, AUTH-002, GEN-001
+// Implements: UI-003, AUTH-001, AUTH-002, GEN-001, AUTH-009
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../auth/phone_auth.dart';
+import 'admin_email_login_screen.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
 import '../../services.dart';
@@ -95,6 +96,11 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       const SizedBox(height: 16),
       BigButton(label: context.tr('login.sendOtp'), busy: busy, onPressed: _c.canSend ? _c.sendCode : null),
+      const SizedBox(height: 12),
+      TextButton(
+        onPressed: busy ? null : () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AdminEmailLoginScreen())),
+        child: Text(context.tr('login.adminEmail')),
+      ),
     ]);
   }
 

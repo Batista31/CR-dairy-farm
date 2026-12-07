@@ -6,7 +6,7 @@ import { formatDate, formatLitersText, slotName } from '../domain/messages.ts';
 import { resolveSession } from '../domain/session.ts';
 import { entryId, isRealDate, isSlot } from '../domain/time.ts';
 import type { EntryRecord } from '../domain/types.ts';
-import { adminPhone, invalid, requireAdmin, requirePhone } from '../guards.ts';
+import { adminPhone, invalid, isAdminByEmail, requireAdmin, requirePhone } from '../guards.ts';
 import { writeAudit } from '../audit.ts';
 import { alertAdmin, pushToUser } from '../notify.ts';
 import { entryFromDoc, entryToDoc, revisionToDoc, vendorFromDoc } from '../store/mappers.ts';
@@ -36,6 +36,7 @@ function failure(code: ChangeError | AdminCreateError, expectedRevision?: number
 /** Who is calling: the admin, or a vendor with the status read from the database (so a deactivation is effective at once). */
 // @req SEC-003, EDT-001, EDT-003
 async function actorOf(req: CallableRequest): Promise<Actor> {
+  if (isAdminByEmail(req)) return { role: 'admin', uid: req.auth!.uid };
   const phone = requirePhone(req);
   const uid = req.auth!.uid;
   if (resolveSession(phone, adminPhone(), null).role === 'admin') return { role: 'admin', uid };

@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:cr_dairy_farms/app.dart';
+import 'package:cr_dairy_farms/auth/email_auth.dart';
 import 'package:cr_dairy_farms/auth/phone_auth.dart';
 import 'package:cr_dairy_farms/auth/session_controller.dart';
 import 'package:cr_dairy_farms/core/ist.dart';
@@ -104,6 +105,18 @@ class FakeGateway implements PhoneAuthGateway {
   Future<void> signOut() async {}
 }
 
+/// An e-mail sign-in that never touches Firebase; [failWith] makes the next sign-ins fail.
+class FakeEmailGateway implements EmailAuthGateway {
+  EmailAuthFailure? failWith;
+  final List<({String email, String password})> attempts = [];
+
+  @override
+  Future<void> signIn(String email, String password) async {
+    attempts.add((email: email, password: password));
+    if (failWith != null) throw failWith!;
+  }
+}
+
 class FakeLocation extends LocationService {
   LocationAccess access = LocationAccess.granted;
   Gps? fix = const Gps(lat: 17.4, lng: 78.4, accuracy: 9);
@@ -150,7 +163,7 @@ class TestSession extends SessionController {
 }
 
 class Harness {
-  Harness._(this.db, this.api, this.auth, this.session, this.pending, this.submission, this.location, this.gateway, this.services);
+  Harness._(this.db, this.api, this.auth, this.session, this.pending, this.submission, this.location, this.gateway, this.emailGateway, this.services);
 
   final FakeFirebaseFirestore db;
   final FakeApi api;
@@ -160,6 +173,7 @@ class Harness {
   final FakeSubmission submission;
   final FakeLocation location;
   final FakeGateway gateway;
+  final FakeEmailGateway emailGateway;
   final Services services;
 
   /// Signs in as a vendor ([vendor]) or the admin ([admin]) with the given phone number.
@@ -179,6 +193,7 @@ Harness makeHarness() {
   final submission = FakeSubmission(pending, api);
   final location = FakeLocation();
   final gateway = FakeGateway();
+  final emailGateway = FakeEmailGateway();
   final services = Services(
     auth: auth,
     api: api,
@@ -196,8 +211,9 @@ Harness makeHarness() {
     submission: submission,
     sync: SyncService(store: pending, attempt: (d) async => null, isOnline: () async => true, currentVendorId: () => session.uid),
     location: location,
+    emailAuth: emailGateway,
   );
-  return Harness._(db, api, auth, session, pending, submission, location, gateway, services);
+  return Harness._(db, api, auth, session, pending, submission, location, gateway, emailGateway, services);
 }
 
 /// Today in these tests: Wednesday 2 December 2026, 09:30 IST.

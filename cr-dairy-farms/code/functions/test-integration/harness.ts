@@ -9,6 +9,7 @@ import { getStorage } from 'firebase-admin/storage';
 export const PROJECT = 'demo-crdairy';
 export const REGION = 'asia-south1';
 export const ADMIN_PHONE = '+919000000001';
+export const ADMIN_EMAIL = 'admin@crdairy.test';
 
 if (getApps().length === 0) initializeApp({ projectId: PROJECT, storageBucket: `${PROJECT}.appspot.com` });
 export const adminAuth = getAuth();
@@ -39,6 +40,23 @@ export async function signIn(uid: string, phone: string): Promise<Caller> {
   const body = (await res.json()) as { idToken?: string };
   if (!body.idToken) throw new Error(`could not sign in ${uid}: ${JSON.stringify(body)}`);
   return { uid, phone, token: body.idToken };
+}
+
+/** Signs in with an e-mail address and password, like the app's admin e-mail form; the token says provider "password" (AUTH-009). */
+export async function signInWithEmail(uid: string, email: string, password: string, verified: boolean): Promise<Caller> {
+  try {
+    await adminAuth.createUser({ uid, email, password, emailVerified: verified });
+  } catch {
+    // already exists
+  }
+  const res = await fetch(`http://${AUTH_HOST}/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=fake`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ email, password, returnSecureToken: true }),
+  });
+  const body = (await res.json()) as { idToken?: string };
+  if (!body.idToken) throw new Error(`could not sign in ${email}: ${JSON.stringify(body)}`);
+  return { uid, phone: '', token: body.idToken };
 }
 
 export type CallResult = { ok: true; result: any } | { ok: false; status: string; message: string; details?: any };

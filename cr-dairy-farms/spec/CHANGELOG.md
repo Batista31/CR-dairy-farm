@@ -13,3 +13,12 @@ Changes made after approval of v1.0 (TRC-007: the spec changes first, then the c
 | NTF-002 | Acceptance criterion 2 reworded | A server cannot know whether a phone holds an unsent entry; the app suppresses the local reminder instead |
 
 Approved assumptions A-01 … A-13 and all other requirements are unchanged.
+
+## v1.2 · 2026-12-08 · new behaviour requested by the owner
+
+| Requirement | Change | Why |
+|---|---|---|
+| AUTH-009 (new) | Backup admin sign-in by e-mail and password | The owner wants a second admin login that does not depend on a phone number |
+| AUTH-004 | The admin identity is the admin phone and, optionally, one admin e-mail (was: one phone only) | Needed so AUTH-009 does not contradict it |
+
+All other requirements are unchanged. Totals are now 186 requirements, 152 Must.

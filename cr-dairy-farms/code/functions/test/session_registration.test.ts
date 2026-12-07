@@ -1,8 +1,8 @@
-// Verifies: AUTH-001, AUTH-003, AUTH-004, AUTH-007, GEN-004, REG-001, REG-002, REG-006, REG-007, REG-008, VMG-002
+// Verifies: AUTH-009, AUTH-001, AUTH-003, AUTH-004, AUTH-007, GEN-004, REG-001, REG-002, REG-006, REG-007, REG-008, VMG-002
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { claimsFor, planRegistration, resolveSession } from '../src/domain/session.ts';
+import { claimsFor, isAdminEmail, planRegistration, resolveSession } from '../src/domain/session.ts';
 import { normalizePhone, optionalText, validateProfile, validateReason, validateSignup } from '../src/domain/validation.ts';
 import type { VendorRecord } from '../src/domain/types.ts';
 
@@ -105,4 +105,22 @@ test('an existing pending, active or deactivated account is never overwritten by
   for (const status of ['pending', 'active', 'deactivated'] as const) {
     assert.deepEqual(planRegistration({ ...base, status }, input, '+911111111111', 2000), { ok: false, code: 'already-exists', status });
   }
+});
+
+const emailToken = (over: Record<string, unknown> = {}) => ({ email: 'Admin@Farm.test', email_verified: true, firebase: { sign_in_provider: 'password' }, ...over });
+
+// @verifies AUTH-009
+test('the admin e-mail counts only when verified, signed in with a password, and equal to the configured address', () => {
+  assert.equal(isAdminEmail(emailToken(), 'admin@farm.test'), true, 'case and spaces do not matter');
+  assert.equal(isAdminEmail(emailToken({ email_verified: false }), 'admin@farm.test'), false);
+  assert.equal(isAdminEmail(emailToken({ firebase: { sign_in_provider: 'phone' } }), 'admin@farm.test'), false);
+  assert.equal(isAdminEmail(emailToken({ email: 'other@farm.test' }), 'admin@farm.test'), false);
+  assert.equal(isAdminEmail(emailToken(), ''), false, 'nothing configured: nobody is admin by e-mail');
+  assert.equal(isAdminEmail(undefined, 'admin@farm.test'), false);
+});
+
+// @verifies AUTH-009, AUTH-004
+test('admin by e-mail resolves to admin with no phone number at all', () => {
+  assert.deepEqual(resolveSession(null, ADMIN, null, true), { role: 'admin' });
+  assert.deepEqual(resolveSession(null, ADMIN, null, false), { role: 'none' });
 });

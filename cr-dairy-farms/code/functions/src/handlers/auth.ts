@@ -1,9 +1,9 @@
-// Implements: AUTH-003, AUTH-004, AUTH-007, REG-001, REG-002, REG-007, REG-008, SEC-008
+// Implements: AUTH-003, AUTH-004, AUTH-009, AUTH-007, REG-001, REG-002, REG-007, REG-008, SEC-008
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { auth, db } from '../firebase.ts';
 import { claimsFor, planRegistration, resolveSession, type Claims } from '../domain/session.ts';
-import { validateSignup } from '../domain/validation.ts';
-import { adminPhone, invalid, requirePhone, requireUid } from '../guards.ts';
+import { normalizePhone, validateSignup } from '../domain/validation.ts';
+import { adminPhone, invalid, isAdminByEmail, requirePhone, requireUid } from '../guards.ts';
 import { alertAdmin } from '../notify.ts';
 import { userToDoc, vendorFromDoc, vendorToDoc } from '../store/mappers.ts';
 
@@ -19,13 +19,14 @@ async function applyClaims(uid: string, current: Record<string, unknown>, wanted
  * Called by the app right after every sign-in. Works out who the caller is, creates their profile and puts role/status on
  * their token so security rules can enforce them (AUTH-003, AUTH-004, AUTH-007). The app then refreshes its token.
  */
-// @req AUTH-003, AUTH-004, AUTH-007
+// @req AUTH-003, AUTH-004, AUTH-007, AUTH-009
 export const bootstrapSession = onCall(async (req) => {
   const uid = requireUid(req);
-  const phone = requirePhone(req);
+  const byEmail = isAdminByEmail(req);
+  const phone = byEmail ? (normalizePhone(req.auth?.token.phone_number) ?? '') : requirePhone(req);
   const vendorSnap = await db().doc(`vendors/${uid}`).get();
   const vendor = vendorSnap.exists ? vendorFromDoc(vendorSnap.data()!) : null;
-  const session = resolveSession(phone, adminPhone(), vendor);
+  const session = resolveSession(phone, adminPhone(), vendor, byEmail);
   const claims = claimsFor(session);
   let claimsChanged = false;
   if (claims) {
@@ -46,6 +47,7 @@ export const bootstrapSession = onCall(async (req) => {
 // @req REG-001, REG-002, REG-007, REG-008, SEC-008
 export const registerVendor = onCall(async (req) => {
   const uid = requireUid(req);
+  if (isAdminByEmail(req)) throw new HttpsError('failed-precondition', 'admin-cannot-register');
   const phone = requirePhone(req);
   if (phone === adminPhone()) throw new HttpsError('failed-precondition', 'admin-cannot-register');
   const parsed = validateSignup(req.data);

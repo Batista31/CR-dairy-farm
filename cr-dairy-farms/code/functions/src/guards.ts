@@ -1,9 +1,9 @@
-// Implements: AUTH-004, AUTH-007, SEC-002, GEN-004
+// Implements: AUTH-004, AUTH-007, AUTH-009, SEC-002, GEN-004
 // Request guards used by every callable function: who is calling, and are they allowed to?
 import { HttpsError, type CallableRequest } from 'firebase-functions/v2/https';
 import { defineString } from 'firebase-functions/params';
 import { db } from './firebase.ts';
-import { resolveSession } from './domain/session.ts';
+import { isAdminEmail, resolveSession } from './domain/session.ts';
 import { normalizePhone } from './domain/validation.ts';
 import type { VendorRecord } from './domain/types.ts';
 import { vendorFromDoc } from './store/mappers.ts';
@@ -14,6 +14,20 @@ const ADMIN_PHONE = defineString('ADMIN_PHONE', { default: '' });
 // @req AUTH-004
 export function adminPhone(): string {
   return normalizePhone(ADMIN_PHONE.value()) ?? '';
+}
+
+/** The backup admin's e-mail address, configured on the server (functions/.env), never in the app (AUTH-009). */
+const ADMIN_EMAIL = defineString('ADMIN_EMAIL', { default: '' });
+
+// @req AUTH-009
+export function adminEmail(): string {
+  return ADMIN_EMAIL.value().trim().toLowerCase();
+}
+
+/** True when the caller signed in with the verified admin e-mail and a password (AUTH-009). */
+// @req AUTH-009
+export function isAdminByEmail(req: CallableRequest): boolean {
+  return isAdminEmail(req.auth?.token as Parameters<typeof isAdminEmail>[0], adminEmail());
 }
 
 // @req AUTH-007
@@ -30,9 +44,10 @@ export function requirePhone(req: CallableRequest): string {
   return phone;
 }
 
-/** The admin is whoever signed in with the configured admin phone number; the token claim alone is not trusted. */
-// @req AUTH-004, AUTH-007, GEN-004
+/** The admin is whoever signed in with the configured admin phone number or the verified admin e-mail; the token claim alone is not trusted. */
+// @req AUTH-004, AUTH-007, AUTH-009, GEN-004
 export function requireAdmin(req: CallableRequest): string {
+  if (isAdminByEmail(req)) return requireUid(req);
   const phone = requirePhone(req);
   if (resolveSession(phone, adminPhone(), null).role !== 'admin') throw new HttpsError('permission-denied', 'admin-only');
   return req.auth!.uid;

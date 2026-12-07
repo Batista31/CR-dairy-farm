@@ -29,10 +29,10 @@
 - **Priority:** Must · **Source:** D-04, D-05
 
 ### AUTH-004 · Single admin bootstrap
-- **Requirement:** The admin role SHALL be assigned only server-side to one pre-configured phone number; the app SHALL provide no way to become admin.
+- **Requirement:** The admin role SHALL be assigned only server-side to the pre-configured admin identity: the admin phone number and, optionally, the one backup admin e-mail address of AUTH-009. The app SHALL provide no way to become admin.
 - **Acceptance criteria:**
-  1. The admin phone number is stored in server configuration, not in the app.
-  2. A server function sets the `role=admin` custom claim for that number on first sign-in.
+  1. The admin phone number (and the optional admin e-mail) is stored in server configuration, not in the app.
+  2. A server function sets the `role=admin` custom claim for that identity on first sign-in.
   3. Any attempt by a client to write `role` is rejected by security rules.
 - **Priority:** Must · **Source:** A-03
 
@@ -60,3 +60,13 @@
 - **Acceptance criteria:**
   1. A vendor deactivated while the app is open is moved to the Deactivated screen on next resume (or within 60 s while open), and can no longer submit entries.
 - **Priority:** Must · **Source:** D-15
+
+### AUTH-009 · Backup admin sign-in by e-mail
+- **Requirement:** The admin SHALL be able to sign in with a second, configured identity: an e-mail address and password, for the case where the admin phone cannot receive SMS.
+- **Acceptance criteria:**
+  1. The login screen offers "Admin sign-in with e-mail", which opens an e-mail and password form; there is no sign-up for it in the app.
+  2. The admin e-mail is stored in server configuration (`ADMIN_EMAIL`), not in the app. The farm creates that Firebase account itself and sets its password through the password-reset e-mail.
+  3. A caller is admin by e-mail only if the server sees the configured address, verified, signed in with a password; any other e-mail account has no role and no access.
+  4. An admin signed in by e-mail has exactly the powers of the phone admin and cannot register as a vendor.
+  5. A wrong password, an unknown account, too many attempts and no connection each show their own clear message in the user's language.
+- **Priority:** Must · **Source:** user request, 2026-12-08
