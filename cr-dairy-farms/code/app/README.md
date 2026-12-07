@@ -20,4 +20,4 @@ flutter run
 
 Every Dart file starts with `// Implements: <IDs>`, and every class, function and widget carries `// @req <ID>` (TRC-002, TRC-003). Tests carry `// @verifies <ID>`.
 
-Launcher icon: `python ../tool/make_icon.py` redraws `assets/icon/*.png`, then `dart run flutter_launcher_icons` writes them into android/ and ios/.
+Launcher icon: `python ../tool/make_icon.py` redraws `icon-src/*.png`, then `dart run flutter_launcher_icons` writes them into android/ and ios/.

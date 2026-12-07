@@ -3,7 +3,7 @@
 from PIL import Image, ImageDraw, ImageFont
 import os
 
-OUT = os.path.join(os.path.dirname(__file__), '..', 'app', 'assets', 'icon')
+OUT = os.path.join(os.path.dirname(__file__), '..', 'app', 'icon-src')
 S = 1024 * 2  # draw at 2x then shrink for smooth edges
 GREEN = (27, 110, 60)
 DARK = (15, 78, 41)
