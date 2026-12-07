@@ -39,3 +39,6 @@ app/analysis_options.yaml
 !app/android/app/build.gradle.kts
 !app/ios/Runner/Info.plist
 
+
+# Real server settings of a deployed project: git-ignored, never committed (the demo file is committed and tagged)
+functions/.env.cr-dairy-farms
