@@ -18,6 +18,7 @@ contract/vectors/liters.json: GEN-005, LOG-004
 
 # Firebase and Functions project configuration (GEN-003)
 firebase/firebase.json: GEN-003
+firebase.deploy.json: GEN-003
 firebase/.firebaserc: GEN-003
 functions/package.json: GEN-003
 functions/tsconfig.json: GEN-003
