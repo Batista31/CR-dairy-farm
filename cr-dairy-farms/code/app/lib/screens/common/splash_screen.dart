@@ -1,9 +1,10 @@
 // Implements: UI-001, GEN-001
 import 'package:flutter/material.dart';
 
+import '../../core/app_logo.dart';
 import '../../core/strings.dart';
 
-/// UI-001: app name and a spinner while the session and account status are being checked.
+/// UI-001: logo, app name and a spinner while the session and account status are being checked.
 // @req UI-001, GEN-001
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -15,8 +16,8 @@ class SplashScreen extends StatelessWidget {
       backgroundColor: scheme.primary,
       body: Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.water_drop, size: 72, color: scheme.onPrimary),
-          const SizedBox(height: 16),
+          const AppLogo(size: 120),
+          const SizedBox(height: 20),
           Text(context.tr('app.name'), style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: scheme.onPrimary)),
           const SizedBox(height: 32),
           CircularProgressIndicator(color: scheme.onPrimary),

@@ -41,3 +41,4 @@ contract/vectors/missed.json: ADB-005, NTF-005
 
 # Backup bucket lifecycle: exports expire after 30 days, nothing else (DATA-011, DATA-012)
 firebase/backup-lifecycle.json: DATA-011, DATA-012
+tool/make_icon.py: UI-001
